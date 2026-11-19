@@ -1155,7 +1155,7 @@ class Contract implements ModelInterface, ArrayAccess
     /**
      * Sets order_size_min
      *
-     * @param string|null $order_size_min Minimum order quantity
+     * @param string|null $order_size_min Minimum order size in contracts. With `X-Gate-Size-Decimal: 1`, this field is a string that preserves the fractional part. With the header set to `0` or omitted, it is an integer with the fractional part discarded. A minimum below 1 is returned as 0 in this mode.
      *
      * @return $this
      */
@@ -1180,7 +1180,7 @@ class Contract implements ModelInterface, ArrayAccess
     /**
      * Sets enable_decimal
      *
-     * @param bool|null $enable_decimal Whether decimal string type is supported for contract lot size. When this field is set to `true`, it indicates that the contract supports decimal lot sizes (i.e., the `size` field can use a decimal string type); when set to `false`, it indicates that the contract does not support decimal lot sizes (i.e., the `size` field can only use an integer type).
+     * @param bool|null $enable_decimal Whether the contract supports fractional contract sizes. If `true`, use `X-Gate-Size-Decimal: 1` to submit a fractional size. If `false`, the contract supports whole contract sizes only.
      *
      * @return $this
      */
@@ -1205,7 +1205,7 @@ class Contract implements ModelInterface, ArrayAccess
     /**
      * Sets order_size_max
      *
-     * @param string|null $order_size_max Maximum order quantity
+     * @param string|null $order_size_max Maximum order size in contracts. With `X-Gate-Size-Decimal: 1`, this field is a string that preserves the fractional part. With the header set to `0` or omitted, it is an integer with the fractional part discarded.
      *
      * @return $this
      */

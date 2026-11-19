@@ -308,9 +308,6 @@ class OrderListItem implements ModelInterface, ArrayAccess
     const TRADE_MODE_2 = 2;
     const TRADE_MODE_4 = 4;
     const TRADE_MODE_5 = 5;
-    const TRADE_MODE_6 = 6;
-    const TRADE_MODE_7 = 7;
-    const TRADE_MODE_8 = 8;
     const PRICE_TYPE_MARKET = 'market';
     const PRICE_TYPE_LIMIT = 'limit';
     const SIDE_1 = 1;
@@ -369,9 +366,6 @@ class OrderListItem implements ModelInterface, ArrayAccess
             self::TRADE_MODE_2,
             self::TRADE_MODE_4,
             self::TRADE_MODE_5,
-            self::TRADE_MODE_6,
-            self::TRADE_MODE_7,
-            self::TRADE_MODE_8,
         ];
     }
     
@@ -767,7 +761,7 @@ class OrderListItem implements ModelInterface, ArrayAccess
     /**
      * Sets trade_mode
      *
-     * @param int|null $trade_mode Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended. - 6: Trading suspended. - 7: Trading suspended. - 8: Trading suspended.
+     * @param int|null $trade_mode Current session trading mode. - 0: Trading disabled. - 1: Buy only. - 2: Sell only. - 4: Buy and sell supported. - 5: Trading suspended.
      *
      * @return $this
      */

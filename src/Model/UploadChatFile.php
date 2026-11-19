@@ -311,7 +311,7 @@ class UploadChatFile implements ModelInterface, ArrayAccess
     /**
      * Sets base64_img
      *
-     * @param string $base64_img Base64 file content; max 20 MB.
+     * @param string $base64_img Base64-encoded file content.
      *
      * @return $this
      */

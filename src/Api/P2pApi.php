@@ -4535,6 +4535,253 @@ class P2pApi
     }
 
     /**
+     * Operation p2pMerchantChatPreUploadChatFile
+     *
+     * Pre-upload chat file
+     *
+     * @param  \GateApi\Model\PreUploadChatFileRequest $pre_upload_chat_file_request pre_upload_chat_file_request (required)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \GateApi\Model\P2pPreUploadChatFileResponse
+     */
+    public function p2pMerchantChatPreUploadChatFile($pre_upload_chat_file_request)
+    {
+        list($response) = $this->p2pMerchantChatPreUploadChatFileWithHttpInfo($pre_upload_chat_file_request);
+        return $response;
+    }
+
+    /**
+     * Operation p2pMerchantChatPreUploadChatFileWithHttpInfo
+     *
+     * Pre-upload chat file
+     *
+     * @param  \GateApi\Model\PreUploadChatFileRequest $pre_upload_chat_file_request (required)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \GateApi\Model\P2pPreUploadChatFileResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function p2pMerchantChatPreUploadChatFileWithHttpInfo($pre_upload_chat_file_request)
+    {
+        $request = $this->p2pMerchantChatPreUploadChatFileRequest($pre_upload_chat_file_request);
+
+        $options = $this->createHttpClientOption();
+        try {
+            $response = $this->client->send($request, $options);
+        } catch (ConnectException $e) {
+            // Guzzle 7 separates connection failures from RequestException; preserve SDK errors.
+            throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", $e->getCode());
+        } catch (RequestException $e) {
+            $responseBody = $e->getResponse() ? (string) $e->getResponse()->getBody() : null;
+            if ($responseBody != null) {
+                $gateError = json_decode($responseBody, true);
+                if ($gateError !== null && isset($gateError['label'])) {
+                    throw new GateApiException(
+                        $gateError,
+                        $e->getCode(),
+                        $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                        $responseBody
+                    );
+                }
+            }
+            throw new ApiException(
+                "[{$e->getCode()}] {$e->getMessage()}",
+                $e->getCode(),
+                $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                $responseBody
+            );
+        }
+
+        $returnType = '\GateApi\Model\P2pPreUploadChatFileResponse';
+        $responseBody = $response->getBody();
+        if ($returnType === '\SplFileObject') {
+            $content = $responseBody; //stream goes to serializer
+        } else {
+            $content = (string) $responseBody;
+        }
+
+        return [
+            ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+            $response->getStatusCode(),
+            $response->getHeaders()
+        ];
+    }
+
+    /**
+     * Operation p2pMerchantChatPreUploadChatFileAsync
+     *
+     * Pre-upload chat file
+     *
+     * @param  \GateApi\Model\PreUploadChatFileRequest $pre_upload_chat_file_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function p2pMerchantChatPreUploadChatFileAsync($pre_upload_chat_file_request)
+    {
+        return $this->p2pMerchantChatPreUploadChatFileAsyncWithHttpInfo($pre_upload_chat_file_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation p2pMerchantChatPreUploadChatFileAsyncWithHttpInfo
+     *
+     * Pre-upload chat file
+     *
+     * @param  \GateApi\Model\PreUploadChatFileRequest $pre_upload_chat_file_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function p2pMerchantChatPreUploadChatFileAsyncWithHttpInfo($pre_upload_chat_file_request)
+    {
+        $returnType = '\GateApi\Model\P2pPreUploadChatFileResponse';
+        $request = $this->p2pMerchantChatPreUploadChatFileRequest($pre_upload_chat_file_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = (string) $responseBody;
+                    }
+
+                    return [
+                        ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    // A connection failure has no response in Guzzle 7.
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException("[{$exception->getCode()}] {$exception->getMessage()}", $exception->getCode());
+                    }
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'p2pMerchantChatPreUploadChatFile'
+     *
+     * @param  \GateApi\Model\PreUploadChatFileRequest $pre_upload_chat_file_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function p2pMerchantChatPreUploadChatFileRequest($pre_upload_chat_file_request)
+    {
+        // verify the required parameter 'pre_upload_chat_file_request' is set
+        if ($pre_upload_chat_file_request === null || (is_array($pre_upload_chat_file_request) && count($pre_upload_chat_file_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $pre_upload_chat_file_request when calling p2pMerchantChatPreUploadChatFile'
+            );
+        }
+
+        $resourcePath = '/p2p/merchant/chat/pre_upload_chat_file';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // body params
+        $_tempBody = null;
+        if (isset($pre_upload_chat_file_request)) {
+            $_tempBody = $pre_upload_chat_file_request;
+        }
+
+        // Preserve content-type preference when multiple encodings are allowed,
+        // but do not rely on a file field to activate string-only multipart.
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
+        );
+        $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = ObjectSerializer::encodeJson(ObjectSerializer::sanitizeForSerialization($_tempBody));
+            } else {
+                $httpBody = $_tempBody;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+                $headers['Content-Type'] = 'multipart/form-data; boundary=' . $httpBody->getBoundary();
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Gate APIv4 authentication
+        $signHeaders = $this->config->buildSignHeaders('POST', $resourcePath, $queryParams, $httpBody);
+        $headers = array_merge($headers, $signHeaders);
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        // Set default X-Gate-Size-Decimal header for futures API
+        $defaultHeaders['X-Gate-Size-Decimal'] = '1';
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        // PSR-7 2 uses the class API; query encoding and ordering stay unchanged.
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
      * Create http client option
      *
      * @throws \RuntimeException on file opening failure

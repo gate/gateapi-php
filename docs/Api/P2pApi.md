@@ -22,6 +22,7 @@ Method | HTTP request | Description
 [**p2pMerchantChatGetChatsList**](P2pApi.md#p2pMerchantChatGetChatsList) | **POST** /p2p/merchant/chat/get_chats_list | Get chat history
 [**p2pMerchantChatSendChatMessage**](P2pApi.md#p2pMerchantChatSendChatMessage) | **POST** /p2p/merchant/chat/send_chat_message | Send text message
 [**p2pMerchantChatUploadChatFile**](P2pApi.md#p2pMerchantChatUploadChatFile) | **POST** /p2p/merchant/chat/upload_chat_file | Upload chat file
+[**p2pMerchantChatPreUploadChatFile**](P2pApi.md#p2pMerchantChatPreUploadChatFile) | **POST** /p2p/merchant/chat/pre_upload_chat_file | Pre-upload chat file
 
 
 ## p2pMerchantAccountGetUserInfo
@@ -30,7 +31,7 @@ Method | HTTP request | Description
 
 Get account information
 
-To query the spot account balance, use the Spot API [`GET /spot/accounts`](/docs/developers/apiv4/en/spot/#list-spot-trading-accounts).
+To query the spot account balance, use the Spot API [`GET /spot/accounts`](/apiv4/en/spot/#list-spot-trading-accounts).
 
 ### Example
 
@@ -1054,6 +1055,8 @@ Name | Type | Description  | Notes
 
 Upload chat file
 
+This endpoint is deprecated. Use [Pre-upload chat file](#pre-upload-chat-file) to obtain credentials for direct S3 uploads.
+
 ### Example
 
 ```php
@@ -1093,6 +1096,68 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\GateApi\Model\P2pUploadChatFileResponse**](../Model/P2pUploadChatFileResponse.md)
+
+### Authorization
+
+[apiv4](../../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../../README.md#documentation-for-models)
+[[Back to README]](../../README.md)
+
+
+## p2pMerchantChatPreUploadChatFile
+
+> \GateApi\Model\P2pPreUploadChatFileResponse p2pMerchantChatPreUploadChatFile($pre_upload_chat_file_request)
+
+Pre-upload chat file
+
+Get credentials for a direct S3 upload of a chat file. Credentials expire after 45 minutes. The maximum file size is 100 MiB.  Upload the file using the returned url and fields, placing the file field last in the form. After S3 returns HTTP 204, call [send_chat_message](#send-text-message) with type=1 and the returned file_key as message.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+// Configure Gate APIv4 authorization: apiv4
+$config = GateApi\Configuration::getDefaultConfiguration()->setKey('YOUR_API_KEY')->setSecret('YOUR_API_SECRET');
+
+
+$apiInstance = new GateApi\Api\P2pApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$pre_upload_chat_file_request = new \GateApi\Model\PreUploadChatFileRequest(); // \GateApi\Model\PreUploadChatFileRequest | 
+
+try {
+    $result = $apiInstance->p2pMerchantChatPreUploadChatFile($pre_upload_chat_file_request);
+    print_r($result);
+} catch (GateApi\GateApiException $e) {
+    echo "Gate API Exception: label: {$e->getLabel()}, message: {$e->getMessage()}" . PHP_EOL;
+} catch (Exception $e) {
+    echo 'Exception when calling P2pApi->p2pMerchantChatPreUploadChatFile: ', $e->getMessage(), PHP_EOL;
+}
+?>
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **pre_upload_chat_file_request** | [**\GateApi\Model\PreUploadChatFileRequest**](../Model/PreUploadChatFileRequest.md)|  |
+
+### Return type
+
+[**\GateApi\Model\P2pPreUploadChatFileResponse**](../Model/P2pPreUploadChatFileResponse.md)
 
 ### Authorization
 
