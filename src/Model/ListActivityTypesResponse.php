@@ -294,7 +294,7 @@ class ListActivityTypesResponse implements ModelInterface, ArrayAccess
     /**
      * Sets message
      *
-     * @param string $message 响应消息，成功时为 \"success\"
+     * @param string $message Response message. Returns \"success\" on success.
      *
      * @return $this
      */

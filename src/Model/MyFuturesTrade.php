@@ -56,6 +56,7 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'id' => 'int',
         'create_time' => 'double',
+        'create_time_us' => 'int',
         'contract' => 'string',
         'order_id' => 'string',
         'size' => 'string',
@@ -76,6 +77,7 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
     protected static $openAPIFormats = [
         'id' => 'int64',
         'create_time' => 'double',
+        'create_time_us' => 'int64',
         'contract' => null,
         'order_id' => null,
         'size' => null,
@@ -138,6 +140,7 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'id' => 'id',
         'create_time' => 'create_time',
+        'create_time_us' => 'create_time_us',
         'contract' => 'contract',
         'order_id' => 'order_id',
         'size' => 'size',
@@ -158,6 +161,7 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
     protected static $setters = [
         'id' => 'setId',
         'create_time' => 'setCreateTime',
+        'create_time_us' => 'setCreateTimeUs',
         'contract' => 'setContract',
         'order_id' => 'setOrderId',
         'size' => 'setSize',
@@ -178,6 +182,7 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
     protected static $getters = [
         'id' => 'getId',
         'create_time' => 'getCreateTime',
+        'create_time_us' => 'getCreateTimeUs',
         'contract' => 'getContract',
         'order_id' => 'getOrderId',
         'size' => 'getSize',
@@ -268,6 +273,8 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
         $this->container['id'] = isset($data['id']) ? $data['id'] : null;
         
         $this->container['create_time'] = isset($data['create_time']) ? $data['create_time'] : null;
+        
+        $this->container['create_time_us'] = isset($data['create_time_us']) ? $data['create_time_us'] : null;
         
         $this->container['contract'] = isset($data['contract']) ? $data['contract'] : null;
         
@@ -369,6 +376,31 @@ class MyFuturesTrade implements ModelInterface, ArrayAccess
     {
         
         $this->container['create_time'] = $create_time;
+
+        return $this;
+    }
+
+    /**
+     * Gets create_time_us
+     *
+     * @return int|null
+     */
+    public function getCreateTimeUs()
+    {
+        return $this->container['create_time_us'];
+    }
+
+    /**
+     * Sets create_time_us
+     *
+     * @param int|null $create_time_us Trade creation time, Unix timestamp in microseconds. Returned only when the header is set to `microsecond`, the account uses Futures 3.0, and the query path supports microsecond timestamps
+     *
+     * @return $this
+     */
+    public function setCreateTimeUs($create_time_us)
+    {
+        
+        $this->container['create_time_us'] = $create_time_us;
 
         return $this;
     }

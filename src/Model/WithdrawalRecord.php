@@ -493,7 +493,7 @@ class WithdrawalRecord implements ModelInterface, ArrayAccess
     /**
      * Sets fee
      *
-     * @param string|null $fee fee
+     * @param string|null $fee Fee
      *
      * @return $this
      */

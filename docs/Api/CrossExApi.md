@@ -51,7 +51,7 @@ Method | HTTP request | Description
 
 Query symbol information
 
-List trading pair information. Stock and ETF symbols use `{market}_{business_type}_{security_code}_USDT`, for example `US_STOCK_AAPL_USDT`, `HK_STOCK_00700_USDT`, or `US_ETF_SPY_USDT`.
+Query trading symbols and their rules.  Stock and ETF symbols use `{market}_{business_type}_{security_code}_USDT`. Examples include `US_STOCK_AAPL_USDT`, `HK_STOCK_00700_USDT`, and `US_ETF_SPY_USDT`.  Aster futures symbols use `ASTER_FUTURE_{Base}_{Counter}`.  Hyperliquid HIP-3 (builder-deployed perpetual) symbols can include a DEX prefix. For example, the `xyz:` prefix is part of `HYPERLIQUID_FUTURE_xyz:XYZ100_USDC`. Use the full `symbol` returned by this endpoint for order placement, queries, and subscriptions.
 
 ### Example
 
@@ -279,11 +279,11 @@ No authorization required
 
 ## listCrossexTransfers
 
-> \GateApi\Model\CrossexTransferRecord[] listCrossexTransfers($coin, $order_id, $from, $to, $page, $limit)
+> \GateApi\Model\CrossexTransferRecord[] listCrossexTransfers($coin, $status, $order_id, $from, $to, $page, $limit)
 
 Query Fund Transfer History
 
-Rate Limit: 200 requests per 10 seconds
+Rate limit: 1,200 requests per 60 seconds.
 
 ### Example
 
@@ -302,6 +302,7 @@ $apiInstance = new GateApi\Api\CrossExApi(
     $config
 );
 $associate_array['coin'] = 'USDT, BTC, ETH'; // string | Query by specified currency name
+$associate_array['status'] = 'status_example'; // string | Filter by transfer status
 $associate_array['order_id'] = '38083797492939266'; // string | Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text)
 $associate_array['from'] = 1750681141933; // int | Start timestamp for the query
 $associate_array['to'] = 1750681141933; // int | End timestamp for the query, defaults to current time if not specified
@@ -327,6 +328,7 @@ Note: the input parameter is an associative array with the keys listed as the pa
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **coin** | **string**| Query by specified currency name | [optional]
+ **status** | **string**| Filter by transfer status | [optional]
  **order_id** | **string**| Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) | [optional]
  **from** | **int**| Start timestamp for the query | [optional]
  **to** | **int**| End timestamp for the query, defaults to current time if not specified | [optional]
@@ -357,7 +359,7 @@ Name | Type | Description  | Notes
 
 Fund Transfer
 
-Rate limit: 10 requests per 10 seconds - In cross-exchange mode, when transferring USDT, either `from` or `to` must be `SPOT`, and the other side must be `CROSSEX`.   If `CROSSEX_${exchange_type}` (e.g. `CROSSEX_GATE`) is provided, it will be automatically treated as `CROSSEX`. - In isolated exchange mode, when transferring USDT, either `from` or `to` must be `CROSSEX_${exchange_type}`, and the other side must be `SPOT` or `CROSSEX_${exchange_type}`.   If `CROSSEX` is provided, it will be automatically treated as `CROSSEX_GATE`. - When transferring non-USDT assets to or from CrossEx, neither `from` nor `to` can be `CROSSEX`; `CROSSEX_${exchange_type}` must be explicitly specified. - When transferring non-USDT assets, transfers between `CROSSEX_{exchange_type}` accounts are supported, for example: from = `CROSSEX_BINANCE`, to = `CROSSEX_GATE` - When either side of the transfer is `CROSSEX_KRAKEN`, only USDT is supported for now. - When either side of the transfer is `CROSSEX_DERIBIT`, only USDC is currently supported. - When either side of the transfer is `CROSSEX_HYPERLIQUID`, the other side must be `SPOT`, and only USDC is supported. - When either side of the transfer is `CROSSEX_LIGHTER`, the other side must be `SPOT`, and only USDC is supported.
+Rate limit: 10 requests per 10 seconds.  - USDT in cross-exchange account mode (`CROSS_EXCHANGE`): one of `from` or `to` must be `SPOT`, and the other must be `CROSSEX`. The API treats a venue-specific account such as `CROSSEX_GATE` as `CROSSEX` in this mode. - USDT in exchange-specific account mode (`ISOLATED_EXCHANGE`): specify `CROSSEX_${exchange_type}` on one side and `SPOT` or a `CROSSEX_${exchange_type}` account on the other. If you specify `CROSSEX`, the API treats it as `CROSSEX_GATE`. - Currencies other than USDT: specify a venue-specific account (`CROSSEX_${exchange_type}`) for any CrossEx side. Transfers can also be made between venue-specific accounts, for example from `CROSSEX_BINANCE` to `CROSSEX_GATE`. - If either account is `CROSSEX_KRAKEN`, only USDT is supported. - If either account is `CROSSEX_DERIBIT`, only USDC is supported. - For `CROSSEX_HYPERLIQUID` or `CROSSEX_LIGHTER`, only USDC transfers to or from `SPOT` are supported. - For `CROSSEX_ASTER`, only USDT transfers to or from `SPOT` are supported.
 
 ### Example
 
@@ -419,7 +421,7 @@ Name | Type | Description  | Notes
 
 Create order
 
-Rate limit: 100 requests per 10 seconds; each user may have up to 1,000 open orders. Stocks and ETFs have an additional per-user limit of one request per second and support only cross-exchange account mode and GTC. Stock and ETF orders must use qty; quote_qty is not supported. Stock and ETF order prices use the listing market currency: USD for US markets, HKD for Hong Kong, KRW for South Korea, and JPY for Japan.
+Rate limit: 100 requests per 10 seconds. Each user can have at most 1,000 open orders.  Stock and ETF orders have an additional per-user limit of one request per second. Use cross-exchange account mode (`CROSS_EXCHANGE`), `GTC`, and `qty`. These orders do not support `quote_qty`. Prices use the listing market's quote currency (`USD` for US, `HKD` for Hong Kong, `KRW` for South Korea, and `JPY` for Japan).  For a stock or ETF buy order, CrossEx uses the order price and the current market exchange rate to calculate how much USDT to reserve for the purchase. The API returns `COMMON_FAIL_ORDER_ERROR` if the exchange rate is unavailable or if a market buy lacks the latest price it needs.  A stock or ETF order in exchange-specific account mode returns `SECURITY_ORDER_NOT_SUPPORT`. A stock or ETF order with a time-in-force other than `GTC` returns `SECURITY_ORDER_ONLY_SUPPORT_GTC`.  Hyperliquid, Lighter, and Aster futures do not support `FOK`.  Once a futures contract begins its position adjustment (rebase), order placement returns HTTP `422` with `label` set to `TRADE_REBASE_TASK_STARTED`.
 
 ### Example
 
@@ -605,7 +607,7 @@ Name | Type | Description  | Notes
 
 Modify Order
 
-Rate Limit: 100 requests per 10 seconds
+Rate limit: 100 requests per 10 seconds.  You can amend the quantity, the price, or both. Provide at least one new positive value. Omit `qty` or `price`, or send `\"0\"` for that field, to keep its current value.  Once the contract begins its position adjustment (rebase), this endpoint returns HTTP `422` with `label` set to `TRADE_REBASE_TASK_STARTED`.
 
 ### Example
 
@@ -873,7 +875,7 @@ $apiInstance = new GateApi\Api\CrossExApi(
     new GuzzleHttp\Client(),
     $config
 );
-$associate_array['exchange_type'] = 'BINANCE,OKX,GATE,BYBIT,KRAKEN,HYPERLIQUID,DERIBIT,LIGHTER'; // string | Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (`BINANCE` / `OKX` / `GATE` / `BYBIT` / `KRAKEN` / `HYPERLIQUID` / `DERIBIT` / `LIGHTER`).
+$associate_array['exchange_type'] = 'ASTER'; // string | Trading venue identifier. Omit this parameter in cross-exchange account mode (`CROSS_EXCHANGE`). In exchange-specific account mode (`ISOLATED_EXCHANGE`), specify one of `BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, or `ASTER`.
 
 try {
     $result = $apiInstance->getCrossexAccount($associate_array);
@@ -893,7 +895,7 @@ Note: the input parameter is an associative array with the keys listed as the pa
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **exchange_type** | **string**| Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). | [optional]
+ **exchange_type** | **string**| Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. | [optional]
 
 ### Return type
 
@@ -1045,7 +1047,7 @@ Name | Type | Description  | Notes
 
 Modify Contract Trading Pair Leverage Multiplier
 
-Rate Limit: 100 requests per 10 seconds
+Rate limit: 100 requests per 10 seconds.  Once the contract begins its position adjustment (rebase), a request to change leverage returns HTTP `422` with `label` set to `TRADE_REBASE_TASK_STARTED`.
 
 ### Example
 
@@ -1233,7 +1235,7 @@ Name | Type | Description  | Notes
 
 Close a position in full.
 
-Rate limit: 100 requests per day. Automatic position-closing rules. FUTURE and MARGIN positions are supported.  Before using this endpoint, ensure that the following prerequisite is met: - There are no open orders for the symbol in the current account. - Once the prerequisite is met, the system checks whether the position meets either of the following conditions: - Less than the minimum notional amount (minNotional) - Less than the minimum order size (minSize)  When either condition is met, the system automatically creates a closing order and immediately closes the entire position. This endpoint prevents positions that are too small to be submitted to an exchange from becoming stranded and ensures that small positions can be closed when they fall below the threshold.
+Rate limit: 100 requests per day. This endpoint fully closes small futures (`FUTURE`) or margin (`MARGIN`) positions.  The account must have no open orders for the `symbol`. If the position's notional value is below `minNotional` or its size is below `minSize`, the system submits an order to close the entire position immediately. This handles positions that are too small to close through a regular order on the venue.  Once the contract begins its position adjustment (rebase), this endpoint returns HTTP `422` with `label` set to `TRADE_REBASE_TASK_STARTED`.
 
 ### Example
 
@@ -1419,7 +1421,7 @@ Name | Type | Description  | Notes
 
 Increase or decrease isolated margin
 
-Rate limit: 100 requests per 10 seconds. Only Hyperliquid isolated futures positions are supported. Positive values increase margin, while negative values decrease margin
+Rate limit: 100 requests per 10 seconds. This endpoint adjusts isolated margin on Hyperliquid futures positions only.  Once the contract begins its position adjustment (rebase), this endpoint returns HTTP `422` with `label` set to `TRADE_REBASE_TASK_STARTED`.
 
 ### Example
 
@@ -1605,7 +1607,7 @@ This endpoint does not need any parameter.
 
 Query Contract Positions
 
-Rate Limit: 200 requests per 10 seconds
+Rate limit: 200 requests per 10 seconds.  While the contract's position adjustment (rebase) is in progress, recalculation of mark price, position value, and unrealized PnL is paused. The response may still show the last calculated values.
 
 ### Example
 
@@ -1624,7 +1626,7 @@ $apiInstance = new GateApi\Api\CrossExApi(
     $config
 );
 $associate_array['symbol'] = 'BINANCE_FUTURE_ADA_USDT'; // string | Trading Pair
-$associate_array['exchange_type'] = 'BINANCE,OKX,GATE,BYBIT,KRAKEN,HYPERLIQUID,DERIBIT,LIGHTER'; // string | Exchange
+$associate_array['exchange_type'] = 'ASTER'; // string | Exchange
 
 try {
     $result = $apiInstance->listCrossexPositions($associate_array);
@@ -1929,7 +1931,7 @@ Name | Type | Description  | Notes
 
 ## listCrossexHistoryOrders
 
-> \GateApi\Model\CrossexOrder[] listCrossexHistoryOrders($page, $limit, $symbol, $from, $to, $attributes)
+> \GateApi\Model\CrossexOrder[] listCrossexHistoryOrders($page, $limit, $symbol, $from, $to, $attributes, $order_id, $text)
 
 Query order history
 
@@ -1956,7 +1958,9 @@ $associate_array['limit'] = 56; // int | Maximum number of records returned in a
 $associate_array['symbol'] = 'symbol_example'; // string | Currency pair
 $associate_array['from'] = 56; // int | Start Millisecond Timestamp
 $associate_array['to'] = 56; // int | End Millisecond Timestamp
-$associate_array['attributes'] = 'attributes_example'; // string | Order attributes (`COMMON` normal / `LIQ` liquidation takeover / `REDUCE` liquidation reduction / `ADL` auto-deleverage / `SETTLEMENT` delisting settlement). Multiple values, comma-separated.
+$associate_array['attributes'] = 'attributes_example'; // string | Filter by order attribute. Separate multiple values with commas. Supported values are `COMMON` (regular order), `LIQ` (liquidation takeover order), `REDUCE` (position reduction during liquidation), `ADL` (auto-deleveraging order), `SETTLEMENT` (delisting settlement order), and `REBASE` (system-generated rebase order).
+$associate_array['order_id'] = 56; // int | Filter by exact platform order ID. If `text` is also provided, records must match both filters.
+$associate_array['text'] = 'text_example'; // string | Filter by an exact match on the client order ID (`text`).
 
 try {
     $result = $apiInstance->listCrossexHistoryOrders($associate_array);
@@ -1981,7 +1985,9 @@ Name | Type | Description  | Notes
  **symbol** | **string**| Currency pair | [optional]
  **from** | **int**| Start Millisecond Timestamp | [optional]
  **to** | **int**| End Millisecond Timestamp | [optional]
- **attributes** | **string**| Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. | [optional]
+ **attributes** | **string**| Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). | [optional]
+ **order_id** | **int**| Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. | [optional]
+ **text** | **string**| Filter by an exact match on the client order ID (&#x60;text&#x60;). | [optional]
 
 ### Return type
 
@@ -2221,11 +2227,11 @@ Name | Type | Description  | Notes
 
 ## listCrossexHistoryTrades
 
-> \GateApi\Model\CrossexTrade[] listCrossexHistoryTrades($page, $limit, $symbol, $from, $to)
+> \GateApi\Model\CrossexTrade[] listCrossexHistoryTrades($page, $limit, $symbol, $from, $to, $order_id)
 
 Query filled history
 
-Rate Limit: 200 requests per 10 seconds
+Rate limit: 200 requests per 10 seconds.  For stock and ETF fills, `price` is in the listing market's quote currency. Calculate the trade value in USDT before fees as `qty × price × fx_rate`. The response reports the fee amount in `fee` and the fee currency in `fee_coin`.  Trade history also includes system-generated fills from futures position adjustments (rebase). Use `order_id` to retrieve fills for a specific order.
 
 ### Example
 
@@ -2248,6 +2254,7 @@ $associate_array['limit'] = 56; // int | Maximum number returned by list, max 10
 $associate_array['symbol'] = 'symbol_example'; // string | Currency pair
 $associate_array['from'] = 56; // int | Start Millisecond Timestamp
 $associate_array['to'] = 56; // int | End Millisecond Timestamp
+$associate_array['order_id'] = 56; // int | Return fills for the specified platform order ID.
 
 try {
     $result = $apiInstance->listCrossexHistoryTrades($associate_array);
@@ -2272,6 +2279,7 @@ Name | Type | Description  | Notes
  **symbol** | **string**| Currency pair | [optional]
  **from** | **int**| Start Millisecond Timestamp | [optional]
  **to** | **int**| End Millisecond Timestamp | [optional]
+ **order_id** | **int**| Return fills for the specified platform order ID. | [optional]
 
 ### Return type
 

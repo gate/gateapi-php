@@ -76,7 +76,8 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
         'stp_id' => 'int',
         'stp_act' => 'string',
         'amend_text' => 'string',
-        'pid' => 'int'
+        'pid' => 'int',
+        'rpi_taker_access' => 'bool'
     ];
 
     /**
@@ -106,7 +107,8 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
         'stp_id' => null,
         'stp_act' => null,
         'amend_text' => null,
-        'pid' => 'int64'
+        'pid' => 'int64',
+        'rpi_taker_access' => null
     ];
 
     /**
@@ -178,7 +180,8 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
         'stp_id' => 'stp_id',
         'stp_act' => 'stp_act',
         'amend_text' => 'amend_text',
-        'pid' => 'pid'
+        'pid' => 'pid',
+        'rpi_taker_access' => 'rpi_taker_access'
     ];
 
     /**
@@ -208,7 +211,8 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
         'stp_id' => 'setStpId',
         'stp_act' => 'setStpAct',
         'amend_text' => 'setAmendText',
-        'pid' => 'setPid'
+        'pid' => 'setPid',
+        'rpi_taker_access' => 'setRpiTakerAccess'
     ];
 
     /**
@@ -238,7 +242,8 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
         'stp_id' => 'getStpId',
         'stp_act' => 'getStpAct',
         'amend_text' => 'getAmendText',
-        'pid' => 'getPid'
+        'pid' => 'getPid',
+        'rpi_taker_access' => 'getRpiTakerAccess'
     ];
 
     /**
@@ -397,6 +402,8 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
         $this->container['amend_text'] = isset($data['amend_text']) ? $data['amend_text'] : null;
         
         $this->container['pid'] = isset($data['pid']) ? $data['pid'] : null;
+        
+        $this->container['rpi_taker_access'] = isset($data['rpi_taker_access']) ? $data['rpi_taker_access'] : false;
         
     }
 
@@ -1033,6 +1040,31 @@ class FuturesBBOOrder implements ModelInterface, ArrayAccess
     {
         
         $this->container['pid'] = $pid;
+
+        return $this;
+    }
+
+    /**
+     * Gets rpi_taker_access
+     *
+     * @return bool|null
+     */
+    public function getRpiTakerAccess()
+    {
+        return $this->container['rpi_taker_access'];
+    }
+
+    /**
+     * Sets rpi_taker_access
+     *
+     * @param bool|null $rpi_taker_access Whether to request RPI taker eligibility for this order through Speed Bump. Only BBO orders with `tif=ioc` or `tif=fok` are supported. Omitting `tif` defaults to `gtc`, which cannot use true. true: accept the platform wait to obtain RPI taker eligibility for this order; false or omitted: preserve existing order behavior. The platform sets the wait, initially 20 ms. This is not total request latency and does not guarantee a fill. Single orders only. See [RPI liquidity access (Speed Bump)](/apiv4/en/#rpi-taker-access).
+     *
+     * @return $this
+     */
+    public function setRpiTakerAccess($rpi_taker_access)
+    {
+        
+        $this->container['rpi_taker_access'] = $rpi_taker_access;
 
         return $this;
     }

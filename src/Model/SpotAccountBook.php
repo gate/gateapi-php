@@ -435,7 +435,7 @@ class SpotAccountBook implements ModelInterface, ArrayAccess
     /**
      * Sets code
      *
-     * @param string|null $code Account change code, see [Asset Record Code] (Asset Record Code)
+     * @param string|null $code Account change code. See [Account book codes](https://www.gate.com/docs/developers/apiv4/en/#accountbook-code).
      *
      * @return $this
      */

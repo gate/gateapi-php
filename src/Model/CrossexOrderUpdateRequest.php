@@ -244,7 +244,7 @@ class CrossexOrderUpdateRequest implements ModelInterface, ArrayAccess
     /**
      * Sets qty
      *
-     * @param string|null $qty modify amount
+     * @param string|null $qty New quantity. Omit this field or send `\"0\"` to keep the current quantity.
      *
      * @return $this
      */
@@ -269,7 +269,7 @@ class CrossexOrderUpdateRequest implements ModelInterface, ArrayAccess
     /**
      * Sets price
      *
-     * @param string|null $price modify price
+     * @param string|null $price New price. Omit this field or send `\"0\"` to keep the current price.
      *
      * @return $this
      */

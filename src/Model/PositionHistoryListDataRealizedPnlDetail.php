@@ -301,7 +301,7 @@ class PositionHistoryListDataRealizedPnlDetail implements ModelInterface, ArrayA
     /**
      * Sets fee
      *
-     * @param string|null $fee fee
+     * @param string|null $fee Fee
      *
      * @return $this
      */

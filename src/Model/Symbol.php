@@ -418,7 +418,7 @@ class Symbol implements ModelInterface, ArrayAccess
     /**
      * Sets exchange_type
      *
-     * @param string $exchange_type Exchange type (BINANCE / OKX / GATE / BYBIT / KRAKEN / HYPERLIQUID / DERIBIT / LIGHTER). Stocks and ETFs return the listing market (US / HK / KR / JP)
+     * @param string $exchange_type Trading venue (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, or `ASTER`). For stocks and ETFs, returns the listing market (`US`, `HK`, `KR`, or `JP`).
      *
      * @return $this
      */
@@ -468,7 +468,7 @@ class Symbol implements ModelInterface, ArrayAccess
     /**
      * Sets state
      *
-     * @param string $state Status (`live` running / `suspend` paused).
+     * @param string $state Trading status (`live`: active, `suspend`: suspended, `rebase`: contract position adjustment has started)
      *
      * @return $this
      */
@@ -593,7 +593,7 @@ class Symbol implements ModelInterface, ArrayAccess
     /**
      * Sets max_num_orders
      *
-     * @param string $max_num_orders maximumopen orderamount
+     * @param string $max_num_orders Maximum number of open orders
      *
      * @return $this
      */

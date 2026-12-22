@@ -490,7 +490,7 @@ class AutoInvestOrderItem implements ModelInterface, ArrayAccess
     /**
      * Sets side
      *
-     * @param int $side direction
+     * @param int $side Direction
      *
      * @return $this
      */

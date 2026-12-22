@@ -64,6 +64,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
         'side' => 'string',
         'qty' => 'string',
         'price' => 'string',
+        'fx_rate' => 'string',
         'fee' => 'string',
         'fee_coin' => 'string',
         'fee_rate' => 'string',
@@ -90,6 +91,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
         'side' => null,
         'qty' => null,
         'price' => null,
+        'fx_rate' => null,
         'fee' => null,
         'fee_coin' => null,
         'fee_rate' => null,
@@ -158,6 +160,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
         'side' => 'side',
         'qty' => 'qty',
         'price' => 'price',
+        'fx_rate' => 'fx_rate',
         'fee' => 'fee',
         'fee_coin' => 'fee_coin',
         'fee_rate' => 'fee_rate',
@@ -184,6 +187,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
         'side' => 'setSide',
         'qty' => 'setQty',
         'price' => 'setPrice',
+        'fx_rate' => 'setFxRate',
         'fee' => 'setFee',
         'fee_coin' => 'setFeeCoin',
         'fee_rate' => 'setFeeRate',
@@ -210,6 +214,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
         'side' => 'getSide',
         'qty' => 'getQty',
         'price' => 'getPrice',
+        'fx_rate' => 'getFxRate',
         'fee' => 'getFee',
         'fee_coin' => 'getFeeCoin',
         'fee_rate' => 'getFeeRate',
@@ -299,6 +304,8 @@ class CrossexTrade implements ModelInterface, ArrayAccess
         $this->container['qty'] = isset($data['qty']) ? $data['qty'] : null;
         
         $this->container['price'] = isset($data['price']) ? $data['price'] : null;
+        
+        $this->container['fx_rate'] = isset($data['fx_rate']) ? $data['fx_rate'] : null;
         
         $this->container['fee'] = isset($data['fee']) ? $data['fee'] : null;
         
@@ -480,7 +487,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
     /**
      * Sets exchange_type
      *
-     * @param string|null $exchange_type Exchange
+     * @param string|null $exchange_type Trading venue. For a stock or ETF fill, returns the listing market (`US`, `HK`, `KR`, or `JP`).
      *
      * @return $this
      */
@@ -505,7 +512,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
     /**
      * Sets business_type
      *
-     * @param string|null $business_type Business Type
+     * @param string|null $business_type Business type. The value is `STOCK` for a stock or `ETF` for an ETF.
      *
      * @return $this
      */
@@ -593,6 +600,31 @@ class CrossexTrade implements ModelInterface, ArrayAccess
     }
 
     /**
+     * Gets fx_rate
+     *
+     * @return string|null
+     */
+    public function getFxRate()
+    {
+        return $this->container['fx_rate'];
+    }
+
+    /**
+     * Sets fx_rate
+     *
+     * @param string|null $fx_rate Settlement exchange rate used for this stock or ETF fill, as a decimal string. The value is the amount of USDT per unit of the listing market's quote currency. This field may be absent from older fills.
+     *
+     * @return $this
+     */
+    public function setFxRate($fx_rate)
+    {
+        
+        $this->container['fx_rate'] = $fx_rate;
+
+        return $this;
+    }
+
+    /**
      * Gets fee
      *
      * @return string|null
@@ -605,7 +637,7 @@ class CrossexTrade implements ModelInterface, ArrayAccess
     /**
      * Sets fee
      *
-     * @param string|null $fee fee
+     * @param string|null $fee Fee
      *
      * @return $this
      */

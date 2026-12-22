@@ -5208,16 +5208,16 @@ class SpotApi
      *
      * Create order
      *
-     * @param  \GateApi\Model\Order $order order (required)
+     * @param  \GateApi\Model\CreateSpotOrder $create_spot_order create_spot_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\Order
      */
-    public function createOrder($order, $x_gate_exptime = null)
+    public function createOrder($create_spot_order, $x_gate_exptime = null)
     {
-        list($response) = $this->createOrderWithHttpInfo($order, $x_gate_exptime);
+        list($response) = $this->createOrderWithHttpInfo($create_spot_order, $x_gate_exptime);
         return $response;
     }
 
@@ -5226,16 +5226,16 @@ class SpotApi
      *
      * Create order
      *
-     * @param  \GateApi\Model\Order $order (required)
+     * @param  \GateApi\Model\CreateSpotOrder $create_spot_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\Order, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createOrderWithHttpInfo($order, $x_gate_exptime = null)
+    public function createOrderWithHttpInfo($create_spot_order, $x_gate_exptime = null)
     {
-        $request = $this->createOrderRequest($order, $x_gate_exptime);
+        $request = $this->createOrderRequest($create_spot_order, $x_gate_exptime);
 
         $options = $this->createHttpClientOption();
         try {
@@ -5284,15 +5284,15 @@ class SpotApi
      *
      * Create order
      *
-     * @param  \GateApi\Model\Order $order (required)
+     * @param  \GateApi\Model\CreateSpotOrder $create_spot_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOrderAsync($order, $x_gate_exptime = null)
+    public function createOrderAsync($create_spot_order, $x_gate_exptime = null)
     {
-        return $this->createOrderAsyncWithHttpInfo($order, $x_gate_exptime)
+        return $this->createOrderAsyncWithHttpInfo($create_spot_order, $x_gate_exptime)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -5305,16 +5305,16 @@ class SpotApi
      *
      * Create order
      *
-     * @param  \GateApi\Model\Order $order (required)
+     * @param  \GateApi\Model\CreateSpotOrder $create_spot_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOrderAsyncWithHttpInfo($order, $x_gate_exptime = null)
+    public function createOrderAsyncWithHttpInfo($create_spot_order, $x_gate_exptime = null)
     {
         $returnType = '\GateApi\Model\Order';
-        $request = $this->createOrderRequest($order, $x_gate_exptime);
+        $request = $this->createOrderRequest($create_spot_order, $x_gate_exptime);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -5357,18 +5357,18 @@ class SpotApi
     /**
      * Create request for operation 'createOrder'
      *
-     * @param  \GateApi\Model\Order $order (required)
+     * @param  \GateApi\Model\CreateSpotOrder $create_spot_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function createOrderRequest($order, $x_gate_exptime = null)
+    protected function createOrderRequest($create_spot_order, $x_gate_exptime = null)
     {
-        // verify the required parameter 'order' is set
-        if ($order === null || (is_array($order) && count($order) === 0)) {
+        // verify the required parameter 'create_spot_order' is set
+        if ($create_spot_order === null || (is_array($create_spot_order) && count($create_spot_order) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $order when calling createOrder'
+                'Missing the required parameter $create_spot_order when calling createOrder'
             );
         }
 
@@ -5386,8 +5386,8 @@ class SpotApi
 
         // body params
         $_tempBody = null;
-        if (isset($order)) {
-            $_tempBody = $order;
+        if (isset($create_spot_order)) {
+            $_tempBody = $create_spot_order;
         }
 
         // Preserve content-type preference when multiple encodings are allowed,

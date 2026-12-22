@@ -460,7 +460,7 @@ No authorization required
 
 ## listFuturesTrades
 
-> \GateApi\Model\FuturesTrade[] listFuturesTrades($settle, $contract, $limit, $offset, $last_id, $from, $to)
+> \GateApi\Model\FuturesTrade[] listFuturesTrades($settle, $contract, $limit, $offset, $last_id, $from, $to, $time_unit)
 
 Futures market transaction records
 
@@ -483,6 +483,7 @@ $associate_array['offset'] = 0; // int | List offset, starting from 0
 $associate_array['last_id'] = '12345'; // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use `from` and `to` instead to limit time range
 $associate_array['from'] = 1546905600; // int | Specify starting time in Unix seconds. If not specified, `to` and `limit` will be used to limit response items. If items between `from` and `to` are more than `limit`, only `limit` number will be returned.
 $associate_array['to'] = 1546935600; // int | Specify end time in Unix seconds, default to current time.
+$associate_array['time_unit'] = 'microsecond'; // string | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds.
 
 try {
     $result = $apiInstance->listFuturesTrades($associate_array);
@@ -509,6 +510,7 @@ Name | Type | Description  | Notes
  **last_id** | **string**| Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range | [optional]
  **from** | **int**| Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. | [optional]
  **to** | **int**| Specify end time in Unix seconds, default to current time. | [optional]
+ **time_unit** | **string**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional]
 
 ### Return type
 
@@ -2446,7 +2448,7 @@ Name | Type | Description  | Notes
 
 ## createFuturesOrder
 
-> \GateApi\Model\FuturesOrder createFuturesOrder($settle, $futures_order, $x_gate_exptime)
+> \GateApi\Model\FuturesOrder createFuturesOrder($settle, $create_futures_order, $x_gate_exptime)
 
 Place futures order
 
@@ -2469,11 +2471,11 @@ $apiInstance = new GateApi\Api\FuturesApi(
     $config
 );
 $settle = 'usdt'; // string | Perpetual futures settlement currency
-$futures_order = new \GateApi\Model\FuturesOrder(); // \GateApi\Model\FuturesOrder | 
+$create_futures_order = new \GateApi\Model\CreateFuturesOrder(); // \GateApi\Model\CreateFuturesOrder | 
 $x_gate_exptime = '1689560679123'; // string | Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected
 
 try {
-    $result = $apiInstance->createFuturesOrder($settle, $futures_order, $x_gate_exptime);
+    $result = $apiInstance->createFuturesOrder($settle, $create_futures_order, $x_gate_exptime);
     print_r($result);
 } catch (GateApi\GateApiException $e) {
     echo "Gate API Exception: label: {$e->getLabel()}, message: {$e->getMessage()}" . PHP_EOL;
@@ -2489,7 +2491,7 @@ try {
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **settle** | **string**| Perpetual futures settlement currency |
- **futures_order** | [**\GateApi\Model\FuturesOrder**](../Model/FuturesOrder.md)|  |
+ **create_futures_order** | [**\GateApi\Model\CreateFuturesOrder**](../Model/CreateFuturesOrder.md)|  |
  **x_gate_exptime** | **string**| Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected | [optional]
 
 ### Return type
@@ -2590,6 +2592,8 @@ Name | Type | Description  | Notes
 
 Query futures order list by time range
 
+The optional `time_unit` query parameter sets the timestamp unit for `from` and `to`. Use `s` for seconds, `ms` for milliseconds, or `us` for microseconds. The default is Unix seconds. Other non-empty values cause a parameter error.  Milliseconds and microseconds apply only on order query paths that support them. For compatibility with all query paths, omit `time_unit` and send `from` and `to` as Unix seconds.
+
 ### Example
 
 ```php
@@ -2662,7 +2666,7 @@ Name | Type | Description  | Notes
 
 Place batch futures orders
 
-- Up to 10 orders per request - If any of the order's parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the `succeeded` field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the `label` field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
+- This endpoint does not support `rpi_taker_access`. Omit it from every order; a batch request does not obtain RPI taker eligibility through this feature. - Up to 10 orders per request - If any of the order's parameters are missing or in the wrong format, all of them will not be executed, and a http status 400 error will be returned directly - If the parameters are checked and passed, all are executed. Even if there is a business logic error in the middle (such as insufficient funds), it will not affect other execution orders - The returned result is in array format, and the order corresponds to the orders in the request body - In the returned result, the `succeeded` field of type bool indicates whether the execution was successful or not - If the execution is successful, the normal order content is included; if the execution fails, the `label` field is included to indicate the cause of the error - In the rate limiting, each order is counted individually
 
 ### Example
 
@@ -2922,7 +2926,7 @@ Name | Type | Description  | Notes
 
 ## getMyTrades
 
-> \GateApi\Model\MyFuturesTrade[] getMyTrades($settle, $contract, $order, $limit, $offset, $last_id)
+> \GateApi\Model\MyFuturesTrade[] getMyTrades($settle, $contract, $order, $limit, $offset, $last_id, $time_unit)
 
 Query personal trading records
 
@@ -2950,6 +2954,7 @@ $associate_array['order'] = 12345; // int | Futures order ID, return related dat
 $associate_array['limit'] = 100; // int | Maximum number of records returned in a single list
 $associate_array['offset'] = 0; // int | List offset, starting from 0
 $associate_array['last_id'] = '12345'; // string | Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using 'GET /futures/{settle}/my_trades_timerange'.
+$associate_array['time_unit'] = 'microsecond'; // string | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds.
 
 try {
     $result = $apiInstance->getMyTrades($associate_array);
@@ -2975,6 +2980,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **int**| List offset, starting from 0 | [optional] [default to 0]
  **last_id** | **string**| Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. | [optional]
+ **time_unit** | **string**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional]
 
 ### Return type
 
@@ -2996,7 +3002,7 @@ Name | Type | Description  | Notes
 
 ## getMyTradesWithTimeRange
 
-> \GateApi\Model\MyFuturesTradeTimeRange[] getMyTradesWithTimeRange($settle, $contract, $from, $to, $limit, $offset, $role)
+> \GateApi\Model\MyFuturesTradeTimeRange[] getMyTradesWithTimeRange($settle, $contract, $from, $to, $limit, $offset, $role, $time_unit)
 
 Query personal trading records by time range
 
@@ -3023,6 +3029,7 @@ $associate_array['to'] = 1547706332; // int | Termination Timestamp  Specify the
 $associate_array['limit'] = 100; // int | Maximum number of records returned in a single list
 $associate_array['offset'] = 0; // int | List offset, starting from 0
 $associate_array['role'] = 'maker'; // string | Query role, maker or taker
+$associate_array['time_unit'] = 'microsecond'; // string | Set to `microsecond` to receive the `create_time_us` field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the `time_unit` query parameter. On trade endpoints that accept a time range, send `from` and `to` as Unix seconds.
 
 try {
     $result = $apiInstance->getMyTradesWithTimeRange($associate_array);
@@ -3049,6 +3056,7 @@ Name | Type | Description  | Notes
  **limit** | **int**| Maximum number of records returned in a single list | [optional] [default to 100]
  **offset** | **int**| List offset, starting from 0 | [optional] [default to 0]
  **role** | **string**| Query role, maker or taker | [optional]
+ **time_unit** | **string**| Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. | [optional]
 
 ### Return type
 

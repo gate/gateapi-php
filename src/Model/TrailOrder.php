@@ -837,7 +837,7 @@ class TrailOrder implements ModelInterface, ArrayAccess
     /**
      * Sets reduce_only
      *
-     * @param bool|null $reduce_only Reduce Position Only
+     * @param bool|null $reduce_only Reduce only
      *
      * @return $this
      */

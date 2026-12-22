@@ -55,8 +55,8 @@ class CrossexTransferCoin implements ModelInterface, ArrayAccess
       */
     protected static $openAPITypes = [
         'coin' => 'string',
-        'min_trans_amount' => 'float',
-        'est_fee' => 'float',
+        'min_trans_amount' => 'string',
+        'est_fee' => 'string',
         'precision' => 'int',
         'is_disabled' => 'int'
     ];
@@ -294,7 +294,7 @@ class CrossexTransferCoin implements ModelInterface, ArrayAccess
     /**
      * Gets min_trans_amount
      *
-     * @return float
+     * @return string
      */
     public function getMinTransAmount()
     {
@@ -304,7 +304,7 @@ class CrossexTransferCoin implements ModelInterface, ArrayAccess
     /**
      * Sets min_trans_amount
      *
-     * @param float $min_trans_amount Minimum transfer amount (estimated fee included)
+     * @param string $min_trans_amount Minimum transfer amount, including the estimated fee, as a decimal string
      *
      * @return $this
      */
@@ -319,7 +319,7 @@ class CrossexTransferCoin implements ModelInterface, ArrayAccess
     /**
      * Gets est_fee
      *
-     * @return float
+     * @return string
      */
     public function getEstFee()
     {
@@ -329,7 +329,7 @@ class CrossexTransferCoin implements ModelInterface, ArrayAccess
     /**
      * Sets est_fee
      *
-     * @param float $est_fee Estimated Fee
+     * @param string $est_fee Estimated fee as a decimal string
      *
      * @return $this
      */

@@ -301,7 +301,7 @@ class CrossexAccountUpdateRequest implements ModelInterface, ArrayAccess
     /**
      * Sets exchange_type
      *
-     * @param string|null $exchange_type Exchange (`BINANCE` / `OKX` / `GATE` / `BYBIT` / `KRAKEN` / `HYPERLIQUID` / `DERIBIT` / `LIGHTER` / `CROSSEX`). When account mode is `ISOLATED_EXCHANGE`, the exchange must be specified to adjust futures position mode.
+     * @param string|null $exchange_type Exchange whose futures position mode to change (`BINANCE`, `OKX`, `GATE`, `BYBIT`, `KRAKEN`, `HYPERLIQUID`, `DERIBIT`, `LIGHTER`, `ASTER`, or `CROSSEX`). This field is required for a position-mode change when the current account mode is `ISOLATED_EXCHANGE`.
      *
      * @return $this
      */

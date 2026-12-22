@@ -33,7 +33,7 @@ use \GateApi\ObjectSerializer;
  * AccountBalance Class Doc Comment
  *
  * @category Class
- * @description Total balances calculated with specified currency unit
+ * @description Total account balance converted to the target currency
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com

@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **withdraw_order_id** | **string** | Client order id, up to 32 length and can only include 0-9, A-Z, a-z, underscore(_), hyphen(-) or dot(.) | [optional] 
 **timestamp** | **string** | Operation time | [optional] [readonly] 
 **amount** | **string** | Token amount | 
-**fee** | **string** | fee | [optional] [readonly] 
+**fee** | **string** | Fee | [optional] [readonly] 
 **currency** | **string** | Currency name | 
 **address** | **string** | Withdrawal address | [optional] 
 **type** | **string** | Business Type | [optional] 

@@ -57,6 +57,7 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
         'user_id' => 'string',
         'coin' => 'string',
         'exchange_type' => 'string',
+        'price' => 'string',
         'balance' => 'string',
         'upnl' => 'string',
         'equity' => 'string',
@@ -77,6 +78,7 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
         'user_id' => null,
         'coin' => null,
         'exchange_type' => null,
+        'price' => null,
         'balance' => null,
         'upnl' => null,
         'equity' => null,
@@ -139,6 +141,7 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
         'user_id' => 'user_id',
         'coin' => 'coin',
         'exchange_type' => 'exchange_type',
+        'price' => 'price',
         'balance' => 'balance',
         'upnl' => 'upnl',
         'equity' => 'equity',
@@ -159,6 +162,7 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
         'user_id' => 'setUserId',
         'coin' => 'setCoin',
         'exchange_type' => 'setExchangeType',
+        'price' => 'setPrice',
         'balance' => 'setBalance',
         'upnl' => 'setUpnl',
         'equity' => 'setEquity',
@@ -179,6 +183,7 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
         'user_id' => 'getUserId',
         'coin' => 'getCoin',
         'exchange_type' => 'getExchangeType',
+        'price' => 'getPrice',
         'balance' => 'getBalance',
         'upnl' => 'getUpnl',
         'equity' => 'getEquity',
@@ -255,6 +260,8 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
         $this->container['coin'] = isset($data['coin']) ? $data['coin'] : null;
         
         $this->container['exchange_type'] = isset($data['exchange_type']) ? $data['exchange_type'] : null;
+        
+        $this->container['price'] = isset($data['price']) ? $data['price'] : null;
         
         $this->container['balance'] = isset($data['balance']) ? $data['balance'] : null;
         
@@ -377,6 +384,31 @@ class CrossexAccountAsset implements ModelInterface, ArrayAccess
     {
         
         $this->container['exchange_type'] = $exchange_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets price
+     *
+     * @return string|null
+     */
+    public function getPrice()
+    {
+        return $this->container['price'];
+    }
+
+    /**
+     * Sets price
+     *
+     * @param string|null $price Asset valuation price in USDT. Returns `\"1\"` for USDT. For other assets, returns the index price if available, or the latest price for the corresponding spot pair if no index price is available.
+     *
+     * @return $this
+     */
+    public function setPrice($price)
+    {
+        
+        $this->container['price'] = $price;
 
         return $this;
     }

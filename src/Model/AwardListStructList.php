@@ -444,7 +444,7 @@ class AwardListStructList implements ModelInterface, ArrayAccess
     /**
      * Sets fee
      *
-     * @param string $fee fee
+     * @param string $fee Fee
      *
      * @return $this
      */

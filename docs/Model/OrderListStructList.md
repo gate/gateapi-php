@@ -12,6 +12,6 @@ Name | Type | Description | Notes
 **redeem_stamp** | **int** | Redemption credit time | 
 **create_stamp** | **int** | Order time | 
 **exchange_amount** | **string** | Exchange rate | 
-**fee** | **string** | fee | 
+**fee** | **string** | Fee | 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

@@ -1131,6 +1131,7 @@ class CrossExApi
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
      * @param  string $coin Query by specified currency name (optional)
+     * @param  string $status Filter by transfer status (optional)
      * @param  string $order_id Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) (optional)
      * @param  int $from Start timestamp for the query (optional)
      * @param  int $to End timestamp for the query, defaults to current time if not specified (optional)
@@ -1155,6 +1156,7 @@ class CrossExApi
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
      * @param  string $coin Query by specified currency name (optional)
+     * @param  string $status Filter by transfer status (optional)
      * @param  string $order_id Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) (optional)
      * @param  int $from Start timestamp for the query (optional)
      * @param  int $to End timestamp for the query, defaults to current time if not specified (optional)
@@ -1219,6 +1221,7 @@ class CrossExApi
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
      * @param  string $coin Query by specified currency name (optional)
+     * @param  string $status Filter by transfer status (optional)
      * @param  string $order_id Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) (optional)
      * @param  int $from Start timestamp for the query (optional)
      * @param  int $to End timestamp for the query, defaults to current time if not specified (optional)
@@ -1246,6 +1249,7 @@ class CrossExApi
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
      * @param  string $coin Query by specified currency name (optional)
+     * @param  string $status Filter by transfer status (optional)
      * @param  string $order_id Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) (optional)
      * @param  int $from Start timestamp for the query (optional)
      * @param  int $to End timestamp for the query, defaults to current time if not specified (optional)
@@ -1304,6 +1308,7 @@ class CrossExApi
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
      * @param  string $coin Query by specified currency name (optional)
+     * @param  string $status Filter by transfer status (optional)
      * @param  string $order_id Supports querying by the order ID returned when creating an order (tx_id), as well as a user-defined custom ID specified at creation (text) (optional)
      * @param  int $from Start timestamp for the query (optional)
      * @param  int $to End timestamp for the query, defaults to current time if not specified (optional)
@@ -1317,6 +1322,7 @@ class CrossExApi
     {
         // unbox the parameters from the associative array
         $coin = array_key_exists('coin', $associative_array) ? $associative_array['coin'] : null;
+        $status = array_key_exists('status', $associative_array) ? $associative_array['status'] : null;
         $order_id = array_key_exists('order_id', $associative_array) ? $associative_array['order_id'] : null;
         $from = array_key_exists('from', $associative_array) ? $associative_array['from'] : null;
         $to = array_key_exists('to', $associative_array) ? $associative_array['to'] : null;
@@ -1342,6 +1348,20 @@ class CrossExApi
             }
             else {
                 $queryParams['coin'] = $coin;
+            }
+        }
+
+        // query params
+        if ($status !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($status) && true) {
+                foreach($status as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['status'] = $status;
             }
         }
 
@@ -3473,7 +3493,7 @@ class CrossExApi
      *
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
-     * @param  string $exchange_type Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). (optional)
+     * @param  string $exchange_type Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -3492,7 +3512,7 @@ class CrossExApi
      *
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
-     * @param  string $exchange_type Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). (optional)
+     * @param  string $exchange_type Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -3551,7 +3571,7 @@ class CrossExApi
      *
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
-     * @param  string $exchange_type Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). (optional)
+     * @param  string $exchange_type Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -3573,7 +3593,7 @@ class CrossExApi
      *
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
-     * @param  string $exchange_type Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). (optional)
+     * @param  string $exchange_type Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -3626,7 +3646,7 @@ class CrossExApi
      *
      * Note: the input parameter is an associative array with the keys listed as the parameter name below
      *
-     * @param  string $exchange_type Trading venue identifier. Omit in cross-exchange mode; required in isolated-per-venue mode (&#x60;BINANCE&#x60; / &#x60;OKX&#x60; / &#x60;GATE&#x60; / &#x60;BYBIT&#x60; / &#x60;KRAKEN&#x60; / &#x60;HYPERLIQUID&#x60; / &#x60;DERIBIT&#x60; / &#x60;LIGHTER&#x60;). (optional)
+     * @param  string $exchange_type Trading venue identifier. Omit this parameter in cross-exchange account mode (&#x60;CROSS_EXCHANGE&#x60;). In exchange-specific account mode (&#x60;ISOLATED_EXCHANGE&#x60;), specify one of &#x60;BINANCE&#x60;, &#x60;OKX&#x60;, &#x60;GATE&#x60;, &#x60;BYBIT&#x60;, &#x60;KRAKEN&#x60;, &#x60;HYPERLIQUID&#x60;, &#x60;DERIBIT&#x60;, &#x60;LIGHTER&#x60;, or &#x60;ASTER&#x60;. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -7913,7 +7933,9 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
-     * @param  string $attributes Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. (optional)
+     * @param  string $attributes Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). (optional)
+     * @param  int $order_id Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. (optional)
+     * @param  string $text Filter by an exact match on the client order ID (&#x60;text&#x60;). (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -7937,7 +7959,9 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
-     * @param  string $attributes Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. (optional)
+     * @param  string $attributes Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). (optional)
+     * @param  int $order_id Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. (optional)
+     * @param  string $text Filter by an exact match on the client order ID (&#x60;text&#x60;). (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -8001,7 +8025,9 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
-     * @param  string $attributes Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. (optional)
+     * @param  string $attributes Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). (optional)
+     * @param  int $order_id Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. (optional)
+     * @param  string $text Filter by an exact match on the client order ID (&#x60;text&#x60;). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -8028,7 +8054,9 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
-     * @param  string $attributes Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. (optional)
+     * @param  string $attributes Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). (optional)
+     * @param  int $order_id Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. (optional)
+     * @param  string $text Filter by an exact match on the client order ID (&#x60;text&#x60;). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -8086,7 +8114,9 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
-     * @param  string $attributes Order attributes (&#x60;COMMON&#x60; normal / &#x60;LIQ&#x60; liquidation takeover / &#x60;REDUCE&#x60; liquidation reduction / &#x60;ADL&#x60; auto-deleverage / &#x60;SETTLEMENT&#x60; delisting settlement). Multiple values, comma-separated. (optional)
+     * @param  string $attributes Filter by order attribute. Separate multiple values with commas. Supported values are &#x60;COMMON&#x60; (regular order), &#x60;LIQ&#x60; (liquidation takeover order), &#x60;REDUCE&#x60; (position reduction during liquidation), &#x60;ADL&#x60; (auto-deleveraging order), &#x60;SETTLEMENT&#x60; (delisting settlement order), and &#x60;REBASE&#x60; (system-generated rebase order). (optional)
+     * @param  int $order_id Filter by exact platform order ID. If &#x60;text&#x60; is also provided, records must match both filters. (optional)
+     * @param  string $text Filter by an exact match on the client order ID (&#x60;text&#x60;). (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -8100,6 +8130,8 @@ class CrossExApi
         $from = array_key_exists('from', $associative_array) ? $associative_array['from'] : null;
         $to = array_key_exists('to', $associative_array) ? $associative_array['to'] : null;
         $attributes = array_key_exists('attributes', $associative_array) ? $associative_array['attributes'] : null;
+        $order_id = array_key_exists('order_id', $associative_array) ? $associative_array['order_id'] : null;
+        $text = array_key_exists('text', $associative_array) ? $associative_array['text'] : null;
 
 
         $resourcePath = '/crossex/history_orders';
@@ -8190,6 +8222,34 @@ class CrossExApi
             }
             else {
                 $queryParams['attributes'] = $attributes;
+            }
+        }
+
+        // query params
+        if ($order_id !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($order_id) && true) {
+                foreach($order_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['order_id'] = $order_id;
+            }
+        }
+
+        // query params
+        if ($text !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($text) && true) {
+                foreach($text as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['text'] = $text;
             }
         }
 
@@ -9333,6 +9393,7 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
+     * @param  int $order_id Return fills for the specified platform order ID. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -9356,6 +9417,7 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
+     * @param  int $order_id Return fills for the specified platform order ID. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -9419,6 +9481,7 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
+     * @param  int $order_id Return fills for the specified platform order ID. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -9445,6 +9508,7 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
+     * @param  int $order_id Return fills for the specified platform order ID. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -9502,6 +9566,7 @@ class CrossExApi
      * @param  string $symbol Currency pair (optional)
      * @param  int $from Start Millisecond Timestamp (optional)
      * @param  int $to End Millisecond Timestamp (optional)
+     * @param  int $order_id Return fills for the specified platform order ID. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -9514,6 +9579,11 @@ class CrossExApi
         $symbol = array_key_exists('symbol', $associative_array) ? $associative_array['symbol'] : null;
         $from = array_key_exists('from', $associative_array) ? $associative_array['from'] : null;
         $to = array_key_exists('to', $associative_array) ? $associative_array['to'] : null;
+        $order_id = array_key_exists('order_id', $associative_array) ? $associative_array['order_id'] : null;
+
+        if ($order_id !== null && $order_id < 0) {
+            throw new \InvalidArgumentException('invalid value for "$order_id" when calling CrossExApi.listCrossexHistoryTrades, must be bigger than or equal to 0.');
+        }
 
 
         $resourcePath = '/crossex/history_trades';
@@ -9590,6 +9660,20 @@ class CrossExApi
             }
             else {
                 $queryParams['to'] = $to;
+            }
+        }
+
+        // query params
+        if ($order_id !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($order_id) && true) {
+                foreach($order_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['order_id'] = $order_id;
             }
         }
 

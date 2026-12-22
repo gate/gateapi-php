@@ -405,7 +405,7 @@ class CreateChaseOrderReq implements ModelInterface, ArrayAccess
     /**
      * Sets price_limit
      *
-     * @param string $price_limit 最高追逐价，合法十进制字符串；未设置限价时请传 \"0\"
+     * @param string $price_limit Maximum chase price as a valid decimal string. Pass \"0\" when no price limit is set.
      *
      * @return $this
      */

@@ -268,7 +268,7 @@ class SubAccountCrossMarginBalance implements ModelInterface, ArrayAccess
     /**
      * Sets available
      *
-     * @param \GateApi\Model\SubCrossMarginAccount|null $available 账户余额信息
+     * @param \GateApi\Model\SubCrossMarginAccount|null $available Account balance information
      *
      * @return $this
      */

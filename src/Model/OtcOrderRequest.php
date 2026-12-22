@@ -226,6 +226,7 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
     const RECEIVE_TYPE_GATE = 'GATE';
     const RECEIVE_TYPE_RECIPIENT = 'RECIPIENT';
     const RECEIVE_TYPE_PERSON = 'PERSON';
+    const RECEIVE_TYPE_VA = 'VA';
     
 
     
@@ -241,6 +242,7 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
             self::RECEIVE_TYPE_GATE,
             self::RECEIVE_TYPE_RECIPIENT,
             self::RECEIVE_TYPE_PERSON,
+            self::RECEIVE_TYPE_VA,
         ];
     }
     
@@ -576,7 +578,7 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
     /**
      * Sets receive_type
      *
-     * @param string|null $receive_type Name used for the remittance. Allowed values depend on the user type: Corporate users: YOU (remit in your company's name), GATE (remit in Gate's name), RECIPIENT (remit in the recipient's name); Individual users: GATE (remit in Gate's name), PERSON (remit in the user's own name).
+     * @param string|null $receive_type Optional remittance designation. If provided, choose a value for your account type: Corporate accounts: `YOU` (remit in your company's name), `GATE` (remit in Gate's name), `RECIPIENT` (remit in the recipient's name), or `VA` (remit via a virtual account). Individual accounts: `GATE` (remit in Gate's name), `PERSON` (remit in your own name), or `VA` (remit via a virtual account).
      *
      * @return $this
      */

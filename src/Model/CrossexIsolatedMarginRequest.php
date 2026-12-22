@@ -307,7 +307,7 @@ class CrossexIsolatedMarginRequest implements ModelInterface, ArrayAccess
     /**
      * Sets margin
      *
-     * @param string $margin Margin adjustment amount. Positive values increase margin, while negative values decrease margin. Values with more than two decimal places are truncated to two decimal places
+     * @param string $margin Isolated margin adjustment amount. A positive value adds margin, and a negative value removes it. Values with more than two decimal places are truncated toward zero. When adding margin, the USDT equivalent of the added amount must be at most 80% of the account's available margin.
      *
      * @return $this
      */
@@ -332,7 +332,7 @@ class CrossexIsolatedMarginRequest implements ModelInterface, ArrayAccess
     /**
      * Sets position_side
      *
-     * @param string|null $position_side Position side (NONE/LONG/SHORT). Defaults to NONE for one-way positions if omitted
+     * @param string|null $position_side Position side. In one-way mode (`SINGLE`), omitting this field uses `NONE`. In hedge mode (`DUAL`), specify `LONG` or `SHORT`.
      *
      * @return $this
      */

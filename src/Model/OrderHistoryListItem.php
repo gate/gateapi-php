@@ -1020,7 +1020,7 @@ class OrderHistoryListItem implements ModelInterface, ArrayAccess
     /**
      * Sets commission
      *
-     * @param string|null $commission fee
+     * @param string|null $commission Fee
      *
      * @return $this
      */

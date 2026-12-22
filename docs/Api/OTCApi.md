@@ -19,6 +19,7 @@ Method | HTTP request | Description
 [**cancelOtcOrder**](OTCApi.md#cancelOtcOrder) | **POST** /otc/order/cancel | Fiat order cancellation
 [**listOtcOrders**](OTCApi.md#listOtcOrders) | **GET** /otc/order/list | Fiat order list
 [**listStableCoinOrders**](OTCApi.md#listStableCoinOrders) | **GET** /otc/stable_coin/order/list | Stablecoin order list
+[**getStableCoinOrderDetail**](OTCApi.md#getStableCoinOrderDetail) | **GET** /otc/stable_coin/order/detail | Stablecoin order details
 [**getOtcOrderDetail**](OTCApi.md#getOtcOrderDetail) | **GET** /otc/order/detail | Fiat order details
 
 
@@ -1007,6 +1008,68 @@ Name | Type | Description  | Notes
 ### Return type
 
 [**\GateApi\Model\OtcStableCoinOrderListResponse**](../Model/OtcStableCoinOrderListResponse.md)
+
+### Authorization
+
+[apiv4](../../README.md#apiv4)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints)
+[[Back to Model list]](../../README.md#documentation-for-models)
+[[Back to README]](../../README.md)
+
+
+## getStableCoinOrderDetail
+
+> \GateApi\Model\OtcStableCoinOrderDetailResponse getStableCoinOrderDetail($order_id)
+
+Stablecoin order details
+
+Use the `data.lists[].id` returned by the stablecoin order list as `order_id` to retrieve one online stablecoin order. Only online orders are supported. `pay_amount`, `get_amount`, `actual_get_amount` and `rate` are strings scaled by 10^8. Divide each detail value by 10^8 to recover its actual value. The order list returns display values. `status` is the order display status. `PROCESSING` means in progress, `DONE` means completed, and `FAILED` means failed. `transfer_status` retains the raw transfer status.
+
+### Example
+
+```php
+<?php
+require_once(__DIR__ . '/vendor/autoload.php');
+
+// Configure Gate APIv4 authorization: apiv4
+$config = GateApi\Configuration::getDefaultConfiguration()->setKey('YOUR_API_KEY')->setSecret('YOUR_API_SECRET');
+
+
+$apiInstance = new GateApi\Api\OTCApi(
+    // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
+    // This is optional, `GuzzleHttp\Client` will be used as default.
+    new GuzzleHttp\Client(),
+    $config
+);
+$order_id = 1; // int | Online stablecoin order ID from the order list field data.lists[].id
+
+try {
+    $result = $apiInstance->getStableCoinOrderDetail($order_id);
+    print_r($result);
+} catch (GateApi\GateApiException $e) {
+    echo "Gate API Exception: label: {$e->getLabel()}, message: {$e->getMessage()}" . PHP_EOL;
+} catch (Exception $e) {
+    echo 'Exception when calling OTCApi->getStableCoinOrderDetail: ', $e->getMessage(), PHP_EOL;
+}
+?>
+```
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **order_id** | **int**| Online stablecoin order ID from the order list field data.lists[].id |
+
+### Return type
+
+[**\GateApi\Model\OtcStableCoinOrderDetailResponse**](../Model/OtcStableCoinOrderDetailResponse.md)
 
 ### Authorization
 

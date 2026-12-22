@@ -329,7 +329,7 @@ class MockMarginResult implements ModelInterface, ArrayAccess
     /**
      * Sets max_loss
      *
-     * @param \GateApi\Model\ProfitLossRange|null $max_loss 最大损失
+     * @param \GateApi\Model\ProfitLossRange|null $max_loss Maximum loss
      *
      * @return $this
      */

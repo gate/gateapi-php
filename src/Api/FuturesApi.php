@@ -1988,6 +1988,7 @@ class FuturesApi
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)
      * @param  int $from Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)
      * @param  int $to Specify end time in Unix seconds, default to current time. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -2013,6 +2014,7 @@ class FuturesApi
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)
      * @param  int $from Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)
      * @param  int $to Specify end time in Unix seconds, default to current time. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -2078,6 +2080,7 @@ class FuturesApi
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)
      * @param  int $from Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)
      * @param  int $to Specify end time in Unix seconds, default to current time. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -2106,6 +2109,7 @@ class FuturesApi
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)
      * @param  int $from Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)
      * @param  int $to Specify end time in Unix seconds, default to current time. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -2165,6 +2169,7 @@ class FuturesApi
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. Use &#x60;from&#x60; and &#x60;to&#x60; instead to limit time range (optional)
      * @param  int $from Specify starting time in Unix seconds. If not specified, &#x60;to&#x60; and &#x60;limit&#x60; will be used to limit response items. If items between &#x60;from&#x60; and &#x60;to&#x60; are more than &#x60;limit&#x60;, only &#x60;limit&#x60; number will be returned. (optional)
      * @param  int $to Specify end time in Unix seconds, default to current time. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -2179,6 +2184,7 @@ class FuturesApi
         $last_id = array_key_exists('last_id', $associative_array) ? $associative_array['last_id'] : null;
         $from = array_key_exists('from', $associative_array) ? $associative_array['from'] : null;
         $to = array_key_exists('to', $associative_array) ? $associative_array['to'] : null;
+        $time_unit = array_key_exists('time_unit', $associative_array) ? $associative_array['time_unit'] : null;
 
         // verify the required parameter 'settle' is set
         if ($settle === null || (is_array($settle) && count($settle) === 0)) {
@@ -2293,6 +2299,11 @@ class FuturesApi
             else {
                 $queryParams['to'] = $to;
             }
+        }
+
+        // header params
+        if ($time_unit !== null) {
+            $headerParams['timeUnit'] = ObjectSerializer::toHeaderValue($time_unit);
         }
 
         // path params
@@ -11601,16 +11612,16 @@ class FuturesApi
      * Place futures order
      *
      * @param  string $settle Perpetual futures settlement currency (required)
-     * @param  \GateApi\Model\FuturesOrder $futures_order futures_order (required)
+     * @param  \GateApi\Model\CreateFuturesOrder $create_futures_order create_futures_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\FuturesOrder
      */
-    public function createFuturesOrder($settle, $futures_order, $x_gate_exptime = null)
+    public function createFuturesOrder($settle, $create_futures_order, $x_gate_exptime = null)
     {
-        list($response) = $this->createFuturesOrderWithHttpInfo($settle, $futures_order, $x_gate_exptime);
+        list($response) = $this->createFuturesOrderWithHttpInfo($settle, $create_futures_order, $x_gate_exptime);
         return $response;
     }
 
@@ -11620,16 +11631,16 @@ class FuturesApi
      * Place futures order
      *
      * @param  string $settle Perpetual futures settlement currency (required)
-     * @param  \GateApi\Model\FuturesOrder $futures_order (required)
+     * @param  \GateApi\Model\CreateFuturesOrder $create_futures_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\FuturesOrder, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createFuturesOrderWithHttpInfo($settle, $futures_order, $x_gate_exptime = null)
+    public function createFuturesOrderWithHttpInfo($settle, $create_futures_order, $x_gate_exptime = null)
     {
-        $request = $this->createFuturesOrderRequest($settle, $futures_order, $x_gate_exptime);
+        $request = $this->createFuturesOrderRequest($settle, $create_futures_order, $x_gate_exptime);
 
         $options = $this->createHttpClientOption();
         try {
@@ -11679,15 +11690,15 @@ class FuturesApi
      * Place futures order
      *
      * @param  string $settle Perpetual futures settlement currency (required)
-     * @param  \GateApi\Model\FuturesOrder $futures_order (required)
+     * @param  \GateApi\Model\CreateFuturesOrder $create_futures_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFuturesOrderAsync($settle, $futures_order, $x_gate_exptime = null)
+    public function createFuturesOrderAsync($settle, $create_futures_order, $x_gate_exptime = null)
     {
-        return $this->createFuturesOrderAsyncWithHttpInfo($settle, $futures_order, $x_gate_exptime)
+        return $this->createFuturesOrderAsyncWithHttpInfo($settle, $create_futures_order, $x_gate_exptime)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -11701,16 +11712,16 @@ class FuturesApi
      * Place futures order
      *
      * @param  string $settle Perpetual futures settlement currency (required)
-     * @param  \GateApi\Model\FuturesOrder $futures_order (required)
+     * @param  \GateApi\Model\CreateFuturesOrder $create_futures_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createFuturesOrderAsyncWithHttpInfo($settle, $futures_order, $x_gate_exptime = null)
+    public function createFuturesOrderAsyncWithHttpInfo($settle, $create_futures_order, $x_gate_exptime = null)
     {
         $returnType = '\GateApi\Model\FuturesOrder';
-        $request = $this->createFuturesOrderRequest($settle, $futures_order, $x_gate_exptime);
+        $request = $this->createFuturesOrderRequest($settle, $create_futures_order, $x_gate_exptime);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -11754,13 +11765,13 @@ class FuturesApi
      * Create request for operation 'createFuturesOrder'
      *
      * @param  string $settle Perpetual futures settlement currency (required)
-     * @param  \GateApi\Model\FuturesOrder $futures_order (required)
+     * @param  \GateApi\Model\CreateFuturesOrder $create_futures_order (required)
      * @param  string $x_gate_exptime Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function createFuturesOrderRequest($settle, $futures_order, $x_gate_exptime = null)
+    protected function createFuturesOrderRequest($settle, $create_futures_order, $x_gate_exptime = null)
     {
         // verify the required parameter 'settle' is set
         if ($settle === null || (is_array($settle) && count($settle) === 0)) {
@@ -11768,10 +11779,10 @@ class FuturesApi
                 'Missing the required parameter $settle when calling createFuturesOrder'
             );
         }
-        // verify the required parameter 'futures_order' is set
-        if ($futures_order === null || (is_array($futures_order) && count($futures_order) === 0)) {
+        // verify the required parameter 'create_futures_order' is set
+        if ($create_futures_order === null || (is_array($create_futures_order) && count($create_futures_order) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $futures_order when calling createFuturesOrder'
+                'Missing the required parameter $create_futures_order when calling createFuturesOrder'
             );
         }
 
@@ -11798,8 +11809,8 @@ class FuturesApi
 
         // body params
         $_tempBody = null;
-        if (isset($futures_order)) {
-            $_tempBody = $futures_order;
+        if (isset($create_futures_order)) {
+            $_tempBody = $create_futures_order;
         }
 
         // Preserve content-type preference when multiple encodings are allowed,
@@ -13769,6 +13780,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -13793,6 +13805,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -13857,6 +13870,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -13884,6 +13898,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -13942,6 +13957,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $last_id Specify the starting point for this list based on a previously retrieved id  This parameter is deprecated. If you need to iterate through and retrieve more records, we recommend using &#39;GET /futures/{settle}/my_trades_timerange&#39;. (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -13955,6 +13971,7 @@ class FuturesApi
         $limit = array_key_exists('limit', $associative_array) ? $associative_array['limit'] : 100;
         $offset = array_key_exists('offset', $associative_array) ? $associative_array['offset'] : 0;
         $last_id = array_key_exists('last_id', $associative_array) ? $associative_array['last_id'] : null;
+        $time_unit = array_key_exists('time_unit', $associative_array) ? $associative_array['time_unit'] : null;
 
         // verify the required parameter 'settle' is set
         if ($settle === null || (is_array($settle) && count($settle) === 0)) {
@@ -14049,6 +14066,11 @@ class FuturesApi
             else {
                 $queryParams['last_id'] = $last_id;
             }
+        }
+
+        // header params
+        if ($time_unit !== null) {
+            $headerParams['timeUnit'] = ObjectSerializer::toHeaderValue($time_unit);
         }
 
         // path params
@@ -14147,6 +14169,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $role Query role, maker or taker (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -14172,6 +14195,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $role Query role, maker or taker (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
@@ -14237,6 +14261,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $role Query role, maker or taker (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -14265,6 +14290,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $role Query role, maker or taker (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
@@ -14324,6 +14350,7 @@ class FuturesApi
      * @param  int $limit Maximum number of records returned in a single list (optional, default to 100)
      * @param  int $offset List offset, starting from 0 (optional, default to 0)
      * @param  string $role Query role, maker or taker (optional)
+     * @param  string $time_unit Set to &#x60;microsecond&#x60; to receive the &#x60;create_time_us&#x60; field in trade responses when available. The field is omitted if the header is absent or has another value. Personal trade endpoints return it only for Futures 3.0 accounts on query paths that support microsecond timestamps.  This header controls response timestamps only. Trade queries do not support the &#x60;time_unit&#x60; query parameter. On trade endpoints that accept a time range, send &#x60;from&#x60; and &#x60;to&#x60; as Unix seconds. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
@@ -14338,6 +14365,7 @@ class FuturesApi
         $limit = array_key_exists('limit', $associative_array) ? $associative_array['limit'] : 100;
         $offset = array_key_exists('offset', $associative_array) ? $associative_array['offset'] : 0;
         $role = array_key_exists('role', $associative_array) ? $associative_array['role'] : null;
+        $time_unit = array_key_exists('time_unit', $associative_array) ? $associative_array['time_unit'] : null;
 
         // verify the required parameter 'settle' is set
         if ($settle === null || (is_array($settle) && count($settle) === 0)) {
@@ -14446,6 +14474,11 @@ class FuturesApi
             else {
                 $queryParams['role'] = $role;
             }
+        }
+
+        // header params
+        if ($time_unit !== null) {
+            $headerParams['timeUnit'] = ObjectSerializer::toHeaderValue($time_unit);
         }
 
         // path params

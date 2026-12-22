@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **amount** | **string** | Amount | 
 **reward_coin** | **string** | Reward currency | 
 **interest** | **string** | Interest amount | 
-**fee** | **string** | fee | 
+**fee** | **string** | Fee | 
 **status** | **int** | Status. 4 - success | 
 **bonus_date** | **string** | Date | 
 **should_bonus_stamp** | **int** | Scheduled distribution timestamp | 

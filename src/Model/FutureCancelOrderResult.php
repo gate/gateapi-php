@@ -58,7 +58,8 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
         'id' => 'string',
         'user_id' => 'int',
         'succeeded' => 'bool',
-        'message' => 'string'
+        'message' => 'string',
+        'contract' => 'string'
     ];
 
     /**
@@ -70,7 +71,8 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
         'id' => null,
         'user_id' => 'int64',
         'succeeded' => null,
-        'message' => null
+        'message' => null,
+        'contract' => null
     ];
 
     /**
@@ -124,7 +126,8 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
         'id' => 'id',
         'user_id' => 'user_id',
         'succeeded' => 'succeeded',
-        'message' => 'message'
+        'message' => 'message',
+        'contract' => 'contract'
     ];
 
     /**
@@ -136,7 +139,8 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
         'id' => 'setId',
         'user_id' => 'setUserId',
         'succeeded' => 'setSucceeded',
-        'message' => 'setMessage'
+        'message' => 'setMessage',
+        'contract' => 'setContract'
     ];
 
     /**
@@ -148,7 +152,8 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
         'id' => 'getId',
         'user_id' => 'getUserId',
         'succeeded' => 'getSucceeded',
-        'message' => 'getMessage'
+        'message' => 'getMessage',
+        'contract' => 'getContract'
     ];
 
     /**
@@ -218,6 +223,8 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
         $this->container['succeeded'] = isset($data['succeeded']) ? $data['succeeded'] : null;
         
         $this->container['message'] = isset($data['message']) ? $data['message'] : null;
+        
+        $this->container['contract'] = isset($data['contract']) ? $data['contract'] : null;
         
     }
 
@@ -341,6 +348,31 @@ class FutureCancelOrderResult implements ModelInterface, ArrayAccess
     {
         
         $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets contract
+     *
+     * @return string|null
+     */
+    public function getContract()
+    {
+        return $this->container['contract'];
+    }
+
+    /**
+     * Sets contract
+     *
+     * @param string|null $contract Futures contract identifier. Returned on successful cancellation. If cancellation fails, the field is empty or omitted.
+     *
+     * @return $this
+     */
+    public function setContract($contract)
+    {
+        
+        $this->container['contract'] = $contract;
 
         return $this;
     }

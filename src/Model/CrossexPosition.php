@@ -77,7 +77,8 @@ class CrossexPosition implements ModelInterface, ArrayAccess
         'funding_time' => 'string',
         'create_time' => 'string',
         'update_time' => 'string',
-        'closed_pnl' => 'string'
+        'closed_pnl' => 'string',
+        'risk_limits' => '\GateApi\Model\CrossexPositionRiskLimit[]'
     ];
 
     /**
@@ -109,7 +110,8 @@ class CrossexPosition implements ModelInterface, ArrayAccess
         'funding_time' => null,
         'create_time' => null,
         'update_time' => null,
-        'closed_pnl' => null
+        'closed_pnl' => null,
+        'risk_limits' => null
     ];
 
     /**
@@ -183,7 +185,8 @@ class CrossexPosition implements ModelInterface, ArrayAccess
         'funding_time' => 'funding_time',
         'create_time' => 'create_time',
         'update_time' => 'update_time',
-        'closed_pnl' => 'closed_pnl'
+        'closed_pnl' => 'closed_pnl',
+        'risk_limits' => 'risk_limits'
     ];
 
     /**
@@ -215,7 +218,8 @@ class CrossexPosition implements ModelInterface, ArrayAccess
         'funding_time' => 'setFundingTime',
         'create_time' => 'setCreateTime',
         'update_time' => 'setUpdateTime',
-        'closed_pnl' => 'setClosedPnl'
+        'closed_pnl' => 'setClosedPnl',
+        'risk_limits' => 'setRiskLimits'
     ];
 
     /**
@@ -247,7 +251,8 @@ class CrossexPosition implements ModelInterface, ArrayAccess
         'funding_time' => 'getFundingTime',
         'create_time' => 'getCreateTime',
         'update_time' => 'getUpdateTime',
-        'closed_pnl' => 'getClosedPnl'
+        'closed_pnl' => 'getClosedPnl',
+        'risk_limits' => 'getRiskLimits'
     ];
 
     /**
@@ -357,6 +362,8 @@ class CrossexPosition implements ModelInterface, ArrayAccess
         $this->container['update_time'] = isset($data['update_time']) ? $data['update_time'] : null;
         
         $this->container['closed_pnl'] = isset($data['closed_pnl']) ? $data['closed_pnl'] : null;
+        
+        $this->container['risk_limits'] = isset($data['risk_limits']) ? $data['risk_limits'] : null;
         
     }
 
@@ -980,6 +987,31 @@ class CrossexPosition implements ModelInterface, ArrayAccess
     {
         
         $this->container['closed_pnl'] = $closed_pnl;
+
+        return $this;
+    }
+
+    /**
+     * Gets risk_limits
+     *
+     * @return \GateApi\Model\CrossexPositionRiskLimit[]|null
+     */
+    public function getRiskLimits()
+    {
+        return $this->container['risk_limits'];
+    }
+
+    /**
+     * Sets risk_limits
+     *
+     * @param \GateApi\Model\CrossexPositionRiskLimit[]|null $risk_limits Position-specific risk limits. An empty array indicates that no position-specific tiers apply. When tiers apply, the array contains one object with the position's `symbol` and its `tiers`.
+     *
+     * @return $this
+     */
+    public function setRiskLimits($risk_limits)
+    {
+        
+        $this->container['risk_limits'] = $risk_limits;
 
         return $this;
     }

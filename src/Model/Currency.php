@@ -66,6 +66,7 @@ class Currency implements ModelInterface, ArrayAccess
         'chains' => '\GateApi\Model\SpotCurrencyChain[]',
         'total_supply' => 'string',
         'market_cap' => 'string',
+        'tokenized_security_info' => '\GateApi\Model\TokenizedSecurityInfo',
         'category' => 'string[]'
     ];
 
@@ -87,6 +88,7 @@ class Currency implements ModelInterface, ArrayAccess
         'chains' => null,
         'total_supply' => null,
         'market_cap' => null,
+        'tokenized_security_info' => null,
         'category' => null
     ];
 
@@ -150,6 +152,7 @@ class Currency implements ModelInterface, ArrayAccess
         'chains' => 'chains',
         'total_supply' => 'total_supply',
         'market_cap' => 'market_cap',
+        'tokenized_security_info' => 'tokenized_security_info',
         'category' => 'category'
     ];
 
@@ -171,6 +174,7 @@ class Currency implements ModelInterface, ArrayAccess
         'chains' => 'setChains',
         'total_supply' => 'setTotalSupply',
         'market_cap' => 'setMarketCap',
+        'tokenized_security_info' => 'setTokenizedSecurityInfo',
         'category' => 'setCategory'
     ];
 
@@ -192,6 +196,7 @@ class Currency implements ModelInterface, ArrayAccess
         'chains' => 'getChains',
         'total_supply' => 'getTotalSupply',
         'market_cap' => 'getMarketCap',
+        'tokenized_security_info' => 'getTokenizedSecurityInfo',
         'category' => 'getCategory'
     ];
 
@@ -278,6 +283,8 @@ class Currency implements ModelInterface, ArrayAccess
         $this->container['total_supply'] = isset($data['total_supply']) ? $data['total_supply'] : null;
         
         $this->container['market_cap'] = isset($data['market_cap']) ? $data['market_cap'] : null;
+        
+        $this->container['tokenized_security_info'] = isset($data['tokenized_security_info']) ? $data['tokenized_security_info'] : null;
         
         $this->container['category'] = isset($data['category']) ? $data['category'] : null;
         
@@ -603,6 +610,31 @@ class Currency implements ModelInterface, ArrayAccess
     {
         
         $this->container['market_cap'] = $market_cap;
+
+        return $this;
+    }
+
+    /**
+     * Gets tokenized_security_info
+     *
+     * @return \GateApi\Model\TokenizedSecurityInfo|null
+     */
+    public function getTokenizedSecurityInfo()
+    {
+        return $this->container['tokenized_security_info'];
+    }
+
+    /**
+     * Sets tokenized_security_info
+     *
+     * @param \GateApi\Model\TokenizedSecurityInfo|null $tokenized_security_info tokenized_security_info
+     *
+     * @return $this
+     */
+    public function setTokenizedSecurityInfo($tokenized_security_info)
+    {
+        
+        $this->container['tokenized_security_info'] = $tokenized_security_info;
 
         return $this;
     }

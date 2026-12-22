@@ -81,7 +81,8 @@ class SymbolListItem implements ModelInterface, ArrayAccess
         'short_im' => 'string',
         'short_mm' => 'string',
         'long_borrowing_rate' => 'string',
-        'short_borrowing_rate' => 'string'
+        'short_borrowing_rate' => 'string',
+        'isin' => 'string'
     ];
 
     /**
@@ -117,7 +118,8 @@ class SymbolListItem implements ModelInterface, ArrayAccess
         'short_im' => null,
         'short_mm' => null,
         'long_borrowing_rate' => null,
-        'short_borrowing_rate' => null
+        'short_borrowing_rate' => null,
+        'isin' => null
     ];
 
     /**
@@ -195,7 +197,8 @@ class SymbolListItem implements ModelInterface, ArrayAccess
         'short_im' => 'short_im',
         'short_mm' => 'short_mm',
         'long_borrowing_rate' => 'long_borrowing_rate',
-        'short_borrowing_rate' => 'short_borrowing_rate'
+        'short_borrowing_rate' => 'short_borrowing_rate',
+        'isin' => 'isin'
     ];
 
     /**
@@ -231,7 +234,8 @@ class SymbolListItem implements ModelInterface, ArrayAccess
         'short_im' => 'setShortIm',
         'short_mm' => 'setShortMm',
         'long_borrowing_rate' => 'setLongBorrowingRate',
-        'short_borrowing_rate' => 'setShortBorrowingRate'
+        'short_borrowing_rate' => 'setShortBorrowingRate',
+        'isin' => 'setIsin'
     ];
 
     /**
@@ -267,7 +271,8 @@ class SymbolListItem implements ModelInterface, ArrayAccess
         'short_im' => 'getShortIm',
         'short_mm' => 'getShortMm',
         'long_borrowing_rate' => 'getLongBorrowingRate',
-        'short_borrowing_rate' => 'getShortBorrowingRate'
+        'short_borrowing_rate' => 'getShortBorrowingRate',
+        'isin' => 'getIsin'
     ];
 
     /**
@@ -522,6 +527,8 @@ class SymbolListItem implements ModelInterface, ArrayAccess
         $this->container['long_borrowing_rate'] = isset($data['long_borrowing_rate']) ? $data['long_borrowing_rate'] : null;
         
         $this->container['short_borrowing_rate'] = isset($data['short_borrowing_rate']) ? $data['short_borrowing_rate'] : null;
+        
+        $this->container['isin'] = isset($data['isin']) ? $data['isin'] : null;
         
     }
 
@@ -1364,6 +1371,31 @@ class SymbolListItem implements ModelInterface, ArrayAccess
     {
         
         $this->container['short_borrowing_rate'] = $short_borrowing_rate;
+
+        return $this;
+    }
+
+    /**
+     * Gets isin
+     *
+     * @return string|null
+     */
+    public function getIsin()
+    {
+        return $this->container['isin'];
+    }
+
+    /**
+     * Sets isin
+     *
+     * @param string|null $isin International Securities Identification Number (ISIN)
+     *
+     * @return $this
+     */
+    public function setIsin($isin)
+    {
+        
+        $this->container['isin'] = $isin;
 
         return $this;
     }

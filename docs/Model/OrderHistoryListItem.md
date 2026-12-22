@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **fill_volume** | **string** | Trading size | [optional] 
 **price** | **string** | Order price | [optional] 
 **avg_fill_price** | **string** | Average fill price | [optional] 
-**commission** | **string** | fee | [optional] 
+**commission** | **string** | Fee | [optional] 
 **time_setup** | **int** | Order creation time (Unix timestamp, seconds) | [optional] 
 **time_done** | **int** | Order completion time (Unix timestamp in seconds) | [optional] 
 

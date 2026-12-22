@@ -50,7 +50,7 @@ Method | HTTP request | Description
 
 Query all currency information
 
-When a currency is associated with multiple blockchains, use `chains` to view information about each chain, such as deposit and withdrawal status and chain identifiers.
+`chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Example
 
@@ -103,6 +103,8 @@ No authorization required
 > \GateApi\Model\Currency getCurrency($currency)
 
 Query single currency information
+
+`chains` lists the networks for the currency and the deposit and withdrawal status on each network. Gate does not issue separate announcements for changes to these network-level statuses. Before depositing or withdrawing, use [`GET /wallet/currency_chains`](https://www.gate.com/docs/developers/apiv4/en/wallet/#opIdlistCurrencyChains) to check current availability for the currency on the selected network.
 
 ### Example
 
@@ -864,7 +866,7 @@ Name | Type | Description  | Notes
 
 Batch place orders
 
-Batch order requirements:  1. Custom order field `text` must be specified 2. Up to 4 currency pairs per request, with up to 10 orders per currency pair 3. Spot orders and margin orders cannot be mixed; all `account` fields in the same request must be identical
+Batch order requirements:  1. Set the custom order field `text` for every order. 2. Submit at most four currency pairs per request and ten orders per currency pair. 3. Use the same `account` for all orders in the request. Spot and margin orders cannot be combined.  Batch order placement does not support `rpi_taker_access`.
 
 ### Example
 
@@ -1132,7 +1134,7 @@ Name | Type | Description  | Notes
 
 ## createOrder
 
-> \GateApi\Model\Order createOrder($order, $x_gate_exptime)
+> \GateApi\Model\Order createOrder($create_spot_order, $x_gate_exptime)
 
 Create order
 
@@ -1154,11 +1156,11 @@ $apiInstance = new GateApi\Api\SpotApi(
     new GuzzleHttp\Client(),
     $config
 );
-$order = new \GateApi\Model\Order(); // \GateApi\Model\Order | 
+$create_spot_order = new \GateApi\Model\CreateSpotOrder(); // \GateApi\Model\CreateSpotOrder | 
 $x_gate_exptime = '1689560679123'; // string | Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected
 
 try {
-    $result = $apiInstance->createOrder($order, $x_gate_exptime);
+    $result = $apiInstance->createOrder($create_spot_order, $x_gate_exptime);
     print_r($result);
 } catch (GateApi\GateApiException $e) {
     echo "Gate API Exception: label: {$e->getLabel()}, message: {$e->getMessage()}" . PHP_EOL;
@@ -1173,7 +1175,7 @@ try {
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **order** | [**\GateApi\Model\Order**](../Model/Order.md)|  |
+ **create_spot_order** | [**\GateApi\Model\CreateSpotOrder**](../Model/CreateSpotOrder.md)|  |
  **x_gate_exptime** | **string**| Specify the expiration time (milliseconds); if the GATE receives the request time greater than the expiration time, the request will be rejected | [optional]
 
 ### Return type
