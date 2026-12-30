@@ -64,7 +64,8 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         'promotion_code' => 'string',
         'quote_token' => 'string',
         'bank_id' => 'string',
-        'receive_type' => 'string'
+        'receive_type' => 'string',
+        'merchant_order_id' => 'string'
     ];
 
     /**
@@ -82,7 +83,8 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         'promotion_code' => null,
         'quote_token' => null,
         'bank_id' => null,
-        'receive_type' => null
+        'receive_type' => null,
+        'merchant_order_id' => null
     ];
 
     /**
@@ -142,7 +144,8 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         'promotion_code' => 'promotion_code',
         'quote_token' => 'quote_token',
         'bank_id' => 'bank_id',
-        'receive_type' => 'receive_type'
+        'receive_type' => 'receive_type',
+        'merchant_order_id' => 'merchant_order_id'
     ];
 
     /**
@@ -160,7 +163,8 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         'promotion_code' => 'setPromotionCode',
         'quote_token' => 'setQuoteToken',
         'bank_id' => 'setBankId',
-        'receive_type' => 'setReceiveType'
+        'receive_type' => 'setReceiveType',
+        'merchant_order_id' => 'setMerchantOrderId'
     ];
 
     /**
@@ -178,7 +182,8 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         'promotion_code' => 'getPromotionCode',
         'quote_token' => 'getQuoteToken',
         'bank_id' => 'getBankId',
-        'receive_type' => 'getReceiveType'
+        'receive_type' => 'getReceiveType',
+        'merchant_order_id' => 'getMerchantOrderId'
     ];
 
     /**
@@ -282,6 +287,8 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         
         $this->container['receive_type'] = isset($data['receive_type']) ? $data['receive_type'] : null;
         
+        $this->container['merchant_order_id'] = isset($data['merchant_order_id']) ? $data['merchant_order_id'] : null;
+        
     }
 
     /**
@@ -325,6 +332,20 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
             );
         }
 
+        
+        if (!is_null($this->container['merchant_order_id']) && (mb_strlen($this->container['merchant_order_id']) > 64)) {
+            $invalidProperties[] = "invalid value for 'merchant_order_id', the character length must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['merchant_order_id']) && (mb_strlen($this->container['merchant_order_id']) < 1)) {
+            $invalidProperties[] = "invalid value for 'merchant_order_id', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['merchant_order_id']) && !preg_match("/^[A-Za-z0-9._-]+$/", $this->container['merchant_order_id'])) {
+            $invalidProperties[] = "invalid value for 'merchant_order_id', must be conform to the pattern /^[A-Za-z0-9._-]+$/.";
+        }
+
+        
         return $invalidProperties;
     }
 
@@ -595,6 +616,41 @@ class OtcOrderRequest implements ModelInterface, ArrayAccess
         }
         
         $this->container['receive_type'] = $receive_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_order_id
+     *
+     * @return string|null
+     */
+    public function getMerchantOrderId()
+    {
+        return $this->container['merchant_order_id'];
+    }
+
+    /**
+     * Sets merchant_order_id
+     *
+     * @param string|null $merchant_order_id Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.
+     *
+     * @return $this
+     */
+    public function setMerchantOrderId($merchant_order_id)
+    {
+        
+        if (!is_null($merchant_order_id) && (mb_strlen($merchant_order_id) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $merchant_order_id when calling OtcOrderRequest., must be smaller than or equal to 64.');
+        }
+        if (!is_null($merchant_order_id) && (mb_strlen($merchant_order_id) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $merchant_order_id when calling OtcOrderRequest., must be bigger than or equal to 1.');
+        }
+        if (!is_null($merchant_order_id) && (!preg_match("/^[A-Za-z0-9._-]+$/", $merchant_order_id))) {
+            throw new \InvalidArgumentException("invalid value for $merchant_order_id when calling OtcOrderRequest., must conform to the pattern /^[A-Za-z0-9._-]+$/.");
+        }
+
+        $this->container['merchant_order_id'] = $merchant_order_id;
 
         return $this;
     }

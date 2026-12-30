@@ -364,6 +364,7 @@ class SymbolDetailItem implements ModelInterface, ArrayAccess
     const TRADE_STATUS_PRE_MARKET = 'pre_market';
     const TRADE_STATUS_OPEN = 'open';
     const TRADE_STATUS_POST_MARKET = 'post_market';
+    const TRADE_STATUS_NIGHT_MARKET = 'night_market';
     const TRADE_MODE_0 = 0;
     const TRADE_MODE_1 = 1;
     const TRADE_MODE_2 = 2;
@@ -438,6 +439,7 @@ class SymbolDetailItem implements ModelInterface, ArrayAccess
             self::TRADE_STATUS_PRE_MARKET,
             self::TRADE_STATUS_OPEN,
             self::TRADE_STATUS_POST_MARKET,
+            self::TRADE_STATUS_NIGHT_MARKET,
         ];
     }
     
@@ -1244,7 +1246,7 @@ class SymbolDetailItem implements ModelInterface, ArrayAccess
     /**
      * Sets trade_status
      *
-     * @param string|null $trade_status Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market.
+     * @param string|null $trade_status Trading status. - pre_market: Pre-market. - open: Regular trading session. - post_market: Post-market. - night_market: Overnight trading session.
      *
      * @return $this
      */

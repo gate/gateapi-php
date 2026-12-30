@@ -61,7 +61,8 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         'get_amount' => 'string',
         'side' => 'string',
         'promotion_code' => 'string',
-        'quote_token' => 'string'
+        'quote_token' => 'string',
+        'merchant_order_id' => 'string'
     ];
 
     /**
@@ -76,7 +77,8 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         'get_amount' => null,
         'side' => null,
         'promotion_code' => null,
-        'quote_token' => null
+        'quote_token' => null,
+        'merchant_order_id' => null
     ];
 
     /**
@@ -133,7 +135,8 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         'get_amount' => 'get_amount',
         'side' => 'side',
         'promotion_code' => 'promotion_code',
-        'quote_token' => 'quote_token'
+        'quote_token' => 'quote_token',
+        'merchant_order_id' => 'merchant_order_id'
     ];
 
     /**
@@ -148,7 +151,8 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         'get_amount' => 'setGetAmount',
         'side' => 'setSide',
         'promotion_code' => 'setPromotionCode',
-        'quote_token' => 'setQuoteToken'
+        'quote_token' => 'setQuoteToken',
+        'merchant_order_id' => 'setMerchantOrderId'
     ];
 
     /**
@@ -163,7 +167,8 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         'get_amount' => 'getGetAmount',
         'side' => 'getSide',
         'promotion_code' => 'getPromotionCode',
-        'quote_token' => 'getQuoteToken'
+        'quote_token' => 'getQuoteToken',
+        'merchant_order_id' => 'getMerchantOrderId'
     ];
 
     /**
@@ -240,6 +245,8 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         
         $this->container['quote_token'] = isset($data['quote_token']) ? $data['quote_token'] : null;
         
+        $this->container['merchant_order_id'] = isset($data['merchant_order_id']) ? $data['merchant_order_id'] : null;
+        
     }
 
     /**
@@ -269,6 +276,20 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
         if ($this->container['quote_token'] === null) {
             $invalidProperties[] = "'quote_token' can't be null";
         }
+        
+        if (!is_null($this->container['merchant_order_id']) && (mb_strlen($this->container['merchant_order_id']) > 64)) {
+            $invalidProperties[] = "invalid value for 'merchant_order_id', the character length must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['merchant_order_id']) && (mb_strlen($this->container['merchant_order_id']) < 1)) {
+            $invalidProperties[] = "invalid value for 'merchant_order_id', the character length must be bigger than or equal to 1.";
+        }
+
+        if (!is_null($this->container['merchant_order_id']) && !preg_match("/^[A-Za-z0-9._-]+$/", $this->container['merchant_order_id'])) {
+            $invalidProperties[] = "invalid value for 'merchant_order_id', must be conform to the pattern /^[A-Za-z0-9._-]+$/.";
+        }
+
+        
         return $invalidProperties;
     }
 
@@ -455,6 +476,41 @@ class OtcStableCoinOrderRequest implements ModelInterface, ArrayAccess
     {
         
         $this->container['quote_token'] = $quote_token;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_order_id
+     *
+     * @return string|null
+     */
+    public function getMerchantOrderId()
+    {
+        return $this->container['merchant_order_id'];
+    }
+
+    /**
+     * Sets merchant_order_id
+     *
+     * @param string|null $merchant_order_id Optional case-sensitive merchant order ID of 1 to 64 letters (A-Z or a-z), digits, periods, underscores or hyphens. A user cannot reuse an ID for a new order in the same category.
+     *
+     * @return $this
+     */
+    public function setMerchantOrderId($merchant_order_id)
+    {
+        
+        if (!is_null($merchant_order_id) && (mb_strlen($merchant_order_id) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $merchant_order_id when calling OtcStableCoinOrderRequest., must be smaller than or equal to 64.');
+        }
+        if (!is_null($merchant_order_id) && (mb_strlen($merchant_order_id) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $merchant_order_id when calling OtcStableCoinOrderRequest., must be bigger than or equal to 1.');
+        }
+        if (!is_null($merchant_order_id) && (!preg_match("/^[A-Za-z0-9._-]+$/", $merchant_order_id))) {
+            throw new \InvalidArgumentException("invalid value for $merchant_order_id when calling OtcStableCoinOrderRequest., must conform to the pattern /^[A-Za-z0-9._-]+$/.");
+        }
+
+        $this->container['merchant_order_id'] = $merchant_order_id;
 
         return $this;
     }

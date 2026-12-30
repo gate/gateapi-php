@@ -33,7 +33,7 @@ use \GateApi\ObjectSerializer;
  * OtcBankPersonalSupplementMultipartRequest Class Doc Comment
  *
  * @category Class
- * @description Personal supplement &#x60;multipart/form-data&#x60;. File field names are fixed: &#x60;id_document_front&#x60;, &#x60;id_document_back&#x60;, &#x60;address_proof&#x60; (aligned with the checklist &#x60;code&#x60;); the optional string field &#x60;relationship_proof&#x60; (JSON text) is merged with the upload result.
+ * @description Ordinary supplementation retains the legacy file fields or relationship_proof below. Compliance supplementation selects evidence from the dynamic checklist and does not require legacy categories. bank_materials is a JSON object string; omit it or use {} to retain evidence. Direct uploads use category or category[] field names, with at most 5 files per category.
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com
@@ -59,7 +59,15 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         'id_document_front' => 'string',
         'id_document_back' => 'string',
         'address_proof' => 'string',
-        'relationship_proof' => 'string'
+        'relationship_proof' => 'string',
+        'supplement_type' => 'string',
+        'request_id' => 'string',
+        'material_schema_version' => 'int',
+        'binding_reason' => 'string',
+        'withdrawal_relationship' => 'string',
+        'agreement_version' => 'string',
+        'agreement_accepted' => 'bool',
+        'bank_materials' => 'string'
     ];
 
     /**
@@ -72,7 +80,15 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         'id_document_front' => null,
         'id_document_back' => null,
         'address_proof' => null,
-        'relationship_proof' => null
+        'relationship_proof' => null,
+        'supplement_type' => null,
+        'request_id' => null,
+        'material_schema_version' => null,
+        'binding_reason' => null,
+        'withdrawal_relationship' => null,
+        'agreement_version' => null,
+        'agreement_accepted' => null,
+        'bank_materials' => null
     ];
 
     /**
@@ -127,7 +143,15 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         'id_document_front' => 'id_document_front',
         'id_document_back' => 'id_document_back',
         'address_proof' => 'address_proof',
-        'relationship_proof' => 'relationship_proof'
+        'relationship_proof' => 'relationship_proof',
+        'supplement_type' => 'supplement_type',
+        'request_id' => 'request_id',
+        'material_schema_version' => 'material_schema_version',
+        'binding_reason' => 'binding_reason',
+        'withdrawal_relationship' => 'withdrawal_relationship',
+        'agreement_version' => 'agreement_version',
+        'agreement_accepted' => 'agreement_accepted',
+        'bank_materials' => 'bank_materials'
     ];
 
     /**
@@ -140,7 +164,15 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         'id_document_front' => 'setIdDocumentFront',
         'id_document_back' => 'setIdDocumentBack',
         'address_proof' => 'setAddressProof',
-        'relationship_proof' => 'setRelationshipProof'
+        'relationship_proof' => 'setRelationshipProof',
+        'supplement_type' => 'setSupplementType',
+        'request_id' => 'setRequestId',
+        'material_schema_version' => 'setMaterialSchemaVersion',
+        'binding_reason' => 'setBindingReason',
+        'withdrawal_relationship' => 'setWithdrawalRelationship',
+        'agreement_version' => 'setAgreementVersion',
+        'agreement_accepted' => 'setAgreementAccepted',
+        'bank_materials' => 'setBankMaterials'
     ];
 
     /**
@@ -153,7 +185,15 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         'id_document_front' => 'getIdDocumentFront',
         'id_document_back' => 'getIdDocumentBack',
         'address_proof' => 'getAddressProof',
-        'relationship_proof' => 'getRelationshipProof'
+        'relationship_proof' => 'getRelationshipProof',
+        'supplement_type' => 'getSupplementType',
+        'request_id' => 'getRequestId',
+        'material_schema_version' => 'getMaterialSchemaVersion',
+        'binding_reason' => 'getBindingReason',
+        'withdrawal_relationship' => 'getWithdrawalRelationship',
+        'agreement_version' => 'getAgreementVersion',
+        'agreement_accepted' => 'getAgreementAccepted',
+        'bank_materials' => 'getBankMaterials'
     ];
 
     /**
@@ -197,8 +237,36 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         return self::$openAPIModelName;
     }
 
+    const SUPPLEMENT_TYPE_MATERIAL_SUPPLEMENT = 'material_supplement';
+    const SUPPLEMENT_TYPE_COMPLIANCE_SUPPLEMENT = 'compliance_supplement';
+    const MATERIAL_SCHEMA_VERSION_2 = 2;
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSupplementTypeAllowableValues()
+    {
+        return [
+            self::SUPPLEMENT_TYPE_MATERIAL_SUPPLEMENT,
+            self::SUPPLEMENT_TYPE_COMPLIANCE_SUPPLEMENT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMaterialSchemaVersionAllowableValues()
+    {
+        return [
+            self::MATERIAL_SCHEMA_VERSION_2,
+        ];
+    }
     
 
     /**
@@ -226,6 +294,22 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         
         $this->container['relationship_proof'] = isset($data['relationship_proof']) ? $data['relationship_proof'] : null;
         
+        $this->container['supplement_type'] = isset($data['supplement_type']) ? $data['supplement_type'] : null;
+        
+        $this->container['request_id'] = isset($data['request_id']) ? $data['request_id'] : null;
+        
+        $this->container['material_schema_version'] = isset($data['material_schema_version']) ? $data['material_schema_version'] : null;
+        
+        $this->container['binding_reason'] = isset($data['binding_reason']) ? $data['binding_reason'] : null;
+        
+        $this->container['withdrawal_relationship'] = isset($data['withdrawal_relationship']) ? $data['withdrawal_relationship'] : null;
+        
+        $this->container['agreement_version'] = isset($data['agreement_version']) ? $data['agreement_version'] : null;
+        
+        $this->container['agreement_accepted'] = isset($data['agreement_accepted']) ? $data['agreement_accepted'] : null;
+        
+        $this->container['bank_materials'] = isset($data['bank_materials']) ? $data['bank_materials'] : null;
+        
     }
 
     /**
@@ -240,6 +324,50 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
         if ($this->container['bank_id'] === null) {
             $invalidProperties[] = "'bank_id' can't be null";
         }
+        $allowedValues = $this->getSupplementTypeAllowableValues();
+        if ((isset($this->container['supplement_type'])) && !in_array($this->container['supplement_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'supplement_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        
+        if (!is_null($this->container['request_id']) && (mb_strlen($this->container['request_id']) > 64)) {
+            $invalidProperties[] = "invalid value for 'request_id', the character length must be smaller than or equal to 64.";
+        }
+
+        if (!is_null($this->container['request_id']) && (mb_strlen($this->container['request_id']) < 1)) {
+            $invalidProperties[] = "invalid value for 'request_id', the character length must be bigger than or equal to 1.";
+        }
+
+        
+        $allowedValues = $this->getMaterialSchemaVersionAllowableValues();
+        if ((isset($this->container['material_schema_version'])) && !in_array($this->container['material_schema_version'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'material_schema_version', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        
+        if (!is_null($this->container['binding_reason']) && (mb_strlen($this->container['binding_reason']) > 500)) {
+            $invalidProperties[] = "invalid value for 'binding_reason', the character length must be smaller than or equal to 500.";
+        }
+
+        
+        
+        if (!is_null($this->container['withdrawal_relationship']) && (mb_strlen($this->container['withdrawal_relationship']) > 500)) {
+            $invalidProperties[] = "invalid value for 'withdrawal_relationship', the character length must be smaller than or equal to 500.";
+        }
+
+        
+        
+        if (!is_null($this->container['agreement_version']) && (mb_strlen($this->container['agreement_version']) > 64)) {
+            $invalidProperties[] = "invalid value for 'agreement_version', the character length must be smaller than or equal to 64.";
+        }
+
+        
         return $invalidProperties;
     }
 
@@ -376,6 +504,243 @@ class OtcBankPersonalSupplementMultipartRequest implements ModelInterface, Array
     {
         
         $this->container['relationship_proof'] = $relationship_proof;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplement_type
+     *
+     * @return string|null
+     */
+    public function getSupplementType()
+    {
+        return $this->container['supplement_type'];
+    }
+
+    /**
+     * Sets supplement_type
+     *
+     * @param string|null $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+     *
+     * @return $this
+     */
+    public function setSupplementType($supplement_type)
+    {
+        $allowedValues = $this->getSupplementTypeAllowableValues();
+        if (!is_null($supplement_type) && !in_array($supplement_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'supplement_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['supplement_type'] = $supplement_type;
+
+        return $this;
+    }
+
+    /**
+     * Gets request_id
+     *
+     * @return string|null
+     */
+    public function getRequestId()
+    {
+        return $this->container['request_id'];
+    }
+
+    /**
+     * Sets request_id
+     *
+     * @param string|null $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay.
+     *
+     * @return $this
+     */
+    public function setRequestId($request_id)
+    {
+        
+        if (!is_null($request_id) && (mb_strlen($request_id) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $request_id when calling OtcBankPersonalSupplementMultipartRequest., must be smaller than or equal to 64.');
+        }
+        if (!is_null($request_id) && (mb_strlen($request_id) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $request_id when calling OtcBankPersonalSupplementMultipartRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['request_id'] = $request_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets material_schema_version
+     *
+     * @return int|null
+     */
+    public function getMaterialSchemaVersion()
+    {
+        return $this->container['material_schema_version'];
+    }
+
+    /**
+     * Sets material_schema_version
+     *
+     * @param int|null $material_schema_version 2=categorized material schema.
+     *
+     * @return $this
+     */
+    public function setMaterialSchemaVersion($material_schema_version)
+    {
+        $allowedValues = $this->getMaterialSchemaVersionAllowableValues();
+        if (!is_null($material_schema_version) && !in_array($material_schema_version, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'material_schema_version', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['material_schema_version'] = $material_schema_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets binding_reason
+     *
+     * @return string|null
+     */
+    public function getBindingReason()
+    {
+        return $this->container['binding_reason'];
+    }
+
+    /**
+     * Sets binding_reason
+     *
+     * @param string|null $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason.
+     *
+     * @return $this
+     */
+    public function setBindingReason($binding_reason)
+    {
+        
+        if (!is_null($binding_reason) && (mb_strlen($binding_reason) > 500)) {
+            throw new \InvalidArgumentException('invalid length for $binding_reason when calling OtcBankPersonalSupplementMultipartRequest., must be smaller than or equal to 500.');
+        }
+
+        $this->container['binding_reason'] = $binding_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets withdrawal_relationship
+     *
+     * @return string|null
+     */
+    public function getWithdrawalRelationship()
+    {
+        return $this->container['withdrawal_relationship'];
+    }
+
+    /**
+     * Sets withdrawal_relationship
+     *
+     * @param string|null $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship.
+     *
+     * @return $this
+     */
+    public function setWithdrawalRelationship($withdrawal_relationship)
+    {
+        
+        if (!is_null($withdrawal_relationship) && (mb_strlen($withdrawal_relationship) > 500)) {
+            throw new \InvalidArgumentException('invalid length for $withdrawal_relationship when calling OtcBankPersonalSupplementMultipartRequest., must be smaller than or equal to 500.');
+        }
+
+        $this->container['withdrawal_relationship'] = $withdrawal_relationship;
+
+        return $this;
+    }
+
+    /**
+     * Gets agreement_version
+     *
+     * @return string|null
+     */
+    public function getAgreementVersion()
+    {
+        return $this->container['agreement_version'];
+    }
+
+    /**
+     * Sets agreement_version
+     *
+     * @param string|null $agreement_version Send agreement.version only when requires_confirmation=true.
+     *
+     * @return $this
+     */
+    public function setAgreementVersion($agreement_version)
+    {
+        
+        if (!is_null($agreement_version) && (mb_strlen($agreement_version) > 64)) {
+            throw new \InvalidArgumentException('invalid length for $agreement_version when calling OtcBankPersonalSupplementMultipartRequest., must be smaller than or equal to 64.');
+        }
+
+        $this->container['agreement_version'] = $agreement_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets agreement_accepted
+     *
+     * @return bool|null
+     */
+    public function getAgreementAccepted()
+    {
+        return $this->container['agreement_accepted'];
+    }
+
+    /**
+     * Sets agreement_accepted
+     *
+     * @param bool|null $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field.
+     *
+     * @return $this
+     */
+    public function setAgreementAccepted($agreement_accepted)
+    {
+        
+        $this->container['agreement_accepted'] = $agreement_accepted;
+
+        return $this;
+    }
+
+    /**
+     * Gets bank_materials
+     *
+     * @return string|null
+     */
+    public function getBankMaterials()
+    {
+        return $this->container['bank_materials'];
+    }
+
+    /**
+     * Sets bank_materials
+     *
+     * @param string|null $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials.
+     *
+     * @return $this
+     */
+    public function setBankMaterials($bank_materials)
+    {
+        
+        $this->container['bank_materials'] = $bank_materials;
 
         return $this;
     }

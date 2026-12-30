@@ -55,7 +55,20 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'description' => 'string'
+        'description' => 'string',
+        'code' => 'string',
+        'required' => 'bool',
+        'scope' => 'string',
+        'min_files' => 'int',
+        'max_files' => 'int',
+        'min_file_bytes' => 'int',
+        'max_file_bytes' => 'int',
+        'allowed_file_types' => 'string[]',
+        'reuse_status' => 'string',
+        'reusable_files' => '\GateApi\Model\OtcBankMaterialViewFile[]',
+        'reuse_reason' => 'string',
+        'zh' => 'string',
+        'en' => 'string'
     ];
 
     /**
@@ -64,7 +77,20 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPIFormats = [
-        'description' => null
+        'description' => null,
+        'code' => null,
+        'required' => null,
+        'scope' => null,
+        'min_files' => null,
+        'max_files' => null,
+        'min_file_bytes' => null,
+        'max_file_bytes' => null,
+        'allowed_file_types' => null,
+        'reuse_status' => null,
+        'reusable_files' => null,
+        'reuse_reason' => null,
+        'zh' => null,
+        'en' => null
     ];
 
     /**
@@ -115,7 +141,20 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'description' => 'description'
+        'description' => 'description',
+        'code' => 'code',
+        'required' => 'required',
+        'scope' => 'scope',
+        'min_files' => 'min_files',
+        'max_files' => 'max_files',
+        'min_file_bytes' => 'min_file_bytes',
+        'max_file_bytes' => 'max_file_bytes',
+        'allowed_file_types' => 'allowed_file_types',
+        'reuse_status' => 'reuse_status',
+        'reusable_files' => 'reusable_files',
+        'reuse_reason' => 'reuse_reason',
+        'zh' => 'zh',
+        'en' => 'en'
     ];
 
     /**
@@ -124,7 +163,20 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'description' => 'setDescription'
+        'description' => 'setDescription',
+        'code' => 'setCode',
+        'required' => 'setRequired',
+        'scope' => 'setScope',
+        'min_files' => 'setMinFiles',
+        'max_files' => 'setMaxFiles',
+        'min_file_bytes' => 'setMinFileBytes',
+        'max_file_bytes' => 'setMaxFileBytes',
+        'allowed_file_types' => 'setAllowedFileTypes',
+        'reuse_status' => 'setReuseStatus',
+        'reusable_files' => 'setReusableFiles',
+        'reuse_reason' => 'setReuseReason',
+        'zh' => 'setZh',
+        'en' => 'setEn'
     ];
 
     /**
@@ -133,7 +185,20 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'description' => 'getDescription'
+        'description' => 'getDescription',
+        'code' => 'getCode',
+        'required' => 'getRequired',
+        'scope' => 'getScope',
+        'min_files' => 'getMinFiles',
+        'max_files' => 'getMaxFiles',
+        'min_file_bytes' => 'getMinFileBytes',
+        'max_file_bytes' => 'getMaxFileBytes',
+        'allowed_file_types' => 'getAllowedFileTypes',
+        'reuse_status' => 'getReuseStatus',
+        'reusable_files' => 'getReusableFiles',
+        'reuse_reason' => 'getReuseReason',
+        'zh' => 'getZh',
+        'en' => 'getEn'
     ];
 
     /**
@@ -177,8 +242,135 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const CODE_PROOF_ACCOUNT_OPENING = 'proof_account_opening';
+    const CODE_BANK_STATEMENT = 'bank_statement';
+    const CODE_ADDRESS_PROOF = 'address_proof';
+    const CODE_CERTIFICATE = 'certificate';
+    const CODE_HK_INCORPORATION_CERTIFICATE = 'hk_incorporation_certificate';
+    const CODE_SHARE_HOLDERS = 'share_holders';
+    const CODE_HK_ANNUAL_RETURN = 'hk_annual_return';
+    const CODE_PASSPORT = 'passport';
+    const CODE_SHARE_HOLDING_STRUCTURE = 'share_holding_structure';
+    const CODE_ADDITIONAL = 'additional';
+    const CODE_ID_DOCUMENT_FRONT = 'id_document_front';
+    const CODE_ID_DOCUMENT_BACK = 'id_document_back';
+    const CODE_FUNDS_STATEMENT = 'funds_statement';
+    const SCOPE_BANK = 'bank';
+    const SCOPE_COMPANY = 'company';
+    const SCOPE_ACCOUNT = 'account';
+    const MAX_FILES_5 = 5;
+    const MIN_FILE_BYTES_1 = 1;
+    const MAX_FILE_BYTES_10485760 = 10485760;
+    const ALLOWED_FILE_TYPES_IMAGE_JPEG = 'image/jpeg';
+    const ALLOWED_FILE_TYPES_IMAGE_PNG = 'image/png';
+    const ALLOWED_FILE_TYPES_APPLICATION_PDF = 'application/pdf';
+    const REUSE_STATUS_AVAILABLE = 'available';
+    const REUSE_STATUS_UNAVAILABLE = 'unavailable';
+    const REUSE_STATUS_PENDING = 'pending';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getCodeAllowableValues()
+    {
+        return [
+            self::CODE_PROOF_ACCOUNT_OPENING,
+            self::CODE_BANK_STATEMENT,
+            self::CODE_ADDRESS_PROOF,
+            self::CODE_CERTIFICATE,
+            self::CODE_HK_INCORPORATION_CERTIFICATE,
+            self::CODE_SHARE_HOLDERS,
+            self::CODE_HK_ANNUAL_RETURN,
+            self::CODE_PASSPORT,
+            self::CODE_SHARE_HOLDING_STRUCTURE,
+            self::CODE_ADDITIONAL,
+            self::CODE_ID_DOCUMENT_FRONT,
+            self::CODE_ID_DOCUMENT_BACK,
+            self::CODE_FUNDS_STATEMENT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getScopeAllowableValues()
+    {
+        return [
+            self::SCOPE_BANK,
+            self::SCOPE_COMPANY,
+            self::SCOPE_ACCOUNT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMaxFilesAllowableValues()
+    {
+        return [
+            self::MAX_FILES_5,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMinFileBytesAllowableValues()
+    {
+        return [
+            self::MIN_FILE_BYTES_1,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getMaxFileBytesAllowableValues()
+    {
+        return [
+            self::MAX_FILE_BYTES_10485760,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAllowedFileTypesAllowableValues()
+    {
+        return [
+            self::ALLOWED_FILE_TYPES_IMAGE_JPEG,
+            self::ALLOWED_FILE_TYPES_IMAGE_PNG,
+            self::ALLOWED_FILE_TYPES_APPLICATION_PDF,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getReuseStatusAllowableValues()
+    {
+        return [
+            self::REUSE_STATUS_AVAILABLE,
+            self::REUSE_STATUS_UNAVAILABLE,
+            self::REUSE_STATUS_PENDING,
+        ];
+    }
     
 
     /**
@@ -198,6 +390,32 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
     {
         $this->container['description'] = isset($data['description']) ? $data['description'] : null;
         
+        $this->container['code'] = isset($data['code']) ? $data['code'] : null;
+        
+        $this->container['required'] = isset($data['required']) ? $data['required'] : null;
+        
+        $this->container['scope'] = isset($data['scope']) ? $data['scope'] : null;
+        
+        $this->container['min_files'] = isset($data['min_files']) ? $data['min_files'] : null;
+        
+        $this->container['max_files'] = isset($data['max_files']) ? $data['max_files'] : null;
+        
+        $this->container['min_file_bytes'] = isset($data['min_file_bytes']) ? $data['min_file_bytes'] : null;
+        
+        $this->container['max_file_bytes'] = isset($data['max_file_bytes']) ? $data['max_file_bytes'] : null;
+        
+        $this->container['allowed_file_types'] = isset($data['allowed_file_types']) ? $data['allowed_file_types'] : null;
+        
+        $this->container['reuse_status'] = isset($data['reuse_status']) ? $data['reuse_status'] : null;
+        
+        $this->container['reusable_files'] = isset($data['reusable_files']) ? $data['reusable_files'] : null;
+        
+        $this->container['reuse_reason'] = isset($data['reuse_reason']) ? $data['reuse_reason'] : null;
+        
+        $this->container['zh'] = isset($data['zh']) ? $data['zh'] : null;
+        
+        $this->container['en'] = isset($data['en']) ? $data['en'] : null;
+        
     }
 
     /**
@@ -209,9 +427,60 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['description'] === null) {
-            $invalidProperties[] = "'description' can't be null";
+        $allowedValues = $this->getCodeAllowableValues();
+        if ((isset($this->container['code'])) && !in_array($this->container['code'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'code', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
         }
+
+        $allowedValues = $this->getScopeAllowableValues();
+        if ((isset($this->container['scope'])) && !in_array($this->container['scope'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'scope', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        
+        if (!is_null($this->container['min_files']) && ($this->container['min_files'] < 0)) {
+            $invalidProperties[] = "invalid value for 'min_files', must be bigger than or equal to 0.";
+        }
+
+        
+        $allowedValues = $this->getMaxFilesAllowableValues();
+        if ((isset($this->container['max_files'])) && !in_array($this->container['max_files'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'max_files', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getMinFileBytesAllowableValues();
+        if ((isset($this->container['min_file_bytes'])) && !in_array($this->container['min_file_bytes'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'min_file_bytes', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getMaxFileBytesAllowableValues();
+        if ((isset($this->container['max_file_bytes'])) && !in_array($this->container['max_file_bytes'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'max_file_bytes', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getReuseStatusAllowableValues();
+        if ((isset($this->container['reuse_status'])) && !in_array($this->container['reuse_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'reuse_status', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -230,7 +499,7 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
     /**
      * Gets description
      *
-     * @return string
+     * @return string|null
      */
     public function getDescription()
     {
@@ -240,7 +509,7 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
     /**
      * Sets description
      *
-     * @param string $description Supplementary document submission description
+     * @param string|null $description Supplementary document submission description
      *
      * @return $this
      */
@@ -248,6 +517,399 @@ class OtcBankSupplementChecklistItem implements ModelInterface, ArrayAccess
     {
         
         $this->container['description'] = $description;
+
+        return $this;
+    }
+
+    /**
+     * Gets code
+     *
+     * @return string|null
+     */
+    public function getCode()
+    {
+        return $this->container['code'];
+    }
+
+    /**
+     * Sets code
+     *
+     * @param string|null $code Checklist category: proof_account_opening = proof of bank account opening; bank_statement = bank statements for the last three months; address_proof = proof of address; certificate = business or registration evidence; hk_incorporation_certificate = Hong Kong Certificate of Incorporation; share_holders = director and shareholder evidence; hk_annual_return = Hong Kong NAR1 or NNC1; passport = director and shareholder identity evidence; share_holding_structure = ownership chart; additional = additional evidence; id_document_front = legacy identity document front; id_document_back = legacy identity document back; funds_statement = legacy funds evidence. Do not automatically map the last three legacy categories to compliance categories.
+     *
+     * @return $this
+     */
+    public function setCode($code)
+    {
+        $allowedValues = $this->getCodeAllowableValues();
+        if (!is_null($code) && !in_array($code, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'code', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['code'] = $code;
+
+        return $this;
+    }
+
+    /**
+     * Gets required
+     *
+     * @return bool|null
+     */
+    public function getRequired()
+    {
+        return $this->container['required'];
+    }
+
+    /**
+     * Sets required
+     *
+     * @param bool|null $required true=required; false=optional; an omitted field means applicability is unresolved and must not be treated as false.
+     *
+     * @return $this
+     */
+    public function setRequired($required)
+    {
+        
+        $this->container['required'] = $required;
+
+        return $this;
+    }
+
+    /**
+     * Gets scope
+     *
+     * @return string|null
+     */
+    public function getScope()
+    {
+        return $this->container['scope'];
+    }
+
+    /**
+     * Sets scope
+     *
+     * @param string|null $scope bank=current bank; company=company; account=account identity.
+     *
+     * @return $this
+     */
+    public function setScope($scope)
+    {
+        $allowedValues = $this->getScopeAllowableValues();
+        if (!is_null($scope) && !in_array($scope, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'scope', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['scope'] = $scope;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_files
+     *
+     * @return int|null
+     */
+    public function getMinFiles()
+    {
+        return $this->container['min_files'];
+    }
+
+    /**
+     * Sets min_files
+     *
+     * @param int|null $min_files Minimum number of files; null when applicability is unresolved.
+     *
+     * @return $this
+     */
+    public function setMinFiles($min_files)
+    {
+        
+
+        if (!is_null($min_files) && ($min_files < 0)) {
+            throw new \InvalidArgumentException('invalid value for $min_files when calling OtcBankSupplementChecklistItem., must be bigger than or equal to 0.');
+        }
+
+        $this->container['min_files'] = $min_files;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_files
+     *
+     * @return int|null
+     */
+    public function getMaxFiles()
+    {
+        return $this->container['max_files'];
+    }
+
+    /**
+     * Sets max_files
+     *
+     * @param int|null $max_files At most 5 files per category.
+     *
+     * @return $this
+     */
+    public function setMaxFiles($max_files)
+    {
+        $allowedValues = $this->getMaxFilesAllowableValues();
+        if (!is_null($max_files) && !in_array($max_files, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'max_files', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['max_files'] = $max_files;
+
+        return $this;
+    }
+
+    /**
+     * Gets min_file_bytes
+     *
+     * @return int|null
+     */
+    public function getMinFileBytes()
+    {
+        return $this->container['min_file_bytes'];
+    }
+
+    /**
+     * Sets min_file_bytes
+     *
+     * @param int|null $min_file_bytes At least 1 byte per file.
+     *
+     * @return $this
+     */
+    public function setMinFileBytes($min_file_bytes)
+    {
+        $allowedValues = $this->getMinFileBytesAllowableValues();
+        if (!is_null($min_file_bytes) && !in_array($min_file_bytes, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'min_file_bytes', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['min_file_bytes'] = $min_file_bytes;
+
+        return $this;
+    }
+
+    /**
+     * Gets max_file_bytes
+     *
+     * @return int|null
+     */
+    public function getMaxFileBytes()
+    {
+        return $this->container['max_file_bytes'];
+    }
+
+    /**
+     * Sets max_file_bytes
+     *
+     * @param int|null $max_file_bytes At most 10485760 bytes (10MB) per file.
+     *
+     * @return $this
+     */
+    public function setMaxFileBytes($max_file_bytes)
+    {
+        $allowedValues = $this->getMaxFileBytesAllowableValues();
+        if (!is_null($max_file_bytes) && !in_array($max_file_bytes, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'max_file_bytes', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['max_file_bytes'] = $max_file_bytes;
+
+        return $this;
+    }
+
+    /**
+     * Gets allowed_file_types
+     *
+     * @return string[]|null
+     */
+    public function getAllowedFileTypes()
+    {
+        return $this->container['allowed_file_types'];
+    }
+
+    /**
+     * Sets allowed_file_types
+     *
+     * @param string[]|null $allowed_file_types File MIME types allowed for the current material category. When submitting files in this category, use one of these values as the plain-text file_type.
+     *
+     * @return $this
+     */
+    public function setAllowedFileTypes($allowed_file_types)
+    {
+        $allowedValues = $this->getAllowedFileTypesAllowableValues();
+        if (!is_null($allowed_file_types) && array_diff($allowed_file_types, $allowedValues)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'allowed_file_types', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['allowed_file_types'] = $allowed_file_types;
+
+        return $this;
+    }
+
+    /**
+     * Gets reuse_status
+     *
+     * @return string|null
+     */
+    public function getReuseStatus()
+    {
+        return $this->container['reuse_status'];
+    }
+
+    /**
+     * Sets reuse_status
+     *
+     * @param string|null $reuse_status available=reusable; unavailable=not reusable; pending=reuse evidence is pending.
+     *
+     * @return $this
+     */
+    public function setReuseStatus($reuse_status)
+    {
+        $allowedValues = $this->getReuseStatusAllowableValues();
+        if (!is_null($reuse_status) && !in_array($reuse_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'reuse_status', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['reuse_status'] = $reuse_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets reusable_files
+     *
+     * @return \GateApi\Model\OtcBankMaterialViewFile[]|null
+     */
+    public function getReusableFiles()
+    {
+        return $this->container['reusable_files'];
+    }
+
+    /**
+     * Sets reusable_files
+     *
+     * @param \GateApi\Model\OtcBankMaterialViewFile[]|null $reusable_files reusable_files
+     *
+     * @return $this
+     */
+    public function setReusableFiles($reusable_files)
+    {
+        
+        $this->container['reusable_files'] = $reusable_files;
+
+        return $this;
+    }
+
+    /**
+     * Gets reuse_reason
+     *
+     * @return string|null
+     */
+    public function getReuseReason()
+    {
+        return $this->container['reuse_reason'];
+    }
+
+    /**
+     * Sets reuse_reason
+     *
+     * @param string|null $reuse_reason Reason for reuse availability or unavailability.
+     *
+     * @return $this
+     */
+    public function setReuseReason($reuse_reason)
+    {
+        
+        $this->container['reuse_reason'] = $reuse_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets zh
+     *
+     * @return string|null
+     */
+    public function getZh()
+    {
+        return $this->container['zh'];
+    }
+
+    /**
+     * Sets zh
+     *
+     * @param string|null $zh Chinese label for a legacy checklist item
+     *
+     * @return $this
+     */
+    public function setZh($zh)
+    {
+        
+        $this->container['zh'] = $zh;
+
+        return $this;
+    }
+
+    /**
+     * Gets en
+     *
+     * @return string|null
+     */
+    public function getEn()
+    {
+        return $this->container['en'];
+    }
+
+    /**
+     * Sets en
+     *
+     * @param string|null $en English label for a legacy checklist item
+     *
+     * @return $this
+     */
+    public function setEn($en)
+    {
+        
+        $this->container['en'] = $en;
 
         return $this;
     }

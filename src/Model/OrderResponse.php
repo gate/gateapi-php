@@ -33,7 +33,7 @@ use \GateApi\ObjectSerializer;
  * OrderResponse Class Doc Comment
  *
  * @category Class
- * @description Order response
+ * @description Order details
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com

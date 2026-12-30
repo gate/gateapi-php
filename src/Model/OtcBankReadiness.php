@@ -1,6 +1,6 @@
 <?php
 /**
- * QuoteRequest
+ * OtcBankReadiness
  *
  * PHP version 7
  *
@@ -30,15 +30,14 @@ use \ArrayAccess;
 use \GateApi\ObjectSerializer;
 
 /**
- * QuoteRequest Class Doc Comment
+ * OtcBankReadiness Class Doc Comment
  *
  * @category Class
- * @description Quote Request
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com
  */
-class QuoteRequest implements ModelInterface, ArrayAccess
+class OtcBankReadiness implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -47,7 +46,7 @@ class QuoteRequest implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $openAPIModelName = 'QuoteRequest';
+    protected static $openAPIModelName = 'OtcBankReadiness';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -55,11 +54,8 @@ class QuoteRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'currency' => 'string',
-        'side' => 'string',
-        'amount' => 'string',
-        'gas_mode' => 'string',
-        'slippage' => 'string'
+        'kyc' => 'bool',
+        'material_rules' => 'bool'
     ];
 
     /**
@@ -68,11 +64,8 @@ class QuoteRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPIFormats = [
-        'currency' => null,
-        'side' => null,
-        'amount' => null,
-        'gas_mode' => null,
-        'slippage' => null
+        'kyc' => null,
+        'material_rules' => null
     ];
 
     /**
@@ -123,11 +116,8 @@ class QuoteRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'currency' => 'currency',
-        'side' => 'side',
-        'amount' => 'amount',
-        'gas_mode' => 'gas_mode',
-        'slippage' => 'slippage'
+        'kyc' => 'kyc',
+        'material_rules' => 'material_rules'
     ];
 
     /**
@@ -136,11 +126,8 @@ class QuoteRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'currency' => 'setCurrency',
-        'side' => 'setSide',
-        'amount' => 'setAmount',
-        'gas_mode' => 'setGasMode',
-        'slippage' => 'setSlippage'
+        'kyc' => 'setKyc',
+        'material_rules' => 'setMaterialRules'
     ];
 
     /**
@@ -149,11 +136,8 @@ class QuoteRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'currency' => 'getCurrency',
-        'side' => 'getSide',
-        'amount' => 'getAmount',
-        'gas_mode' => 'getGasMode',
-        'slippage' => 'getSlippage'
+        'kyc' => 'getKyc',
+        'material_rules' => 'getMaterialRules'
     ];
 
     /**
@@ -216,15 +200,9 @@ class QuoteRequest implements ModelInterface, ArrayAccess
      */
     public function __construct(array $data = null)
     {
-        $this->container['currency'] = isset($data['currency']) ? $data['currency'] : null;
+        $this->container['kyc'] = isset($data['kyc']) ? $data['kyc'] : null;
         
-        $this->container['side'] = isset($data['side']) ? $data['side'] : null;
-        
-        $this->container['amount'] = isset($data['amount']) ? $data['amount'] : null;
-        
-        $this->container['gas_mode'] = isset($data['gas_mode']) ? $data['gas_mode'] : null;
-        
-        $this->container['slippage'] = isset($data['slippage']) ? $data['slippage'] : null;
+        $this->container['material_rules'] = isset($data['material_rules']) ? $data['material_rules'] : null;
         
     }
 
@@ -237,18 +215,6 @@ class QuoteRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['currency'] === null) {
-            $invalidProperties[] = "'currency' can't be null";
-        }
-        if ($this->container['side'] === null) {
-            $invalidProperties[] = "'side' can't be null";
-        }
-        if ($this->container['amount'] === null) {
-            $invalidProperties[] = "'amount' can't be null";
-        }
-        if ($this->container['gas_mode'] === null) {
-            $invalidProperties[] = "'gas_mode' can't be null";
-        }
         return $invalidProperties;
     }
 
@@ -265,126 +231,51 @@ class QuoteRequest implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets currency
+     * Gets kyc
      *
-     * @return string
+     * @return bool|null
      */
-    public function getCurrency()
+    public function getKyc()
     {
-        return $this->container['currency'];
+        return $this->container['kyc'];
     }
 
     /**
-     * Sets currency
+     * Sets kyc
      *
-     * @param string $currency Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.
+     * @param bool|null $kyc Readiness marker for new KYC dependencies. false does not require API users to perform address-proof or liveness verification.
      *
      * @return $this
      */
-    public function setCurrency($currency)
+    public function setKyc($kyc)
     {
         
-        $this->container['currency'] = $currency;
+        $this->container['kyc'] = $kyc;
 
         return $this;
     }
 
     /**
-     * Gets side
+     * Gets material_rules
      *
-     * @return string
+     * @return bool|null
      */
-    public function getSide()
+    public function getMaterialRules()
     {
-        return $this->container['side'];
+        return $this->container['material_rules'];
     }
 
     /**
-     * Sets side
+     * Sets material_rules
      *
-     * @param string $side Buy or sell orders - buy - sell
+     * @param bool|null $material_rules Whether the material-rule context is ready; final submission revalidates configuration.
      *
      * @return $this
      */
-    public function setSide($side)
+    public function setMaterialRules($material_rules)
     {
         
-        $this->container['side'] = $side;
-
-        return $this;
-    }
-
-    /**
-     * Gets amount
-     *
-     * @return string
-     */
-    public function getAmount()
-    {
-        return $this->container['amount'];
-    }
-
-    /**
-     * Sets amount
-     *
-     * @param string $amount Trade Quantity - `side` : `buy` refers to the quote currency, i.e., `USDT` - `side` : `sell` refers to the base currency
-     *
-     * @return $this
-     */
-    public function setAmount($amount)
-    {
-        
-        $this->container['amount'] = $amount;
-
-        return $this;
-    }
-
-    /**
-     * Gets gas_mode
-     *
-     * @return string
-     */
-    public function getGasMode()
-    {
-        return $this->container['gas_mode'];
-    }
-
-    /**
-     * Sets gas_mode
-     *
-     * @param string $gas_mode Trading mode affects slippage selection - `speed` : Smart mode - `custom` : Custom mode, uses `slippage` parameter
-     *
-     * @return $this
-     */
-    public function setGasMode($gas_mode)
-    {
-        
-        $this->container['gas_mode'] = $gas_mode;
-
-        return $this;
-    }
-
-    /**
-     * Gets slippage
-     *
-     * @return string|null
-     */
-    public function getSlippage()
-    {
-        return $this->container['slippage'];
-    }
-
-    /**
-     * Sets slippage
-     *
-     * @param string|null $slippage Slippage tolerance (10 means 10% tolerance)
-     *
-     * @return $this
-     */
-    public function setSlippage($slippage)
-    {
-        
-        $this->container['slippage'] = $slippage;
+        $this->container['material_rules'] = $material_rules;
 
         return $this;
     }

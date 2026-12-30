@@ -72,7 +72,8 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         'create_time' => 'string',
         'update_time' => 'string',
         'order_type' => 'string',
-        'order_type_text' => 'string'
+        'order_type_text' => 'string',
+        'merchant_order_id' => 'string'
     ];
 
     /**
@@ -98,7 +99,8 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         'create_time' => null,
         'update_time' => null,
         'order_type' => null,
-        'order_type_text' => null
+        'order_type_text' => null,
+        'merchant_order_id' => null
     ];
 
     /**
@@ -166,7 +168,8 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         'create_time' => 'create_time',
         'update_time' => 'update_time',
         'order_type' => 'order_type',
-        'order_type_text' => 'order_type_text'
+        'order_type_text' => 'order_type_text',
+        'merchant_order_id' => 'merchant_order_id'
     ];
 
     /**
@@ -192,7 +195,8 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         'create_time' => 'setCreateTime',
         'update_time' => 'setUpdateTime',
         'order_type' => 'setOrderType',
-        'order_type_text' => 'setOrderTypeText'
+        'order_type_text' => 'setOrderTypeText',
+        'merchant_order_id' => 'setMerchantOrderId'
     ];
 
     /**
@@ -218,7 +222,8 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         'create_time' => 'getCreateTime',
         'update_time' => 'getUpdateTime',
         'order_type' => 'getOrderType',
-        'order_type_text' => 'getOrderTypeText'
+        'order_type_text' => 'getOrderTypeText',
+        'merchant_order_id' => 'getMerchantOrderId'
     ];
 
     /**
@@ -359,6 +364,8 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         $this->container['order_type'] = isset($data['order_type']) ? $data['order_type'] : null;
         
         $this->container['order_type_text'] = isset($data['order_type_text']) ? $data['order_type_text'] : null;
+        
+        $this->container['merchant_order_id'] = isset($data['merchant_order_id']) ? $data['merchant_order_id'] : null;
         
     }
 
@@ -916,6 +923,31 @@ class OtcStableCoinOrderDetail implements ModelInterface, ArrayAccess
         }
         
         $this->container['order_type_text'] = $order_type_text;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_order_id
+     *
+     * @return string|null
+     */
+    public function getMerchantOrderId()
+    {
+        return $this->container['merchant_order_id'];
+    }
+
+    /**
+     * Sets merchant_order_id
+     *
+     * @param string|null $merchant_order_id Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.
+     *
+     * @return $this
+     */
+    public function setMerchantOrderId($merchant_order_id)
+    {
+        
+        $this->container['merchant_order_id'] = $merchant_order_id;
 
         return $this;
     }

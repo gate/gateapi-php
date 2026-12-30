@@ -56,7 +56,8 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'code' => 'int',
         'message' => 'string',
-        'timestamp' => 'int'
+        'timestamp' => 'int',
+        'data' => '\GateApi\Model\OtcStableCoinOrderCreateData'
     ];
 
     /**
@@ -67,7 +68,8 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
     protected static $openAPIFormats = [
         'code' => null,
         'message' => null,
-        'timestamp' => null
+        'timestamp' => null,
+        'data' => null
     ];
 
     /**
@@ -120,7 +122,8 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
     protected static $attributeMap = [
         'code' => 'code',
         'message' => 'message',
-        'timestamp' => 'timestamp'
+        'timestamp' => 'timestamp',
+        'data' => 'data'
     ];
 
     /**
@@ -131,7 +134,8 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
     protected static $setters = [
         'code' => 'setCode',
         'message' => 'setMessage',
-        'timestamp' => 'setTimestamp'
+        'timestamp' => 'setTimestamp',
+        'data' => 'setData'
     ];
 
     /**
@@ -142,7 +146,8 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
     protected static $getters = [
         'code' => 'getCode',
         'message' => 'getMessage',
-        'timestamp' => 'getTimestamp'
+        'timestamp' => 'getTimestamp',
+        'data' => 'getData'
     ];
 
     /**
@@ -210,6 +215,8 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
         $this->container['message'] = isset($data['message']) ? $data['message'] : null;
         
         $this->container['timestamp'] = isset($data['timestamp']) ? $data['timestamp'] : null;
+        
+        $this->container['data'] = isset($data['data']) ? $data['data'] : null;
         
     }
 
@@ -317,6 +324,31 @@ class OtcStableCoinOrderCreateResponse implements ModelInterface, ArrayAccess
     {
         
         $this->container['timestamp'] = $timestamp;
+
+        return $this;
+    }
+
+    /**
+     * Gets data
+     *
+     * @return \GateApi\Model\OtcStableCoinOrderCreateData|null
+     */
+    public function getData()
+    {
+        return $this->container['data'];
+    }
+
+    /**
+     * Sets data
+     *
+     * @param \GateApi\Model\OtcStableCoinOrderCreateData|null $data data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        
+        $this->container['data'] = $data;
 
         return $this;
     }

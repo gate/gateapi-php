@@ -67,7 +67,42 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         'submit_time' => 'string',
         'update_time' => 'string',
         'status' => 'string',
-        'is_default' => 'int'
+        'is_default' => 'int',
+        'bank_id' => 'string',
+        'current_bank_id' => 'string',
+        'bank_country_name' => 'string',
+        'iban_masked' => 'string',
+        'is_same_name_account' => 'int',
+        'is_corporate' => 'int',
+        'compliance_status' => 'string',
+        'channel_status' => 'string',
+        'channel_pending_reason' => 'string',
+        'supplement_status' => 'string',
+        'review_version' => 'int',
+        'submission_version' => 'int',
+        'allowed_actions' => 'string[]',
+        'binding_reason' => 'string',
+        'withdrawal_relationship' => 'string',
+        'original_bank_id' => 'string',
+        'active_supplement_bank_id' => 'string',
+        'replaced_by_bank_id' => 'string',
+        'compliance_memo' => 'string',
+        'channel_memo' => 'string',
+        'reject_reason' => 'string',
+        'supplement_reject_reason' => 'string',
+        'approved_at' => '\DateTime',
+        'first_approved_at' => '\DateTime',
+        'cooling_off_expire_at' => '\DateTime',
+        'deadline_at' => '\DateTime',
+        'cooling_off_remaining_seconds' => 'int',
+        'can_order' => 'bool',
+        'can_delete' => 'bool',
+        'activation_pending' => 'bool',
+        'supplement_overdue' => 'bool',
+        'activation_block_reason' => 'string',
+        'trade_block_reason' => 'string',
+        'supplement_source' => 'string',
+        'lifecycle_reject_reason' => 'string'
     ];
 
     /**
@@ -89,7 +124,42 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         'submit_time' => null,
         'update_time' => null,
         'status' => null,
-        'is_default' => null
+        'is_default' => null,
+        'bank_id' => null,
+        'current_bank_id' => null,
+        'bank_country_name' => null,
+        'iban_masked' => null,
+        'is_same_name_account' => null,
+        'is_corporate' => null,
+        'compliance_status' => null,
+        'channel_status' => null,
+        'channel_pending_reason' => null,
+        'supplement_status' => null,
+        'review_version' => 'int64',
+        'submission_version' => null,
+        'allowed_actions' => null,
+        'binding_reason' => null,
+        'withdrawal_relationship' => null,
+        'original_bank_id' => null,
+        'active_supplement_bank_id' => null,
+        'replaced_by_bank_id' => null,
+        'compliance_memo' => null,
+        'channel_memo' => null,
+        'reject_reason' => null,
+        'supplement_reject_reason' => null,
+        'approved_at' => 'date-time',
+        'first_approved_at' => 'date-time',
+        'cooling_off_expire_at' => 'date-time',
+        'deadline_at' => 'date-time',
+        'cooling_off_remaining_seconds' => null,
+        'can_order' => null,
+        'can_delete' => null,
+        'activation_pending' => null,
+        'supplement_overdue' => null,
+        'activation_block_reason' => null,
+        'trade_block_reason' => null,
+        'supplement_source' => null,
+        'lifecycle_reject_reason' => null
     ];
 
     /**
@@ -153,7 +223,42 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         'submit_time' => 'submit_time',
         'update_time' => 'update_time',
         'status' => 'status',
-        'is_default' => 'is_default'
+        'is_default' => 'is_default',
+        'bank_id' => 'bank_id',
+        'current_bank_id' => 'current_bank_id',
+        'bank_country_name' => 'bank_country_name',
+        'iban_masked' => 'iban_masked',
+        'is_same_name_account' => 'is_same_name_account',
+        'is_corporate' => 'is_corporate',
+        'compliance_status' => 'compliance_status',
+        'channel_status' => 'channel_status',
+        'channel_pending_reason' => 'channel_pending_reason',
+        'supplement_status' => 'supplement_status',
+        'review_version' => 'review_version',
+        'submission_version' => 'submission_version',
+        'allowed_actions' => 'allowed_actions',
+        'binding_reason' => 'binding_reason',
+        'withdrawal_relationship' => 'withdrawal_relationship',
+        'original_bank_id' => 'original_bank_id',
+        'active_supplement_bank_id' => 'active_supplement_bank_id',
+        'replaced_by_bank_id' => 'replaced_by_bank_id',
+        'compliance_memo' => 'compliance_memo',
+        'channel_memo' => 'channel_memo',
+        'reject_reason' => 'reject_reason',
+        'supplement_reject_reason' => 'supplement_reject_reason',
+        'approved_at' => 'approved_at',
+        'first_approved_at' => 'first_approved_at',
+        'cooling_off_expire_at' => 'cooling_off_expire_at',
+        'deadline_at' => 'deadline_at',
+        'cooling_off_remaining_seconds' => 'cooling_off_remaining_seconds',
+        'can_order' => 'can_order',
+        'can_delete' => 'can_delete',
+        'activation_pending' => 'activation_pending',
+        'supplement_overdue' => 'supplement_overdue',
+        'activation_block_reason' => 'activation_block_reason',
+        'trade_block_reason' => 'trade_block_reason',
+        'supplement_source' => 'supplement_source',
+        'lifecycle_reject_reason' => 'lifecycle_reject_reason'
     ];
 
     /**
@@ -175,7 +280,42 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         'submit_time' => 'setSubmitTime',
         'update_time' => 'setUpdateTime',
         'status' => 'setStatus',
-        'is_default' => 'setIsDefault'
+        'is_default' => 'setIsDefault',
+        'bank_id' => 'setBankId',
+        'current_bank_id' => 'setCurrentBankId',
+        'bank_country_name' => 'setBankCountryName',
+        'iban_masked' => 'setIbanMasked',
+        'is_same_name_account' => 'setIsSameNameAccount',
+        'is_corporate' => 'setIsCorporate',
+        'compliance_status' => 'setComplianceStatus',
+        'channel_status' => 'setChannelStatus',
+        'channel_pending_reason' => 'setChannelPendingReason',
+        'supplement_status' => 'setSupplementStatus',
+        'review_version' => 'setReviewVersion',
+        'submission_version' => 'setSubmissionVersion',
+        'allowed_actions' => 'setAllowedActions',
+        'binding_reason' => 'setBindingReason',
+        'withdrawal_relationship' => 'setWithdrawalRelationship',
+        'original_bank_id' => 'setOriginalBankId',
+        'active_supplement_bank_id' => 'setActiveSupplementBankId',
+        'replaced_by_bank_id' => 'setReplacedByBankId',
+        'compliance_memo' => 'setComplianceMemo',
+        'channel_memo' => 'setChannelMemo',
+        'reject_reason' => 'setRejectReason',
+        'supplement_reject_reason' => 'setSupplementRejectReason',
+        'approved_at' => 'setApprovedAt',
+        'first_approved_at' => 'setFirstApprovedAt',
+        'cooling_off_expire_at' => 'setCoolingOffExpireAt',
+        'deadline_at' => 'setDeadlineAt',
+        'cooling_off_remaining_seconds' => 'setCoolingOffRemainingSeconds',
+        'can_order' => 'setCanOrder',
+        'can_delete' => 'setCanDelete',
+        'activation_pending' => 'setActivationPending',
+        'supplement_overdue' => 'setSupplementOverdue',
+        'activation_block_reason' => 'setActivationBlockReason',
+        'trade_block_reason' => 'setTradeBlockReason',
+        'supplement_source' => 'setSupplementSource',
+        'lifecycle_reject_reason' => 'setLifecycleRejectReason'
     ];
 
     /**
@@ -197,7 +337,42 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         'submit_time' => 'getSubmitTime',
         'update_time' => 'getUpdateTime',
         'status' => 'getStatus',
-        'is_default' => 'getIsDefault'
+        'is_default' => 'getIsDefault',
+        'bank_id' => 'getBankId',
+        'current_bank_id' => 'getCurrentBankId',
+        'bank_country_name' => 'getBankCountryName',
+        'iban_masked' => 'getIbanMasked',
+        'is_same_name_account' => 'getIsSameNameAccount',
+        'is_corporate' => 'getIsCorporate',
+        'compliance_status' => 'getComplianceStatus',
+        'channel_status' => 'getChannelStatus',
+        'channel_pending_reason' => 'getChannelPendingReason',
+        'supplement_status' => 'getSupplementStatus',
+        'review_version' => 'getReviewVersion',
+        'submission_version' => 'getSubmissionVersion',
+        'allowed_actions' => 'getAllowedActions',
+        'binding_reason' => 'getBindingReason',
+        'withdrawal_relationship' => 'getWithdrawalRelationship',
+        'original_bank_id' => 'getOriginalBankId',
+        'active_supplement_bank_id' => 'getActiveSupplementBankId',
+        'replaced_by_bank_id' => 'getReplacedByBankId',
+        'compliance_memo' => 'getComplianceMemo',
+        'channel_memo' => 'getChannelMemo',
+        'reject_reason' => 'getRejectReason',
+        'supplement_reject_reason' => 'getSupplementRejectReason',
+        'approved_at' => 'getApprovedAt',
+        'first_approved_at' => 'getFirstApprovedAt',
+        'cooling_off_expire_at' => 'getCoolingOffExpireAt',
+        'deadline_at' => 'getDeadlineAt',
+        'cooling_off_remaining_seconds' => 'getCoolingOffRemainingSeconds',
+        'can_order' => 'getCanOrder',
+        'can_delete' => 'getCanDelete',
+        'activation_pending' => 'getActivationPending',
+        'supplement_overdue' => 'getSupplementOverdue',
+        'activation_block_reason' => 'getActivationBlockReason',
+        'trade_block_reason' => 'getTradeBlockReason',
+        'supplement_source' => 'getSupplementSource',
+        'lifecycle_reject_reason' => 'getLifecycleRejectReason'
     ];
 
     /**
@@ -241,8 +416,161 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         return self::$openAPIModelName;
     }
 
+    const IS_SAME_NAME_ACCOUNT_0 = 0;
+    const IS_SAME_NAME_ACCOUNT_1 = 1;
+    const IS_CORPORATE_0 = 0;
+    const IS_CORPORATE_1 = 1;
+    const COMPLIANCE_STATUS_PENDING = 'pending';
+    const COMPLIANCE_STATUS_PASS = 'pass';
+    const COMPLIANCE_STATUS_REJECT = 'reject';
+    const CHANNEL_STATUS_PENDING = 'pending';
+    const CHANNEL_STATUS_PASS = 'pass';
+    const CHANNEL_STATUS_REJECT = 'reject';
+    const CHANNEL_PENDING_REASON_TO_AUTHENTICATE = 'to_authenticate';
+    const CHANNEL_PENDING_REASON_REVIEWING = 'reviewing';
+    const SUPPLEMENT_STATUS_NONE = 'none';
+    const SUPPLEMENT_STATUS_TO_SUBMIT = 'to_submit';
+    const SUPPLEMENT_STATUS_REVIEWING = 'reviewing';
+    const SUPPLEMENT_STATUS_REJECT = 'reject';
+    const SUPPLEMENT_STATUS_PASS = 'pass';
+    const ALLOWED_ACTIONS_DELETE = 'delete';
+    const ALLOWED_ACTIONS_VIEW = 'view';
+    const ALLOWED_ACTIONS_SUPPLEMENT = 'supplement';
+    const ALLOWED_ACTIONS_RESUBMIT = 'resubmit';
+    const ALLOWED_ACTIONS_SET_DEFAULT = 'set_default';
+    const ALLOWED_ACTIONS_BIND_NEW = 'bind_new';
+    const SUPPLEMENT_SOURCE_NONE = 'none';
+    const SUPPLEMENT_SOURCE_LEGACY_ROLLOUT = 'legacy_rollout';
+    const SUPPLEMENT_SOURCE_MISSING_STATEMENT = 'missing_statement';
+    const LIFECYCLE_REJECT_REASON_SUPPLEMENT_EXPIRED = 'supplement_expired';
     
 
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getIsSameNameAccountAllowableValues()
+    {
+        return [
+            self::IS_SAME_NAME_ACCOUNT_0,
+            self::IS_SAME_NAME_ACCOUNT_1,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getIsCorporateAllowableValues()
+    {
+        return [
+            self::IS_CORPORATE_0,
+            self::IS_CORPORATE_1,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getComplianceStatusAllowableValues()
+    {
+        return [
+            self::COMPLIANCE_STATUS_PENDING,
+            self::COMPLIANCE_STATUS_PASS,
+            self::COMPLIANCE_STATUS_REJECT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getChannelStatusAllowableValues()
+    {
+        return [
+            self::CHANNEL_STATUS_PENDING,
+            self::CHANNEL_STATUS_PASS,
+            self::CHANNEL_STATUS_REJECT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getChannelPendingReasonAllowableValues()
+    {
+        return [
+            self::CHANNEL_PENDING_REASON_TO_AUTHENTICATE,
+            self::CHANNEL_PENDING_REASON_REVIEWING,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSupplementStatusAllowableValues()
+    {
+        return [
+            self::SUPPLEMENT_STATUS_NONE,
+            self::SUPPLEMENT_STATUS_TO_SUBMIT,
+            self::SUPPLEMENT_STATUS_REVIEWING,
+            self::SUPPLEMENT_STATUS_REJECT,
+            self::SUPPLEMENT_STATUS_PASS,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getAllowedActionsAllowableValues()
+    {
+        return [
+            self::ALLOWED_ACTIONS_DELETE,
+            self::ALLOWED_ACTIONS_VIEW,
+            self::ALLOWED_ACTIONS_SUPPLEMENT,
+            self::ALLOWED_ACTIONS_RESUBMIT,
+            self::ALLOWED_ACTIONS_SET_DEFAULT,
+            self::ALLOWED_ACTIONS_BIND_NEW,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSupplementSourceAllowableValues()
+    {
+        return [
+            self::SUPPLEMENT_SOURCE_NONE,
+            self::SUPPLEMENT_SOURCE_LEGACY_ROLLOUT,
+            self::SUPPLEMENT_SOURCE_MISSING_STATEMENT,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getLifecycleRejectReasonAllowableValues()
+    {
+        return [
+            self::LIFECYCLE_REJECT_REASON_SUPPLEMENT_EXPIRED,
+        ];
+    }
     
 
     /**
@@ -288,6 +616,76 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         
         $this->container['is_default'] = isset($data['is_default']) ? $data['is_default'] : null;
         
+        $this->container['bank_id'] = isset($data['bank_id']) ? $data['bank_id'] : null;
+        
+        $this->container['current_bank_id'] = isset($data['current_bank_id']) ? $data['current_bank_id'] : null;
+        
+        $this->container['bank_country_name'] = isset($data['bank_country_name']) ? $data['bank_country_name'] : null;
+        
+        $this->container['iban_masked'] = isset($data['iban_masked']) ? $data['iban_masked'] : null;
+        
+        $this->container['is_same_name_account'] = isset($data['is_same_name_account']) ? $data['is_same_name_account'] : null;
+        
+        $this->container['is_corporate'] = isset($data['is_corporate']) ? $data['is_corporate'] : null;
+        
+        $this->container['compliance_status'] = isset($data['compliance_status']) ? $data['compliance_status'] : null;
+        
+        $this->container['channel_status'] = isset($data['channel_status']) ? $data['channel_status'] : null;
+        
+        $this->container['channel_pending_reason'] = isset($data['channel_pending_reason']) ? $data['channel_pending_reason'] : null;
+        
+        $this->container['supplement_status'] = isset($data['supplement_status']) ? $data['supplement_status'] : null;
+        
+        $this->container['review_version'] = isset($data['review_version']) ? $data['review_version'] : null;
+        
+        $this->container['submission_version'] = isset($data['submission_version']) ? $data['submission_version'] : null;
+        
+        $this->container['allowed_actions'] = isset($data['allowed_actions']) ? $data['allowed_actions'] : null;
+        
+        $this->container['binding_reason'] = isset($data['binding_reason']) ? $data['binding_reason'] : null;
+        
+        $this->container['withdrawal_relationship'] = isset($data['withdrawal_relationship']) ? $data['withdrawal_relationship'] : null;
+        
+        $this->container['original_bank_id'] = isset($data['original_bank_id']) ? $data['original_bank_id'] : null;
+        
+        $this->container['active_supplement_bank_id'] = isset($data['active_supplement_bank_id']) ? $data['active_supplement_bank_id'] : null;
+        
+        $this->container['replaced_by_bank_id'] = isset($data['replaced_by_bank_id']) ? $data['replaced_by_bank_id'] : null;
+        
+        $this->container['compliance_memo'] = isset($data['compliance_memo']) ? $data['compliance_memo'] : null;
+        
+        $this->container['channel_memo'] = isset($data['channel_memo']) ? $data['channel_memo'] : null;
+        
+        $this->container['reject_reason'] = isset($data['reject_reason']) ? $data['reject_reason'] : null;
+        
+        $this->container['supplement_reject_reason'] = isset($data['supplement_reject_reason']) ? $data['supplement_reject_reason'] : null;
+        
+        $this->container['approved_at'] = isset($data['approved_at']) ? $data['approved_at'] : null;
+        
+        $this->container['first_approved_at'] = isset($data['first_approved_at']) ? $data['first_approved_at'] : null;
+        
+        $this->container['cooling_off_expire_at'] = isset($data['cooling_off_expire_at']) ? $data['cooling_off_expire_at'] : null;
+        
+        $this->container['deadline_at'] = isset($data['deadline_at']) ? $data['deadline_at'] : null;
+        
+        $this->container['cooling_off_remaining_seconds'] = isset($data['cooling_off_remaining_seconds']) ? $data['cooling_off_remaining_seconds'] : null;
+        
+        $this->container['can_order'] = isset($data['can_order']) ? $data['can_order'] : null;
+        
+        $this->container['can_delete'] = isset($data['can_delete']) ? $data['can_delete'] : null;
+        
+        $this->container['activation_pending'] = isset($data['activation_pending']) ? $data['activation_pending'] : null;
+        
+        $this->container['supplement_overdue'] = isset($data['supplement_overdue']) ? $data['supplement_overdue'] : null;
+        
+        $this->container['activation_block_reason'] = isset($data['activation_block_reason']) ? $data['activation_block_reason'] : null;
+        
+        $this->container['trade_block_reason'] = isset($data['trade_block_reason']) ? $data['trade_block_reason'] : null;
+        
+        $this->container['supplement_source'] = isset($data['supplement_source']) ? $data['supplement_source'] : null;
+        
+        $this->container['lifecycle_reject_reason'] = isset($data['lifecycle_reject_reason']) ? $data['lifecycle_reject_reason'] : null;
+        
     }
 
     /**
@@ -308,6 +706,130 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
         if ($this->container['bank_name'] === null) {
             $invalidProperties[] = "'bank_name' can't be null";
         }
+        
+        if (!is_null($this->container['bank_id']) && !preg_match("/^[1-9][0-9]*$/", $this->container['bank_id'])) {
+            $invalidProperties[] = "invalid value for 'bank_id', must be conform to the pattern /^[1-9][0-9]*$/.";
+        }
+
+        
+        
+        if (!is_null($this->container['current_bank_id']) && !preg_match("/^[1-9][0-9]*$/", $this->container['current_bank_id'])) {
+            $invalidProperties[] = "invalid value for 'current_bank_id', must be conform to the pattern /^[1-9][0-9]*$/.";
+        }
+
+        
+        $allowedValues = $this->getIsSameNameAccountAllowableValues();
+        if ((isset($this->container['is_same_name_account'])) && !in_array($this->container['is_same_name_account'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'is_same_name_account', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getIsCorporateAllowableValues();
+        if ((isset($this->container['is_corporate'])) && !in_array($this->container['is_corporate'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'is_corporate', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getComplianceStatusAllowableValues();
+        if ((isset($this->container['compliance_status'])) && !in_array($this->container['compliance_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'compliance_status', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getChannelStatusAllowableValues();
+        if ((isset($this->container['channel_status'])) && !in_array($this->container['channel_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'channel_status', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getChannelPendingReasonAllowableValues();
+        if ((isset($this->container['channel_pending_reason'])) && !in_array($this->container['channel_pending_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'channel_pending_reason', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getSupplementStatusAllowableValues();
+        if ((isset($this->container['supplement_status'])) && !in_array($this->container['supplement_status'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'supplement_status', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        
+        if (!is_null($this->container['review_version']) && ($this->container['review_version'] < 0)) {
+            $invalidProperties[] = "invalid value for 'review_version', must be bigger than or equal to 0.";
+        }
+
+        
+        
+        if (!is_null($this->container['submission_version']) && ($this->container['submission_version'] < 0)) {
+            $invalidProperties[] = "invalid value for 'submission_version', must be bigger than or equal to 0.";
+        }
+
+        
+        
+        if (!is_null($this->container['binding_reason']) && (mb_strlen($this->container['binding_reason']) > 500)) {
+            $invalidProperties[] = "invalid value for 'binding_reason', the character length must be smaller than or equal to 500.";
+        }
+
+        
+        
+        if (!is_null($this->container['withdrawal_relationship']) && (mb_strlen($this->container['withdrawal_relationship']) > 500)) {
+            $invalidProperties[] = "invalid value for 'withdrawal_relationship', the character length must be smaller than or equal to 500.";
+        }
+
+        
+        
+        if (!is_null($this->container['original_bank_id']) && !preg_match("/^[1-9][0-9]*$/", $this->container['original_bank_id'])) {
+            $invalidProperties[] = "invalid value for 'original_bank_id', must be conform to the pattern /^[1-9][0-9]*$/.";
+        }
+
+        
+        
+        if (!is_null($this->container['active_supplement_bank_id']) && !preg_match("/^[1-9][0-9]*$/", $this->container['active_supplement_bank_id'])) {
+            $invalidProperties[] = "invalid value for 'active_supplement_bank_id', must be conform to the pattern /^[1-9][0-9]*$/.";
+        }
+
+        
+        
+        if (!is_null($this->container['replaced_by_bank_id']) && !preg_match("/^[1-9][0-9]*$/", $this->container['replaced_by_bank_id'])) {
+            $invalidProperties[] = "invalid value for 'replaced_by_bank_id', must be conform to the pattern /^[1-9][0-9]*$/.";
+        }
+
+        
+        
+        if (!is_null($this->container['cooling_off_remaining_seconds']) && ($this->container['cooling_off_remaining_seconds'] < 0)) {
+            $invalidProperties[] = "invalid value for 'cooling_off_remaining_seconds', must be bigger than or equal to 0.";
+        }
+
+        
+        $allowedValues = $this->getSupplementSourceAllowableValues();
+        if ((isset($this->container['supplement_source'])) && !in_array($this->container['supplement_source'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'supplement_source', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        $allowedValues = $this->getLifecycleRejectReasonAllowableValues();
+        if ((isset($this->container['lifecycle_reject_reason'])) && !in_array($this->container['lifecycle_reject_reason'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'lifecycle_reject_reason', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -461,7 +983,7 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
     /**
      * Sets iban
      *
-     * @param string|null $iban IBAN number
+     * @param string|null $iban Masked account number or IBAN. Omit it on resubmission if unchanged; submit the full account number when changed.
      *
      * @return $this
      */
@@ -636,7 +1158,7 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
     /**
      * Sets status
      *
-     * @param string|null $status Status
+     * @param string|null $status String status: 1=approved; 2=pending; 3=editing; 90=invalid; 99=rejected or an old replaced record; 100=deleted.
      *
      * @return $this
      */
@@ -669,6 +1191,1010 @@ class OtcBankListItem implements ModelInterface, ArrayAccess
     {
         
         $this->container['is_default'] = $is_default;
+
+        return $this;
+    }
+
+    /**
+     * Gets bank_id
+     *
+     * @return string|null
+     */
+    public function getBankId()
+    {
+        return $this->container['bank_id'];
+    }
+
+    /**
+     * Sets bank_id
+     *
+     * @param string|null $bank_id Bank ID as a decimal string.
+     *
+     * @return $this
+     */
+    public function setBankId($bank_id)
+    {
+        
+
+        if (!is_null($bank_id) && (!preg_match("/^[1-9][0-9]*$/", $bank_id))) {
+            throw new \InvalidArgumentException("invalid value for $bank_id when calling OtcBankListItem., must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+        $this->container['bank_id'] = $bank_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets current_bank_id
+     *
+     * @return string|null
+     */
+    public function getCurrentBankId()
+    {
+        return $this->container['current_bank_id'];
+    }
+
+    /**
+     * Sets current_bank_id
+     *
+     * @param string|null $current_bank_id Current effective bank ID after a successful replacement.
+     *
+     * @return $this
+     */
+    public function setCurrentBankId($current_bank_id)
+    {
+        
+
+        if (!is_null($current_bank_id) && (!preg_match("/^[1-9][0-9]*$/", $current_bank_id))) {
+            throw new \InvalidArgumentException("invalid value for $current_bank_id when calling OtcBankListItem., must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+        $this->container['current_bank_id'] = $current_bank_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets bank_country_name
+     *
+     * @return string|null
+     */
+    public function getBankCountryName()
+    {
+        return $this->container['bank_country_name'];
+    }
+
+    /**
+     * Sets bank_country_name
+     *
+     * @param string|null $bank_country_name Bank country or region name.
+     *
+     * @return $this
+     */
+    public function setBankCountryName($bank_country_name)
+    {
+        
+        $this->container['bank_country_name'] = $bank_country_name;
+
+        return $this;
+    }
+
+    /**
+     * Gets iban_masked
+     *
+     * @return string|null
+     */
+    public function getIbanMasked()
+    {
+        return $this->container['iban_masked'];
+    }
+
+    /**
+     * Sets iban_masked
+     *
+     * @param string|null $iban_masked Masked account number, displayed consistently with iban.
+     *
+     * @return $this
+     */
+    public function setIbanMasked($iban_masked)
+    {
+        
+        $this->container['iban_masked'] = $iban_masked;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_same_name_account
+     *
+     * @return int|null
+     */
+    public function getIsSameNameAccount()
+    {
+        return $this->container['is_same_name_account'];
+    }
+
+    /**
+     * Sets is_same_name_account
+     *
+     * @param int|null $is_same_name_account 0=non-same-name; 1=same-name, determined by the server.
+     *
+     * @return $this
+     */
+    public function setIsSameNameAccount($is_same_name_account)
+    {
+        $allowedValues = $this->getIsSameNameAccountAllowableValues();
+        if (!is_null($is_same_name_account) && !in_array($is_same_name_account, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'is_same_name_account', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['is_same_name_account'] = $is_same_name_account;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_corporate
+     *
+     * @return int|null
+     */
+    public function getIsCorporate()
+    {
+        return $this->container['is_corporate'];
+    }
+
+    /**
+     * Sets is_corporate
+     *
+     * @param int|null $is_corporate 0=individual bank; 1=corporate bank.
+     *
+     * @return $this
+     */
+    public function setIsCorporate($is_corporate)
+    {
+        $allowedValues = $this->getIsCorporateAllowableValues();
+        if (!is_null($is_corporate) && !in_array($is_corporate, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'is_corporate', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['is_corporate'] = $is_corporate;
+
+        return $this;
+    }
+
+    /**
+     * Gets compliance_status
+     *
+     * @return string|null
+     */
+    public function getComplianceStatus()
+    {
+        return $this->container['compliance_status'];
+    }
+
+    /**
+     * Sets compliance_status
+     *
+     * @param string|null $compliance_status Compliance review: pending=awaiting review; pass=approved; reject=rejected.
+     *
+     * @return $this
+     */
+    public function setComplianceStatus($compliance_status)
+    {
+        $allowedValues = $this->getComplianceStatusAllowableValues();
+        if (!is_null($compliance_status) && !in_array($compliance_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'compliance_status', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['compliance_status'] = $compliance_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_status
+     *
+     * @return string|null
+     */
+    public function getChannelStatus()
+    {
+        return $this->container['channel_status'];
+    }
+
+    /**
+     * Sets channel_status
+     *
+     * @param string|null $channel_status Channel review: pending=awaiting review; pass=approved; reject=rejected.
+     *
+     * @return $this
+     */
+    public function setChannelStatus($channel_status)
+    {
+        $allowedValues = $this->getChannelStatusAllowableValues();
+        if (!is_null($channel_status) && !in_array($channel_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'channel_status', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['channel_status'] = $channel_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_pending_reason
+     *
+     * @return string|null
+     */
+    public function getChannelPendingReason()
+    {
+        return $this->container['channel_pending_reason'];
+    }
+
+    /**
+     * Sets channel_pending_reason
+     *
+     * @param string|null $channel_pending_reason to_authenticate=awaiting authentication; reviewing=channel review in progress; null=no applicable detail.
+     *
+     * @return $this
+     */
+    public function setChannelPendingReason($channel_pending_reason)
+    {
+        $allowedValues = $this->getChannelPendingReasonAllowableValues();
+        if (!is_null($channel_pending_reason) && !in_array($channel_pending_reason, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'channel_pending_reason', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['channel_pending_reason'] = $channel_pending_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplement_status
+     *
+     * @return string|null
+     */
+    public function getSupplementStatus()
+    {
+        return $this->container['supplement_status'];
+    }
+
+    /**
+     * Sets supplement_status
+     *
+     * @param string|null $supplement_status none=not required; to_submit=awaiting submission; reviewing=under review; reject=rejected; pass=approved.
+     *
+     * @return $this
+     */
+    public function setSupplementStatus($supplement_status)
+    {
+        $allowedValues = $this->getSupplementStatusAllowableValues();
+        if (!is_null($supplement_status) && !in_array($supplement_status, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'supplement_status', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['supplement_status'] = $supplement_status;
+
+        return $this;
+    }
+
+    /**
+     * Gets review_version
+     *
+     * @return int|null
+     */
+    public function getReviewVersion()
+    {
+        return $this->container['review_version'];
+    }
+
+    /**
+     * Sets review_version
+     *
+     * @param int|null $review_version Latest version of the rejected application for resubmission; do not increment it locally.
+     *
+     * @return $this
+     */
+    public function setReviewVersion($review_version)
+    {
+        
+
+        if (!is_null($review_version) && ($review_version < 0)) {
+            throw new \InvalidArgumentException('invalid value for $review_version when calling OtcBankListItem., must be bigger than or equal to 0.');
+        }
+
+        $this->container['review_version'] = $review_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets submission_version
+     *
+     * @return int|null
+     */
+    public function getSubmissionVersion()
+    {
+        return $this->container['submission_version'];
+    }
+
+    /**
+     * Sets submission_version
+     *
+     * @param int|null $submission_version Server-side submission round.
+     *
+     * @return $this
+     */
+    public function setSubmissionVersion($submission_version)
+    {
+        
+
+        if (!is_null($submission_version) && ($submission_version < 0)) {
+            throw new \InvalidArgumentException('invalid value for $submission_version when calling OtcBankListItem., must be bigger than or equal to 0.');
+        }
+
+        $this->container['submission_version'] = $submission_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets allowed_actions
+     *
+     * @return string[]|null
+     */
+    public function getAllowedActions()
+    {
+        return $this->container['allowed_actions'];
+    }
+
+    /**
+     * Sets allowed_actions
+     *
+     * @param string[]|null $allowed_actions Server-authorized actions: delete=delete; view=details; supplement=supplement; resubmit=resubmit rejection; set_default=set default; bind_new=add a new bank.
+     *
+     * @return $this
+     */
+    public function setAllowedActions($allowed_actions)
+    {
+        $allowedValues = $this->getAllowedActionsAllowableValues();
+        if (!is_null($allowed_actions) && array_diff($allowed_actions, $allowedValues)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'allowed_actions', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['allowed_actions'] = $allowed_actions;
+
+        return $this;
+    }
+
+    /**
+     * Gets binding_reason
+     *
+     * @return string|null
+     */
+    public function getBindingReason()
+    {
+        return $this->container['binding_reason'];
+    }
+
+    /**
+     * Sets binding_reason
+     *
+     * @param string|null $binding_reason Reason for binding a non-same-name bank, at most 500 characters; empty if unavailable.
+     *
+     * @return $this
+     */
+    public function setBindingReason($binding_reason)
+    {
+        
+        if (!is_null($binding_reason) && (mb_strlen($binding_reason) > 500)) {
+            throw new \InvalidArgumentException('invalid length for $binding_reason when calling OtcBankListItem., must be smaller than or equal to 500.');
+        }
+
+        $this->container['binding_reason'] = $binding_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets withdrawal_relationship
+     *
+     * @return string|null
+     */
+    public function getWithdrawalRelationship()
+    {
+        return $this->container['withdrawal_relationship'];
+    }
+
+    /**
+     * Sets withdrawal_relationship
+     *
+     * @param string|null $withdrawal_relationship Withdrawal relationship explanation, at most 500 characters; empty if unavailable.
+     *
+     * @return $this
+     */
+    public function setWithdrawalRelationship($withdrawal_relationship)
+    {
+        
+        if (!is_null($withdrawal_relationship) && (mb_strlen($withdrawal_relationship) > 500)) {
+            throw new \InvalidArgumentException('invalid length for $withdrawal_relationship when calling OtcBankListItem., must be smaller than or equal to 500.');
+        }
+
+        $this->container['withdrawal_relationship'] = $withdrawal_relationship;
+
+        return $this;
+    }
+
+    /**
+     * Gets original_bank_id
+     *
+     * @return string|null
+     */
+    public function getOriginalBankId()
+    {
+        return $this->container['original_bank_id'];
+    }
+
+    /**
+     * Sets original_bank_id
+     *
+     * @param string|null $original_bank_id Bank ID as a decimal string.
+     *
+     * @return $this
+     */
+    public function setOriginalBankId($original_bank_id)
+    {
+        
+
+        if (!is_null($original_bank_id) && (!preg_match("/^[1-9][0-9]*$/", $original_bank_id))) {
+            throw new \InvalidArgumentException("invalid value for $original_bank_id when calling OtcBankListItem., must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+        $this->container['original_bank_id'] = $original_bank_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets active_supplement_bank_id
+     *
+     * @return string|null
+     */
+    public function getActiveSupplementBankId()
+    {
+        return $this->container['active_supplement_bank_id'];
+    }
+
+    /**
+     * Sets active_supplement_bank_id
+     *
+     * @param string|null $active_supplement_bank_id Bank ID as a decimal string.
+     *
+     * @return $this
+     */
+    public function setActiveSupplementBankId($active_supplement_bank_id)
+    {
+        
+
+        if (!is_null($active_supplement_bank_id) && (!preg_match("/^[1-9][0-9]*$/", $active_supplement_bank_id))) {
+            throw new \InvalidArgumentException("invalid value for $active_supplement_bank_id when calling OtcBankListItem., must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+        $this->container['active_supplement_bank_id'] = $active_supplement_bank_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets replaced_by_bank_id
+     *
+     * @return string|null
+     */
+    public function getReplacedByBankId()
+    {
+        return $this->container['replaced_by_bank_id'];
+    }
+
+    /**
+     * Sets replaced_by_bank_id
+     *
+     * @param string|null $replaced_by_bank_id Bank ID as a decimal string.
+     *
+     * @return $this
+     */
+    public function setReplacedByBankId($replaced_by_bank_id)
+    {
+        
+
+        if (!is_null($replaced_by_bank_id) && (!preg_match("/^[1-9][0-9]*$/", $replaced_by_bank_id))) {
+            throw new \InvalidArgumentException("invalid value for $replaced_by_bank_id when calling OtcBankListItem., must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+        $this->container['replaced_by_bank_id'] = $replaced_by_bank_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets compliance_memo
+     *
+     * @return string|null
+     */
+    public function getComplianceMemo()
+    {
+        return $this->container['compliance_memo'];
+    }
+
+    /**
+     * Sets compliance_memo
+     *
+     * @param string|null $compliance_memo Compliance review notes.
+     *
+     * @return $this
+     */
+    public function setComplianceMemo($compliance_memo)
+    {
+        
+        $this->container['compliance_memo'] = $compliance_memo;
+
+        return $this;
+    }
+
+    /**
+     * Gets channel_memo
+     *
+     * @return string|null
+     */
+    public function getChannelMemo()
+    {
+        return $this->container['channel_memo'];
+    }
+
+    /**
+     * Sets channel_memo
+     *
+     * @param string|null $channel_memo Channel review notes.
+     *
+     * @return $this
+     */
+    public function setChannelMemo($channel_memo)
+    {
+        
+        $this->container['channel_memo'] = $channel_memo;
+
+        return $this;
+    }
+
+    /**
+     * Gets reject_reason
+     *
+     * @return string|null
+     */
+    public function getRejectReason()
+    {
+        return $this->container['reject_reason'];
+    }
+
+    /**
+     * Sets reject_reason
+     *
+     * @param string|null $reject_reason Current rejection reason.
+     *
+     * @return $this
+     */
+    public function setRejectReason($reject_reason)
+    {
+        
+        $this->container['reject_reason'] = $reject_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplement_reject_reason
+     *
+     * @return string|null
+     */
+    public function getSupplementRejectReason()
+    {
+        return $this->container['supplement_reject_reason'];
+    }
+
+    /**
+     * Sets supplement_reject_reason
+     *
+     * @param string|null $supplement_reject_reason Supplement rejection reason.
+     *
+     * @return $this
+     */
+    public function setSupplementRejectReason($supplement_reject_reason)
+    {
+        
+        $this->container['supplement_reject_reason'] = $supplement_reject_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets approved_at
+     *
+     * @return \DateTime|null
+     */
+    public function getApprovedAt()
+    {
+        return $this->container['approved_at'];
+    }
+
+    /**
+     * Sets approved_at
+     *
+     * @param \DateTime|null $approved_at Approval time for the current application. UTC.
+     *
+     * @return $this
+     */
+    public function setApprovedAt($approved_at)
+    {
+        
+        $this->container['approved_at'] = $approved_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets first_approved_at
+     *
+     * @return \DateTime|null
+     */
+    public function getFirstApprovedAt()
+    {
+        return $this->container['first_approved_at'];
+    }
+
+    /**
+     * Sets first_approved_at
+     *
+     * @param \DateTime|null $first_approved_at First approval time. UTC.
+     *
+     * @return $this
+     */
+    public function setFirstApprovedAt($first_approved_at)
+    {
+        
+        $this->container['first_approved_at'] = $first_approved_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets cooling_off_expire_at
+     *
+     * @return \DateTime|null
+     */
+    public function getCoolingOffExpireAt()
+    {
+        return $this->container['cooling_off_expire_at'];
+    }
+
+    /**
+     * Sets cooling_off_expire_at
+     *
+     * @param \DateTime|null $cooling_off_expire_at Cooling-off deadline; normally 24 hours for same-name and 48 hours for non-same-name new banks, subject to server policy. UTC.
+     *
+     * @return $this
+     */
+    public function setCoolingOffExpireAt($cooling_off_expire_at)
+    {
+        
+        $this->container['cooling_off_expire_at'] = $cooling_off_expire_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets deadline_at
+     *
+     * @return \DateTime|null
+     */
+    public function getDeadlineAt()
+    {
+        return $this->container['deadline_at'];
+    }
+
+    /**
+     * Sets deadline_at
+     *
+     * @param \DateTime|null $deadline_at Deadline of an active supplementation campaign; null if not configured. UTC.
+     *
+     * @return $this
+     */
+    public function setDeadlineAt($deadline_at)
+    {
+        
+        $this->container['deadline_at'] = $deadline_at;
+
+        return $this;
+    }
+
+    /**
+     * Gets cooling_off_remaining_seconds
+     *
+     * @return int|null
+     */
+    public function getCoolingOffRemainingSeconds()
+    {
+        return $this->container['cooling_off_remaining_seconds'];
+    }
+
+    /**
+     * Sets cooling_off_remaining_seconds
+     *
+     * @param int|null $cooling_off_remaining_seconds Remaining cooling-off seconds.
+     *
+     * @return $this
+     */
+    public function setCoolingOffRemainingSeconds($cooling_off_remaining_seconds)
+    {
+        
+
+        if (!is_null($cooling_off_remaining_seconds) && ($cooling_off_remaining_seconds < 0)) {
+            throw new \InvalidArgumentException('invalid value for $cooling_off_remaining_seconds when calling OtcBankListItem., must be bigger than or equal to 0.');
+        }
+
+        $this->container['cooling_off_remaining_seconds'] = $cooling_off_remaining_seconds;
+
+        return $this;
+    }
+
+    /**
+     * Gets can_order
+     *
+     * @return bool|null
+     */
+    public function getCanOrder()
+    {
+        return $this->container['can_order'];
+    }
+
+    /**
+     * Sets can_order
+     *
+     * @param bool|null $can_order Whether bank lifecycle conditions allow orders; other trading admission checks still apply.
+     *
+     * @return $this
+     */
+    public function setCanOrder($can_order)
+    {
+        
+        $this->container['can_order'] = $can_order;
+
+        return $this;
+    }
+
+    /**
+     * Gets can_delete
+     *
+     * @return bool|null
+     */
+    public function getCanDelete()
+    {
+        return $this->container['can_delete'];
+    }
+
+    /**
+     * Sets can_delete
+     *
+     * @param bool|null $can_delete Whether deletion is currently allowed.
+     *
+     * @return $this
+     */
+    public function setCanDelete($can_delete)
+    {
+        
+        $this->container['can_delete'] = $can_delete;
+
+        return $this;
+    }
+
+    /**
+     * Gets activation_pending
+     *
+     * @return bool|null
+     */
+    public function getActivationPending()
+    {
+        return $this->container['activation_pending'];
+    }
+
+    /**
+     * Sets activation_pending
+     *
+     * @param bool|null $activation_pending Whether both reviews passed but quota activation is pending.
+     *
+     * @return $this
+     */
+    public function setActivationPending($activation_pending)
+    {
+        
+        $this->container['activation_pending'] = $activation_pending;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplement_overdue
+     *
+     * @return bool|null
+     */
+    public function getSupplementOverdue()
+    {
+        return $this->container['supplement_overdue'];
+    }
+
+    /**
+     * Sets supplement_overdue
+     *
+     * @param bool|null $supplement_overdue Whether supplementation is overdue.
+     *
+     * @return $this
+     */
+    public function setSupplementOverdue($supplement_overdue)
+    {
+        
+        $this->container['supplement_overdue'] = $supplement_overdue;
+
+        return $this;
+    }
+
+    /**
+     * Gets activation_block_reason
+     *
+     * @return string|null
+     */
+    public function getActivationBlockReason()
+    {
+        return $this->container['activation_block_reason'];
+    }
+
+    /**
+     * Sets activation_block_reason
+     *
+     * @param string|null $activation_block_reason BANK_LIMIT_ACTIVE_REACHED=concurrent capacity is exhausted; null when not blocked.
+     *
+     * @return $this
+     */
+    public function setActivationBlockReason($activation_block_reason)
+    {
+        
+        $this->container['activation_block_reason'] = $activation_block_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets trade_block_reason
+     *
+     * @return string|null
+     */
+    public function getTradeBlockReason()
+    {
+        return $this->container['trade_block_reason'];
+    }
+
+    /**
+     * Sets trade_block_reason
+     *
+     * @param string|null $trade_block_reason BANK_COOLING_OFF=cooling-off period; BANK_SUPPLEMENT_EXPIRED=overdue supplementation; null when not blocked.
+     *
+     * @return $this
+     */
+    public function setTradeBlockReason($trade_block_reason)
+    {
+        
+        $this->container['trade_block_reason'] = $trade_block_reason;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplement_source
+     *
+     * @return string|null
+     */
+    public function getSupplementSource()
+    {
+        return $this->container['supplement_source'];
+    }
+
+    /**
+     * Sets supplement_source
+     *
+     * @param string|null $supplement_source none=none; legacy_rollout=historical migration; missing_statement=missing bank statement.
+     *
+     * @return $this
+     */
+    public function setSupplementSource($supplement_source)
+    {
+        $allowedValues = $this->getSupplementSourceAllowableValues();
+        if (!is_null($supplement_source) && !in_array($supplement_source, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'supplement_source', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['supplement_source'] = $supplement_source;
+
+        return $this;
+    }
+
+    /**
+     * Gets lifecycle_reject_reason
+     *
+     * @return string|null
+     */
+    public function getLifecycleRejectReason()
+    {
+        return $this->container['lifecycle_reject_reason'];
+    }
+
+    /**
+     * Sets lifecycle_reject_reason
+     *
+     * @param string|null $lifecycle_reject_reason supplement_expired=rejected for overdue supplementation; otherwise null.
+     *
+     * @return $this
+     */
+    public function setLifecycleRejectReason($lifecycle_reject_reason)
+    {
+        $allowedValues = $this->getLifecycleRejectReasonAllowableValues();
+        if (!is_null($lifecycle_reject_reason) && !in_array($lifecycle_reject_reason, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'lifecycle_reject_reason', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['lifecycle_reject_reason'] = $lifecycle_reject_reason;
 
         return $this;
     }

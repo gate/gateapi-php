@@ -31,11 +31,15 @@ Returns the market question, outcome names, asset IDs, trading increments, and m
 <?php
 require_once(__DIR__ . '/vendor/autoload.php');
 
+// Configure Gate APIv4 authorization: apiv4
+$config = GateApi\Configuration::getDefaultConfiguration()->setKey('YOUR_API_KEY')->setSecret('YOUR_API_SECRET');
+
 
 $apiInstance = new GateApi\Api\CrossExPredictionApi(
     // If you want use custom http client, pass your client which implements `GuzzleHttp\ClientInterface`.
     // This is optional, `GuzzleHttp\Client` will be used as default.
-    new GuzzleHttp\Client()
+    new GuzzleHttp\Client(),
+    $config
 );
 $associate_array['symbols'] = 'POLYMARKET_123456'; // string | Comma-separated list of market symbols. Omit this parameter to return all markets.
 
@@ -65,7 +69,7 @@ Name | Type | Description  | Notes
 
 ### Authorization
 
-No authorization required
+[apiv4](../../README.md#apiv4)
 
 ### HTTP request headers
 

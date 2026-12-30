@@ -1,10 +1,10 @@
-# # OtcBankCreateResponseData
+# # OtcStableCoinOrderCreateData
 
 ## Properties
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**bank_id** | **int** | Bank card primary key in otc_rds. | 
-**status** | **int** | Review status (e.g., pending review). | 
+**order_id** | **int** | Platform order ID | 
+**merchant_order_id** | **string** | Merchant order ID supplied at creation. Omitted if none was supplied. | [optional] 
 
 [[Back to Model list]](../../README.md#documentation-for-models) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to README]](../../README.md)

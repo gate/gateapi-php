@@ -1,6 +1,6 @@
 <?php
 /**
- * PlaceOrderResponse
+ * OtcBankAgreement
  *
  * PHP version 7
  *
@@ -30,15 +30,14 @@ use \ArrayAccess;
 use \GateApi\ObjectSerializer;
 
 /**
- * PlaceOrderResponse Class Doc Comment
+ * OtcBankAgreement Class Doc Comment
  *
  * @category Class
- * @description Order response
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com
  */
-class PlaceOrderResponse implements ModelInterface, ArrayAccess
+class OtcBankAgreement implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -47,7 +46,7 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PlaceOrderResponse';
+    protected static $openAPIModelName = 'OtcBankAgreement';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -55,14 +54,11 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'order_id' => 'string',
-        'status' => 'int',
-        'side' => 'string',
-        'gas_mode' => 'string',
-        'create_time' => 'int',
-        'amount' => 'string',
-        'token_address' => 'string',
-        'chain' => 'string'
+        'version' => 'string',
+        'title' => 'string',
+        'content' => 'string[]',
+        'requires_confirmation' => 'bool',
+        'pending_dependencies' => 'string[]'
     ];
 
     /**
@@ -71,14 +67,11 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPIFormats = [
-        'order_id' => null,
-        'status' => 'int32',
-        'side' => null,
-        'gas_mode' => null,
-        'create_time' => 'int64',
-        'amount' => null,
-        'token_address' => null,
-        'chain' => null
+        'version' => null,
+        'title' => null,
+        'content' => null,
+        'requires_confirmation' => null,
+        'pending_dependencies' => null
     ];
 
     /**
@@ -129,14 +122,11 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'order_id' => 'order_id',
-        'status' => 'status',
-        'side' => 'side',
-        'gas_mode' => 'gas_mode',
-        'create_time' => 'create_time',
-        'amount' => 'amount',
-        'token_address' => 'token_address',
-        'chain' => 'chain'
+        'version' => 'version',
+        'title' => 'title',
+        'content' => 'content',
+        'requires_confirmation' => 'requires_confirmation',
+        'pending_dependencies' => 'pending_dependencies'
     ];
 
     /**
@@ -145,14 +135,11 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'order_id' => 'setOrderId',
-        'status' => 'setStatus',
-        'side' => 'setSide',
-        'gas_mode' => 'setGasMode',
-        'create_time' => 'setCreateTime',
-        'amount' => 'setAmount',
-        'token_address' => 'setTokenAddress',
-        'chain' => 'setChain'
+        'version' => 'setVersion',
+        'title' => 'setTitle',
+        'content' => 'setContent',
+        'requires_confirmation' => 'setRequiresConfirmation',
+        'pending_dependencies' => 'setPendingDependencies'
     ];
 
     /**
@@ -161,14 +148,11 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'order_id' => 'getOrderId',
-        'status' => 'getStatus',
-        'side' => 'getSide',
-        'gas_mode' => 'getGasMode',
-        'create_time' => 'getCreateTime',
-        'amount' => 'getAmount',
-        'token_address' => 'getTokenAddress',
-        'chain' => 'getChain'
+        'version' => 'getVersion',
+        'title' => 'getTitle',
+        'content' => 'getContent',
+        'requires_confirmation' => 'getRequiresConfirmation',
+        'pending_dependencies' => 'getPendingDependencies'
     ];
 
     /**
@@ -231,21 +215,15 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
      */
     public function __construct(array $data = null)
     {
-        $this->container['order_id'] = isset($data['order_id']) ? $data['order_id'] : null;
+        $this->container['version'] = isset($data['version']) ? $data['version'] : null;
         
-        $this->container['status'] = isset($data['status']) ? $data['status'] : null;
+        $this->container['title'] = isset($data['title']) ? $data['title'] : null;
         
-        $this->container['side'] = isset($data['side']) ? $data['side'] : null;
+        $this->container['content'] = isset($data['content']) ? $data['content'] : null;
         
-        $this->container['gas_mode'] = isset($data['gas_mode']) ? $data['gas_mode'] : null;
+        $this->container['requires_confirmation'] = isset($data['requires_confirmation']) ? $data['requires_confirmation'] : null;
         
-        $this->container['create_time'] = isset($data['create_time']) ? $data['create_time'] : null;
-        
-        $this->container['amount'] = isset($data['amount']) ? $data['amount'] : null;
-        
-        $this->container['token_address'] = isset($data['token_address']) ? $data['token_address'] : null;
-        
-        $this->container['chain'] = isset($data['chain']) ? $data['chain'] : null;
+        $this->container['pending_dependencies'] = isset($data['pending_dependencies']) ? $data['pending_dependencies'] : null;
         
     }
 
@@ -274,201 +252,126 @@ class PlaceOrderResponse implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets order_id
+     * Gets version
      *
      * @return string|null
      */
-    public function getOrderId()
+    public function getVersion()
     {
-        return $this->container['order_id'];
+        return $this->container['version'];
     }
 
     /**
-     * Sets order_id
+     * Sets version
      *
-     * @param string|null $order_id Order ID
+     * @param string|null $version Null if no agreement applies. If corporate-declaration-placeholder-v1 has no text, omit agreement fields when linking an account or submitting supplements.
      *
      * @return $this
      */
-    public function setOrderId($order_id)
+    public function setVersion($version)
     {
         
-        $this->container['order_id'] = $order_id;
+        $this->container['version'] = $version;
 
         return $this;
     }
 
     /**
-     * Gets status
-     *
-     * @return int|null
-     */
-    public function getStatus()
-    {
-        return $this->container['status'];
-    }
-
-    /**
-     * Sets status
-     *
-     * @param int|null $status Order Status - `0` : All - `1` : Processing - `2` : Successful - `3` : Failed - `4` : Cancelled - `5` : Buy order placed but transfer not completed - `6` : Order cancelled but transfer not completed
-     *
-     * @return $this
-     */
-    public function setStatus($status)
-    {
-        
-        $this->container['status'] = $status;
-
-        return $this;
-    }
-
-    /**
-     * Gets side
+     * Gets title
      *
      * @return string|null
      */
-    public function getSide()
+    public function getTitle()
     {
-        return $this->container['side'];
+        return $this->container['title'];
     }
 
     /**
-     * Sets side
+     * Sets title
      *
-     * @param string|null $side Buy or sell orders - buy - sell
+     * @param string|null $title Agreement title in the current language; empty when configuration or translation is incomplete.
      *
      * @return $this
      */
-    public function setSide($side)
+    public function setTitle($title)
     {
         
-        $this->container['side'] = $side;
+        $this->container['title'] = $title;
 
         return $this;
     }
 
     /**
-     * Gets gas_mode
+     * Gets content
      *
-     * @return string|null
+     * @return string[]|null
      */
-    public function getGasMode()
+    public function getContent()
     {
-        return $this->container['gas_mode'];
+        return $this->container['content'];
     }
 
     /**
-     * Sets gas_mode
+     * Sets content
      *
-     * @param string|null $gas_mode Trading mode affects slippage selection - `speed` : Smart mode - `custom` : Custom mode, uses `slippage` parameter
+     * @param string[]|null $content Ordered agreement paragraphs. An empty array does not mean an agreement has been displayed.
      *
      * @return $this
      */
-    public function setGasMode($gas_mode)
+    public function setContent($content)
     {
         
-        $this->container['gas_mode'] = $gas_mode;
+        $this->container['content'] = $content;
 
         return $this;
     }
 
     /**
-     * Gets create_time
+     * Gets requires_confirmation
      *
-     * @return int|null
+     * @return bool|null
      */
-    public function getCreateTime()
+    public function getRequiresConfirmation()
     {
-        return $this->container['create_time'];
+        return $this->container['requires_confirmation'];
     }
 
     /**
-     * Sets create_time
+     * Sets requires_confirmation
      *
-     * @param int|null $create_time Creation timestamp
+     * @param bool|null $requires_confirmation A value of true means the user must explicitly accept the current agreement. A value of false means the agreement cannot be accepted now. Check pending_dependencies to distinguish a placeholder agreement whose fields may be omitted from a formal agreement that is pending. A value of null means no agreement applies.
      *
      * @return $this
      */
-    public function setCreateTime($create_time)
+    public function setRequiresConfirmation($requires_confirmation)
     {
         
-        $this->container['create_time'] = $create_time;
+        $this->container['requires_confirmation'] = $requires_confirmation;
 
         return $this;
     }
 
     /**
-     * Gets amount
+     * Gets pending_dependencies
      *
-     * @return string|null
+     * @return string[]|null
      */
-    public function getAmount()
+    public function getPendingDependencies()
     {
-        return $this->container['amount'];
+        return $this->container['pending_dependencies'];
     }
 
     /**
-     * Sets amount
+     * Sets pending_dependencies
      *
-     * @param string|null $amount Trade Quantity - `side` : `buy` refers to the quote currency, i.e., `USDT` - `side` : `sell` refers to the base currency
+     * @param string[]|null $pending_dependencies An untranslated placeholder agreement returns []. When this list contains BANK_AGREEMENT_CONTENT_PENDING, the formal agreement is pending and submission returns 10010502.
      *
      * @return $this
      */
-    public function setAmount($amount)
+    public function setPendingDependencies($pending_dependencies)
     {
         
-        $this->container['amount'] = $amount;
-
-        return $this;
-    }
-
-    /**
-     * Gets token_address
-     *
-     * @return string|null
-     */
-    public function getTokenAddress()
-    {
-        return $this->container['token_address'];
-    }
-
-    /**
-     * Sets token_address
-     *
-     * @param string|null $token_address Token contract address
-     *
-     * @return $this
-     */
-    public function setTokenAddress($token_address)
-    {
-        
-        $this->container['token_address'] = $token_address;
-
-        return $this;
-    }
-
-    /**
-     * Gets chain
-     *
-     * @return string|null
-     */
-    public function getChain()
-    {
-        return $this->container['chain'];
-    }
-
-    /**
-     * Sets chain
-     *
-     * @param string|null $chain Blockchain name
-     *
-     * @return $this
-     */
-    public function setChain($chain)
-    {
-        
-        $this->container['chain'] = $chain;
+        $this->container['pending_dependencies'] = $pending_dependencies;
 
         return $this;
     }

@@ -270,7 +270,7 @@ class OtcUploadPreUploadData implements ModelInterface, ArrayAccess
     /**
      * Sets file_key
      *
-     * @param string $file_key Base64 temporary object path; pass back **unchanged** on business submit—do not decode
+     * @param string $file_key Base64 file path. Pass it unchanged for payment receipts. Decode once for the key in bank_materials and relationship_proof.
      *
      * @return $this
      */

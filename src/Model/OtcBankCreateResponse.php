@@ -33,7 +33,7 @@ use \GateApi\ObjectSerializer;
  * OtcBankCreateResponse Class Doc Comment
  *
  * @category Class
- * @description Bank card created successfully (Inner returns bank_id and status).
+ * @description On success, bank_id is an integer. New same-name accounts start with compliance pending, channel approved and status 2. For validation error 71100100, see data.errors.
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com
@@ -57,7 +57,7 @@ class OtcBankCreateResponse implements ModelInterface, ArrayAccess
     protected static $openAPITypes = [
         'code' => 'int',
         'message' => 'string',
-        'data' => '\GateApi\Model\OtcBankCreateResponseData',
+        'data' => '\GateApi\Model\OtcBankCreateResult',
         'timestamp' => 'int'
     ];
 
@@ -307,7 +307,7 @@ class OtcBankCreateResponse implements ModelInterface, ArrayAccess
     /**
      * Gets data
      *
-     * @return \GateApi\Model\OtcBankCreateResponseData
+     * @return \GateApi\Model\OtcBankCreateResult
      */
     public function getData()
     {
@@ -317,7 +317,7 @@ class OtcBankCreateResponse implements ModelInterface, ArrayAccess
     /**
      * Sets data
      *
-     * @param \GateApi\Model\OtcBankCreateResponseData $data data
+     * @param \GateApi\Model\OtcBankCreateResult $data data
      *
      * @return $this
      */

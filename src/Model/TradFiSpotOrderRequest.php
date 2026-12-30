@@ -366,6 +366,12 @@ class TradFiSpotOrderRequest implements ModelInterface, ArrayAccess
             );
         }
 
+        
+        if (!is_null($this->container['client_order_id']) && (mb_strlen($this->container['client_order_id']) > 30)) {
+            $invalidProperties[] = "invalid value for 'client_order_id', the character length must be smaller than or equal to 30.";
+        }
+
+        
         return $invalidProperties;
     }
 
@@ -605,13 +611,17 @@ class TradFiSpotOrderRequest implements ModelInterface, ArrayAccess
     /**
      * Sets client_order_id
      *
-     * @param string|null $client_order_id Client-defined order ID
+     * @param string|null $client_order_id Client-defined order ID. Maximum length: 30 characters.
      *
      * @return $this
      */
     public function setClientOrderId($client_order_id)
     {
         
+        if (!is_null($client_order_id) && (mb_strlen($client_order_id) > 30)) {
+            throw new \InvalidArgumentException('invalid length for $client_order_id when calling TradFiSpotOrderRequest., must be smaller than or equal to 30.');
+        }
+
         $this->container['client_order_id'] = $client_order_id;
 
         return $this;

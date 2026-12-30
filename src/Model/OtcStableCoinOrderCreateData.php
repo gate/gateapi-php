@@ -1,6 +1,6 @@
 <?php
 /**
- * PlaceOrderRequest
+ * OtcStableCoinOrderCreateData
  *
  * PHP version 7
  *
@@ -30,15 +30,15 @@ use \ArrayAccess;
 use \GateApi\ObjectSerializer;
 
 /**
- * PlaceOrderRequest Class Doc Comment
+ * OtcStableCoinOrderCreateData Class Doc Comment
  *
  * @category Class
- * @description Order request
+ * @description Stablecoin order creation result
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com
  */
-class PlaceOrderRequest implements ModelInterface, ArrayAccess
+class OtcStableCoinOrderCreateData implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -47,7 +47,7 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $openAPIModelName = 'PlaceOrderRequest';
+    protected static $openAPIModelName = 'OtcStableCoinOrderCreateData';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -55,12 +55,8 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'currency' => 'string',
-        'side' => 'string',
-        'amount' => 'string',
-        'gas_mode' => 'string',
-        'slippage' => 'string',
-        'quote_id' => 'string'
+        'order_id' => 'int',
+        'merchant_order_id' => 'string'
     ];
 
     /**
@@ -69,12 +65,8 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPIFormats = [
-        'currency' => null,
-        'side' => null,
-        'amount' => null,
-        'gas_mode' => null,
-        'slippage' => null,
-        'quote_id' => null
+        'order_id' => 'int64',
+        'merchant_order_id' => null
     ];
 
     /**
@@ -125,12 +117,8 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'currency' => 'currency',
-        'side' => 'side',
-        'amount' => 'amount',
-        'gas_mode' => 'gas_mode',
-        'slippage' => 'slippage',
-        'quote_id' => 'quote_id'
+        'order_id' => 'order_id',
+        'merchant_order_id' => 'merchant_order_id'
     ];
 
     /**
@@ -139,12 +127,8 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'currency' => 'setCurrency',
-        'side' => 'setSide',
-        'amount' => 'setAmount',
-        'gas_mode' => 'setGasMode',
-        'slippage' => 'setSlippage',
-        'quote_id' => 'setQuoteId'
+        'order_id' => 'setOrderId',
+        'merchant_order_id' => 'setMerchantOrderId'
     ];
 
     /**
@@ -153,12 +137,8 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'currency' => 'getCurrency',
-        'side' => 'getSide',
-        'amount' => 'getAmount',
-        'gas_mode' => 'getGasMode',
-        'slippage' => 'getSlippage',
-        'quote_id' => 'getQuoteId'
+        'order_id' => 'getOrderId',
+        'merchant_order_id' => 'getMerchantOrderId'
     ];
 
     /**
@@ -221,17 +201,9 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
      */
     public function __construct(array $data = null)
     {
-        $this->container['currency'] = isset($data['currency']) ? $data['currency'] : null;
+        $this->container['order_id'] = isset($data['order_id']) ? $data['order_id'] : null;
         
-        $this->container['side'] = isset($data['side']) ? $data['side'] : null;
-        
-        $this->container['amount'] = isset($data['amount']) ? $data['amount'] : null;
-        
-        $this->container['gas_mode'] = isset($data['gas_mode']) ? $data['gas_mode'] : null;
-        
-        $this->container['slippage'] = isset($data['slippage']) ? $data['slippage'] : null;
-        
-        $this->container['quote_id'] = isset($data['quote_id']) ? $data['quote_id'] : null;
+        $this->container['merchant_order_id'] = isset($data['merchant_order_id']) ? $data['merchant_order_id'] : null;
         
     }
 
@@ -244,20 +216,8 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['currency'] === null) {
-            $invalidProperties[] = "'currency' can't be null";
-        }
-        if ($this->container['side'] === null) {
-            $invalidProperties[] = "'side' can't be null";
-        }
-        if ($this->container['amount'] === null) {
-            $invalidProperties[] = "'amount' can't be null";
-        }
-        if ($this->container['gas_mode'] === null) {
-            $invalidProperties[] = "'gas_mode' can't be null";
-        }
-        if ($this->container['quote_id'] === null) {
-            $invalidProperties[] = "'quote_id' can't be null";
+        if ($this->container['order_id'] === null) {
+            $invalidProperties[] = "'order_id' can't be null";
         }
         return $invalidProperties;
     }
@@ -275,151 +235,51 @@ class PlaceOrderRequest implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets currency
+     * Gets order_id
      *
-     * @return string
+     * @return int
      */
-    public function getCurrency()
+    public function getOrderId()
     {
-        return $this->container['currency'];
+        return $this->container['order_id'];
     }
 
     /**
-     * Sets currency
+     * Sets order_id
      *
-     * @param string $currency Alpha currency ID, for example USDS02b5a8dd2f59a098, not the display symbol USDS. First call GET /alpha/currencies without currency, match the token by name, chain and address, and use the returned currency field. Paginate with page and limit.
+     * @param int $order_id Platform order ID
      *
      * @return $this
      */
-    public function setCurrency($currency)
+    public function setOrderId($order_id)
     {
         
-        $this->container['currency'] = $currency;
+        $this->container['order_id'] = $order_id;
 
         return $this;
     }
 
     /**
-     * Gets side
-     *
-     * @return string
-     */
-    public function getSide()
-    {
-        return $this->container['side'];
-    }
-
-    /**
-     * Sets side
-     *
-     * @param string $side Buy or sell orders - buy - sell
-     *
-     * @return $this
-     */
-    public function setSide($side)
-    {
-        
-        $this->container['side'] = $side;
-
-        return $this;
-    }
-
-    /**
-     * Gets amount
-     *
-     * @return string
-     */
-    public function getAmount()
-    {
-        return $this->container['amount'];
-    }
-
-    /**
-     * Sets amount
-     *
-     * @param string $amount Trade Quantity - `side` : `buy` refers to the quote currency, i.e., `USDT` - `side` : `sell` refers to the base currency
-     *
-     * @return $this
-     */
-    public function setAmount($amount)
-    {
-        
-        $this->container['amount'] = $amount;
-
-        return $this;
-    }
-
-    /**
-     * Gets gas_mode
-     *
-     * @return string
-     */
-    public function getGasMode()
-    {
-        return $this->container['gas_mode'];
-    }
-
-    /**
-     * Sets gas_mode
-     *
-     * @param string $gas_mode Trading mode affects slippage selection - `speed` : Smart mode - `custom` : Custom mode, uses `slippage` parameter
-     *
-     * @return $this
-     */
-    public function setGasMode($gas_mode)
-    {
-        
-        $this->container['gas_mode'] = $gas_mode;
-
-        return $this;
-    }
-
-    /**
-     * Gets slippage
+     * Gets merchant_order_id
      *
      * @return string|null
      */
-    public function getSlippage()
+    public function getMerchantOrderId()
     {
-        return $this->container['slippage'];
+        return $this->container['merchant_order_id'];
     }
 
     /**
-     * Sets slippage
+     * Sets merchant_order_id
      *
-     * @param string|null $slippage Slippage percentage: \"10\" means 10%.
+     * @param string|null $merchant_order_id Merchant order ID supplied at creation. Omitted if none was supplied.
      *
      * @return $this
      */
-    public function setSlippage($slippage)
+    public function setMerchantOrderId($merchant_order_id)
     {
         
-        $this->container['slippage'] = $slippage;
-
-        return $this;
-    }
-
-    /**
-     * Gets quote_id
-     *
-     * @return string
-     */
-    public function getQuoteId()
-    {
-        return $this->container['quote_id'];
-    }
-
-    /**
-     * Sets quote_id
-     *
-     * @param string $quote_id Quote ID returned from quotation API
-     *
-     * @return $this
-     */
-    public function setQuoteId($quote_id)
-    {
-        
-        $this->container['quote_id'] = $quote_id;
+        $this->container['merchant_order_id'] = $merchant_order_id;
 
         return $this;
     }

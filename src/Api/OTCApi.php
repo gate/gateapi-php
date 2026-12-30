@@ -370,7 +370,7 @@ class OTCApi
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \GateApi\Model\OtcActionResponse
+     * @return \GateApi\Model\OtcOrderCreateResponse
      */
     public function createOtcOrder($otc_order_request)
     {
@@ -387,7 +387,7 @@ class OTCApi
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \GateApi\Model\OtcActionResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \GateApi\Model\OtcOrderCreateResponse, HTTP status code, HTTP response headers (array of strings)
      */
     public function createOtcOrderWithHttpInfo($otc_order_request)
     {
@@ -420,7 +420,7 @@ class OTCApi
             );
         }
 
-        $returnType = '\GateApi\Model\OtcActionResponse';
+        $returnType = '\GateApi\Model\OtcOrderCreateResponse';
         $responseBody = $response->getBody();
         if ($returnType === '\SplFileObject') {
             $content = $responseBody; //stream goes to serializer
@@ -467,7 +467,7 @@ class OTCApi
      */
     public function createOtcOrderAsyncWithHttpInfo($otc_order_request)
     {
-        $returnType = '\GateApi\Model\OtcActionResponse';
+        $returnType = '\GateApi\Model\OtcOrderCreateResponse';
         $request = $this->createOtcOrderRequest($otc_order_request);
 
         return $this->client
@@ -860,14 +860,19 @@ class OTCApi
      *
      * Get user bank card list
      *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $iban Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)
+     * @param  string $bank_name Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)
+     * @param  int $is_same_name_account 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\OtcBankListResponse
      */
-    public function getBankListInnerPath()
+    public function getBankListInnerPath($associative_array)
     {
-        list($response) = $this->getBankListInnerPathWithHttpInfo();
+        list($response) = $this->getBankListInnerPathWithHttpInfo($associative_array);
         return $response;
     }
 
@@ -876,14 +881,19 @@ class OTCApi
      *
      * Get user bank card list
      *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $iban Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)
+     * @param  string $bank_name Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)
+     * @param  int $is_same_name_account 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\OtcBankListResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getBankListInnerPathWithHttpInfo()
+    public function getBankListInnerPathWithHttpInfo($associative_array)
     {
-        $request = $this->getBankListInnerPathRequest();
+        $request = $this->getBankListInnerPathRequest($associative_array);
 
         $options = $this->createHttpClientOption();
         try {
@@ -932,13 +942,18 @@ class OTCApi
      *
      * Get user bank card list
      *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $iban Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)
+     * @param  string $bank_name Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)
+     * @param  int $is_same_name_account 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBankListInnerPathAsync()
+    public function getBankListInnerPathAsync($associative_array)
     {
-        return $this->getBankListInnerPathAsyncWithHttpInfo()
+        return $this->getBankListInnerPathAsyncWithHttpInfo($associative_array)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -951,14 +966,19 @@ class OTCApi
      *
      * Get user bank card list
      *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $iban Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)
+     * @param  string $bank_name Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)
+     * @param  int $is_same_name_account 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getBankListInnerPathAsyncWithHttpInfo()
+    public function getBankListInnerPathAsyncWithHttpInfo($associative_array)
     {
         $returnType = '\GateApi\Model\OtcBankListResponse';
-        $request = $this->getBankListInnerPathRequest();
+        $request = $this->getBankListInnerPathRequest($associative_array);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1001,12 +1021,30 @@ class OTCApi
     /**
      * Create request for operation 'getBankListInnerPath'
      *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $iban Full IBAN, up to 128 bytes. Matching ignores whitespace and case. (optional)
+     * @param  string $bank_name Bank name substring, up to 255 characters. Matching ignores case and leading or trailing whitespace. (optional)
+     * @param  int $is_same_name_account 0&#x3D;non-same-name only; 1&#x3D;same-name only; omitted&#x3D;all. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function getBankListInnerPathRequest()
+    protected function getBankListInnerPathRequest($associative_array)
     {
+        // unbox the parameters from the associative array
+        $iban = array_key_exists('iban', $associative_array) ? $associative_array['iban'] : null;
+        $bank_name = array_key_exists('bank_name', $associative_array) ? $associative_array['bank_name'] : null;
+        $is_same_name_account = array_key_exists('is_same_name_account', $associative_array) ? $associative_array['is_same_name_account'] : null;
+
+        if ($iban !== null && strlen($iban) > 128) {
+            throw new \InvalidArgumentException('invalid length for "$iban" when calling OTCApi.getBankListInnerPath, must be smaller than or equal to 128.');
+        }
+
+        if ($bank_name !== null && strlen($bank_name) > 255) {
+            throw new \InvalidArgumentException('invalid length for "$bank_name" when calling OTCApi.getBankListInnerPath, must be smaller than or equal to 255.');
+        }
+
 
         $resourcePath = '/otc/bank/list';
         $formParams = [];
@@ -1014,6 +1052,48 @@ class OTCApi
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
+
+        // query params
+        if ($iban !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($iban) && true) {
+                foreach($iban as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['iban'] = $iban;
+            }
+        }
+
+        // query params
+        if ($bank_name !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($bank_name) && true) {
+                foreach($bank_name as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['bank_name'] = $bank_name;
+            }
+        }
+
+        // query params
+        if ($is_same_name_account !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($is_same_name_account) && true) {
+                foreach($is_same_name_account as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['is_same_name_account'] = $is_same_name_account;
+            }
+        }
 
         // body params
         $_tempBody = null;
@@ -1093,7 +1173,7 @@ class OTCApi
      *
      * Create bank card
      *
-     * @param  string $bank_account_name bank_account_name (required)
+     * @param  string $bank_account_name Bank account holder name in plain UTF-8. (required)
      * @param  string $bank_name bank_name (required)
      * @param  string $bank_country bank_country (required)
      * @param  string $bank_address bank_address (required)
@@ -1105,14 +1185,21 @@ class OTCApi
      * @param  string $documentation_file Multipart direct upload; mutually exclusive with documentation_file_key (optional)
      * @param  string $documentation_file_key Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)
      * @param  string $file_type Required when using documentation_file_key; plaintext MIME or its base64 (optional)
+     * @param  string $request_id Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $bank_materials JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\OtcBankCreateResponse
      */
-    public function createOtcBank($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null)
+    public function createOtcBank($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null, $request_id = null, $material_schema_version = null, $bank_materials = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null)
     {
-        list($response) = $this->createOtcBankWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type);
+        list($response) = $this->createOtcBankWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type, $request_id, $material_schema_version, $bank_materials, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted);
         return $response;
     }
 
@@ -1121,7 +1208,7 @@ class OTCApi
      *
      * Create bank card
      *
-     * @param  string $bank_account_name (required)
+     * @param  string $bank_account_name Bank account holder name in plain UTF-8. (required)
      * @param  string $bank_name (required)
      * @param  string $bank_country (required)
      * @param  string $bank_address (required)
@@ -1133,14 +1220,21 @@ class OTCApi
      * @param  string $documentation_file Multipart direct upload; mutually exclusive with documentation_file_key (optional)
      * @param  string $documentation_file_key Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)
      * @param  string $file_type Required when using documentation_file_key; plaintext MIME or its base64 (optional)
+     * @param  string $request_id Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $bank_materials JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\OtcBankCreateResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function createOtcBankWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null)
+    public function createOtcBankWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null, $request_id = null, $material_schema_version = null, $bank_materials = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null)
     {
-        $request = $this->createOtcBankRequest($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type);
+        $request = $this->createOtcBankRequest($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type, $request_id, $material_schema_version, $bank_materials, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted);
 
         $options = $this->createHttpClientOption();
         try {
@@ -1189,7 +1283,7 @@ class OTCApi
      *
      * Create bank card
      *
-     * @param  string $bank_account_name (required)
+     * @param  string $bank_account_name Bank account holder name in plain UTF-8. (required)
      * @param  string $bank_name (required)
      * @param  string $bank_country (required)
      * @param  string $bank_address (required)
@@ -1201,13 +1295,20 @@ class OTCApi
      * @param  string $documentation_file Multipart direct upload; mutually exclusive with documentation_file_key (optional)
      * @param  string $documentation_file_key Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)
      * @param  string $file_type Required when using documentation_file_key; plaintext MIME or its base64 (optional)
+     * @param  string $request_id Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $bank_materials JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOtcBankAsync($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null)
+    public function createOtcBankAsync($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null, $request_id = null, $material_schema_version = null, $bank_materials = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null)
     {
-        return $this->createOtcBankAsyncWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type)
+        return $this->createOtcBankAsyncWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type, $request_id, $material_schema_version, $bank_materials, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1220,7 +1321,7 @@ class OTCApi
      *
      * Create bank card
      *
-     * @param  string $bank_account_name (required)
+     * @param  string $bank_account_name Bank account holder name in plain UTF-8. (required)
      * @param  string $bank_name (required)
      * @param  string $bank_country (required)
      * @param  string $bank_address (required)
@@ -1232,14 +1333,21 @@ class OTCApi
      * @param  string $documentation_file Multipart direct upload; mutually exclusive with documentation_file_key (optional)
      * @param  string $documentation_file_key Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)
      * @param  string $file_type Required when using documentation_file_key; plaintext MIME or its base64 (optional)
+     * @param  string $request_id Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $bank_materials JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function createOtcBankAsyncWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null)
+    public function createOtcBankAsyncWithHttpInfo($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null, $request_id = null, $material_schema_version = null, $bank_materials = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null)
     {
         $returnType = '\GateApi\Model\OtcBankCreateResponse';
-        $request = $this->createOtcBankRequest($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type);
+        $request = $this->createOtcBankRequest($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number, $agent_bank_name, $agent_bank_swift, $documentation_file, $documentation_file_key, $file_type, $request_id, $material_schema_version, $bank_materials, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1282,7 +1390,7 @@ class OTCApi
     /**
      * Create request for operation 'createOtcBank'
      *
-     * @param  string $bank_account_name (required)
+     * @param  string $bank_account_name Bank account holder name in plain UTF-8. (required)
      * @param  string $bank_name (required)
      * @param  string $bank_country (required)
      * @param  string $bank_address (required)
@@ -1294,11 +1402,18 @@ class OTCApi
      * @param  string $documentation_file Multipart direct upload; mutually exclusive with documentation_file_key (optional)
      * @param  string $documentation_file_key Pre-upload mode; file_key returned by pre_upload (plaintext or base64 accepted) (optional)
      * @param  string $file_type Required when using documentation_file_key; plaintext MIME or its base64 (optional)
+     * @param  string $request_id Action idempotency key. The same key and payload replay the original result; a changed payload conflicts. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $bank_materials JSON object text containing categorized key/file_type references. An empty object does not clear all categories. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function createOtcBankRequest($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null)
+    protected function createOtcBankRequest($bank_account_name, $bank_name, $bank_country, $bank_address, $iban, $swift, $remittance_line_number = null, $agent_bank_name = null, $agent_bank_swift = null, $documentation_file = null, $documentation_file_key = null, $file_type = null, $request_id = null, $material_schema_version = null, $bank_materials = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null)
     {
         // verify the required parameter 'bank_account_name' is set
         if ($bank_account_name === null || (is_array($bank_account_name) && count($bank_account_name) === 0)) {
@@ -1336,6 +1451,25 @@ class OTCApi
                 'Missing the required parameter $swift when calling createOtcBank'
             );
         }
+        if ($request_id !== null && strlen($request_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$request_id" when calling OTCApi.createOtcBank, must be smaller than or equal to 64.');
+        }
+        if ($request_id !== null && strlen($request_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$request_id" when calling OTCApi.createOtcBank, must be bigger than or equal to 1.');
+        }
+
+        if ($binding_reason !== null && strlen($binding_reason) > 500) {
+            throw new \InvalidArgumentException('invalid length for "$binding_reason" when calling OTCApi.createOtcBank, must be smaller than or equal to 500.');
+        }
+
+        if ($withdrawal_relationship !== null && strlen($withdrawal_relationship) > 500) {
+            throw new \InvalidArgumentException('invalid length for "$withdrawal_relationship" when calling OTCApi.createOtcBank, must be smaller than or equal to 500.');
+        }
+
+        if ($agreement_version !== null && strlen($agreement_version) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$agreement_version" when calling OTCApi.createOtcBank, must be smaller than or equal to 64.');
+        }
+
 
         $resourcePath = '/otc/bank/create';
         $formParams = [];
@@ -1402,6 +1536,41 @@ class OTCApi
         // form params
         if ($file_type !== null) {
             $formParams['file_type'] = ObjectSerializer::toFormValue($file_type);
+        }
+
+        // form params
+        if ($request_id !== null) {
+            $formParams['request_id'] = ObjectSerializer::toFormValue($request_id);
+        }
+
+        // form params
+        if ($material_schema_version !== null) {
+            $formParams['material_schema_version'] = ObjectSerializer::toFormValue($material_schema_version);
+        }
+
+        // form params
+        if ($bank_materials !== null) {
+            $formParams['bank_materials'] = ObjectSerializer::toFormValue($bank_materials);
+        }
+
+        // form params
+        if ($binding_reason !== null) {
+            $formParams['binding_reason'] = ObjectSerializer::toFormValue($binding_reason);
+        }
+
+        // form params
+        if ($withdrawal_relationship !== null) {
+            $formParams['withdrawal_relationship'] = ObjectSerializer::toFormValue($withdrawal_relationship);
+        }
+
+        // form params
+        if ($agreement_version !== null) {
+            $formParams['agreement_version'] = ObjectSerializer::toFormValue($agreement_version);
+        }
+
+        // form params
+        if ($agreement_accepted !== null) {
+            $formParams['agreement_accepted'] = ObjectSerializer::toFormValue($agreement_accepted);
         }
 
         // body params
@@ -1976,15 +2145,18 @@ class OTCApi
      *
      * Query the checklist of materials to supplement for a bank card
      *
-     * @param  string $bank_id Bank card ID (otc_rds / the id returned by the list endpoint). (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id ID of the original bank account, from the id field in the bank account list. (required)
+     * @param  string $supplement_type supplement_type (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\OtcBankSupplementChecklistResponse
      */
-    public function getOtcBankSupplementChecklist($bank_id)
+    public function getOtcBankSupplementChecklist($associative_array)
     {
-        list($response) = $this->getOtcBankSupplementChecklistWithHttpInfo($bank_id);
+        list($response) = $this->getOtcBankSupplementChecklistWithHttpInfo($associative_array);
         return $response;
     }
 
@@ -1993,15 +2165,18 @@ class OTCApi
      *
      * Query the checklist of materials to supplement for a bank card
      *
-     * @param  string $bank_id Bank card ID (otc_rds / the id returned by the list endpoint). (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id ID of the original bank account, from the id field in the bank account list. (required)
+     * @param  string $supplement_type (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\OtcBankSupplementChecklistResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getOtcBankSupplementChecklistWithHttpInfo($bank_id)
+    public function getOtcBankSupplementChecklistWithHttpInfo($associative_array)
     {
-        $request = $this->getOtcBankSupplementChecklistRequest($bank_id);
+        $request = $this->getOtcBankSupplementChecklistRequest($associative_array);
 
         $options = $this->createHttpClientOption();
         try {
@@ -2050,14 +2225,17 @@ class OTCApi
      *
      * Query the checklist of materials to supplement for a bank card
      *
-     * @param  string $bank_id Bank card ID (otc_rds / the id returned by the list endpoint). (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id ID of the original bank account, from the id field in the bank account list. (required)
+     * @param  string $supplement_type (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getOtcBankSupplementChecklistAsync($bank_id)
+    public function getOtcBankSupplementChecklistAsync($associative_array)
     {
-        return $this->getOtcBankSupplementChecklistAsyncWithHttpInfo($bank_id)
+        return $this->getOtcBankSupplementChecklistAsyncWithHttpInfo($associative_array)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2070,15 +2248,18 @@ class OTCApi
      *
      * Query the checklist of materials to supplement for a bank card
      *
-     * @param  string $bank_id Bank card ID (otc_rds / the id returned by the list endpoint). (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id ID of the original bank account, from the id field in the bank account list. (required)
+     * @param  string $supplement_type (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getOtcBankSupplementChecklistAsyncWithHttpInfo($bank_id)
+    public function getOtcBankSupplementChecklistAsyncWithHttpInfo($associative_array)
     {
         $returnType = '\GateApi\Model\OtcBankSupplementChecklistResponse';
-        $request = $this->getOtcBankSupplementChecklistRequest($bank_id);
+        $request = $this->getOtcBankSupplementChecklistRequest($associative_array);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2121,13 +2302,20 @@ class OTCApi
     /**
      * Create request for operation 'getOtcBankSupplementChecklist'
      *
-     * @param  string $bank_id Bank card ID (otc_rds / the id returned by the list endpoint). (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id ID of the original bank account, from the id field in the bank account list. (required)
+     * @param  string $supplement_type (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function getOtcBankSupplementChecklistRequest($bank_id)
+    protected function getOtcBankSupplementChecklistRequest($associative_array)
     {
+        // unbox the parameters from the associative array
+        $bank_id = array_key_exists('bank_id', $associative_array) ? $associative_array['bank_id'] : null;
+        $supplement_type = array_key_exists('supplement_type', $associative_array) ? $associative_array['supplement_type'] : null;
+
         // verify the required parameter 'bank_id' is set
         if ($bank_id === null || (is_array($bank_id) && count($bank_id) === 0)) {
             throw new \InvalidArgumentException(
@@ -2136,6 +2324,1387 @@ class OTCApi
         }
 
         $resourcePath = '/otc/bank/bank_supplement_checklist';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($bank_id !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($bank_id) && true) {
+                foreach($bank_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['bank_id'] = $bank_id;
+            }
+        }
+
+        // query params
+        if ($supplement_type !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($supplement_type) && true) {
+                foreach($supplement_type as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['supplement_type'] = $supplement_type;
+            }
+        }
+
+        // body params
+        $_tempBody = null;
+
+        // Preserve content-type preference when multiple encodings are allowed,
+        // but do not rely on a file field to activate string-only multipart.
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            []
+        );
+        $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = ObjectSerializer::encodeJson(ObjectSerializer::sanitizeForSerialization($_tempBody));
+            } else {
+                $httpBody = $_tempBody;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+                $headers['Content-Type'] = 'multipart/form-data; boundary=' . $httpBody->getBoundary();
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Gate APIv4 authentication
+        $signHeaders = $this->config->buildSignHeaders('GET', $resourcePath, $queryParams, $httpBody);
+        $headers = array_merge($headers, $signHeaders);
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        // Set default X-Gate-Size-Decimal header for futures API
+        $defaultHeaders['X-Gate-Size-Decimal'] = '1';
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        // PSR-7 2 uses the class API; query encoding and ordering stay unchanged.
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation submitOtcBankPersonalSupplement
+     *
+     * Submit Bank Card Supplement Materials (Personal)
+     *
+     * @param  string $bank_id bank_id (required)
+     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \GateApi\Model\OtcActionResponse
+     */
+    public function submitOtcBankPersonalSupplement($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        list($response) = $this->submitOtcBankPersonalSupplementWithHttpInfo($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials);
+        return $response;
+    }
+
+    /**
+     * Operation submitOtcBankPersonalSupplementWithHttpInfo
+     *
+     * Submit Bank Card Supplement Materials (Personal)
+     *
+     * @param  string $bank_id (required)
+     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \GateApi\Model\OtcActionResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function submitOtcBankPersonalSupplementWithHttpInfo($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        $request = $this->submitOtcBankPersonalSupplementRequest($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials);
+
+        $options = $this->createHttpClientOption();
+        try {
+            $response = $this->client->send($request, $options);
+        } catch (ConnectException $e) {
+            // Guzzle 7 separates connection failures from RequestException; preserve SDK errors.
+            throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", $e->getCode());
+        } catch (RequestException $e) {
+            $responseBody = $e->getResponse() ? (string) $e->getResponse()->getBody() : null;
+            if ($responseBody != null) {
+                $gateError = json_decode($responseBody, true);
+                if ($gateError !== null && isset($gateError['label'])) {
+                    throw new GateApiException(
+                        $gateError,
+                        $e->getCode(),
+                        $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                        $responseBody
+                    );
+                }
+            }
+            throw new ApiException(
+                "[{$e->getCode()}] {$e->getMessage()}",
+                $e->getCode(),
+                $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                $responseBody
+            );
+        }
+
+        $returnType = '\GateApi\Model\OtcActionResponse';
+        $responseBody = $response->getBody();
+        if ($returnType === '\SplFileObject') {
+            $content = $responseBody; //stream goes to serializer
+        } else {
+            $content = (string) $responseBody;
+        }
+
+        return [
+            ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+            $response->getStatusCode(),
+            $response->getHeaders()
+        ];
+    }
+
+    /**
+     * Operation submitOtcBankPersonalSupplementAsync
+     *
+     * Submit Bank Card Supplement Materials (Personal)
+     *
+     * @param  string $bank_id (required)
+     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function submitOtcBankPersonalSupplementAsync($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        return $this->submitOtcBankPersonalSupplementAsyncWithHttpInfo($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation submitOtcBankPersonalSupplementAsyncWithHttpInfo
+     *
+     * Submit Bank Card Supplement Materials (Personal)
+     *
+     * @param  string $bank_id (required)
+     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function submitOtcBankPersonalSupplementAsyncWithHttpInfo($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        $returnType = '\GateApi\Model\OtcActionResponse';
+        $request = $this->submitOtcBankPersonalSupplementRequest($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = (string) $responseBody;
+                    }
+
+                    return [
+                        ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    // A connection failure has no response in Guzzle 7.
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException("[{$exception->getCode()}] {$exception->getMessage()}", $exception->getCode());
+                    }
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'submitOtcBankPersonalSupplement'
+     *
+     * @param  string $bank_id (required)
+     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
+     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function submitOtcBankPersonalSupplementRequest($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        // verify the required parameter 'bank_id' is set
+        if ($bank_id === null || (is_array($bank_id) && count($bank_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $bank_id when calling submitOtcBankPersonalSupplement'
+            );
+        }
+        if ($request_id !== null && strlen($request_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$request_id" when calling OTCApi.submitOtcBankPersonalSupplement, must be smaller than or equal to 64.');
+        }
+        if ($request_id !== null && strlen($request_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$request_id" when calling OTCApi.submitOtcBankPersonalSupplement, must be bigger than or equal to 1.');
+        }
+
+        if ($binding_reason !== null && strlen($binding_reason) > 500) {
+            throw new \InvalidArgumentException('invalid length for "$binding_reason" when calling OTCApi.submitOtcBankPersonalSupplement, must be smaller than or equal to 500.');
+        }
+
+        if ($withdrawal_relationship !== null && strlen($withdrawal_relationship) > 500) {
+            throw new \InvalidArgumentException('invalid length for "$withdrawal_relationship" when calling OTCApi.submitOtcBankPersonalSupplement, must be smaller than or equal to 500.');
+        }
+
+        if ($agreement_version !== null && strlen($agreement_version) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$agreement_version" when calling OTCApi.submitOtcBankPersonalSupplement, must be smaller than or equal to 64.');
+        }
+
+
+        $resourcePath = '/otc/bank/personal/bank_supplement';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // form params
+        if ($bank_id !== null) {
+            $formParams['bank_id'] = ObjectSerializer::toFormValue($bank_id);
+        }
+
+        // form params
+        if ($id_document_front !== null) {
+            $formParams['id_document_front'] = ObjectSerializer::toFormValue($id_document_front);
+        }
+
+        // form params
+        if ($id_document_back !== null) {
+            $formParams['id_document_back'] = ObjectSerializer::toFormValue($id_document_back);
+        }
+
+        // form params
+        if ($address_proof !== null) {
+            $formParams['address_proof'] = ObjectSerializer::toFormValue($address_proof);
+        }
+
+        // form params
+        if ($relationship_proof !== null) {
+            $formParams['relationship_proof'] = ObjectSerializer::toFormValue($relationship_proof);
+        }
+
+        // form params
+        if ($supplement_type !== null) {
+            $formParams['supplement_type'] = ObjectSerializer::toFormValue($supplement_type);
+        }
+
+        // form params
+        if ($request_id !== null) {
+            $formParams['request_id'] = ObjectSerializer::toFormValue($request_id);
+        }
+
+        // form params
+        if ($material_schema_version !== null) {
+            $formParams['material_schema_version'] = ObjectSerializer::toFormValue($material_schema_version);
+        }
+
+        // form params
+        if ($binding_reason !== null) {
+            $formParams['binding_reason'] = ObjectSerializer::toFormValue($binding_reason);
+        }
+
+        // form params
+        if ($withdrawal_relationship !== null) {
+            $formParams['withdrawal_relationship'] = ObjectSerializer::toFormValue($withdrawal_relationship);
+        }
+
+        // form params
+        if ($agreement_version !== null) {
+            $formParams['agreement_version'] = ObjectSerializer::toFormValue($agreement_version);
+        }
+
+        // form params
+        if ($agreement_accepted !== null) {
+            $formParams['agreement_accepted'] = ObjectSerializer::toFormValue($agreement_accepted);
+        }
+
+        // form params
+        if ($bank_materials !== null) {
+            $formParams['bank_materials'] = ObjectSerializer::toFormValue($bank_materials);
+        }
+
+        // body params
+        $_tempBody = null;
+
+        // Preserve content-type preference when multiple encodings are allowed,
+        // but do not rely on a file field to activate string-only multipart.
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['multipart/form-data']
+        );
+        $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = ObjectSerializer::encodeJson(ObjectSerializer::sanitizeForSerialization($_tempBody));
+            } else {
+                $httpBody = $_tempBody;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+                $headers['Content-Type'] = 'multipart/form-data; boundary=' . $httpBody->getBoundary();
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Gate APIv4 authentication
+        $signHeaders = $this->config->buildSignHeaders('POST', $resourcePath, $queryParams, $httpBody);
+        $headers = array_merge($headers, $signHeaders);
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        // Set default X-Gate-Size-Decimal header for futures API
+        $defaultHeaders['X-Gate-Size-Decimal'] = '1';
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        // PSR-7 2 uses the class API; query encoding and ordering stay unchanged.
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation submitOtcBankEnterpriseSupplement
+     *
+     * Submit Bank Card Supplement Materials (Enterprise)
+     *
+     * @param  string $bank_id bank_id (required)
+     * @param  string $uid uid (optional)
+     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
+     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
+     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \GateApi\Model\OtcActionResponse
+     */
+    public function submitOtcBankEnterpriseSupplement($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        list($response) = $this->submitOtcBankEnterpriseSupplementWithHttpInfo($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials);
+        return $response;
+    }
+
+    /**
+     * Operation submitOtcBankEnterpriseSupplementWithHttpInfo
+     *
+     * Submit Bank Card Supplement Materials (Enterprise)
+     *
+     * @param  string $bank_id (required)
+     * @param  string $uid (optional)
+     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
+     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
+     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \GateApi\Model\OtcActionResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function submitOtcBankEnterpriseSupplementWithHttpInfo($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        $request = $this->submitOtcBankEnterpriseSupplementRequest($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials);
+
+        $options = $this->createHttpClientOption();
+        try {
+            $response = $this->client->send($request, $options);
+        } catch (ConnectException $e) {
+            // Guzzle 7 separates connection failures from RequestException; preserve SDK errors.
+            throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", $e->getCode());
+        } catch (RequestException $e) {
+            $responseBody = $e->getResponse() ? (string) $e->getResponse()->getBody() : null;
+            if ($responseBody != null) {
+                $gateError = json_decode($responseBody, true);
+                if ($gateError !== null && isset($gateError['label'])) {
+                    throw new GateApiException(
+                        $gateError,
+                        $e->getCode(),
+                        $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                        $responseBody
+                    );
+                }
+            }
+            throw new ApiException(
+                "[{$e->getCode()}] {$e->getMessage()}",
+                $e->getCode(),
+                $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                $responseBody
+            );
+        }
+
+        $returnType = '\GateApi\Model\OtcActionResponse';
+        $responseBody = $response->getBody();
+        if ($returnType === '\SplFileObject') {
+            $content = $responseBody; //stream goes to serializer
+        } else {
+            $content = (string) $responseBody;
+        }
+
+        return [
+            ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+            $response->getStatusCode(),
+            $response->getHeaders()
+        ];
+    }
+
+    /**
+     * Operation submitOtcBankEnterpriseSupplementAsync
+     *
+     * Submit Bank Card Supplement Materials (Enterprise)
+     *
+     * @param  string $bank_id (required)
+     * @param  string $uid (optional)
+     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
+     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
+     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function submitOtcBankEnterpriseSupplementAsync($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        return $this->submitOtcBankEnterpriseSupplementAsyncWithHttpInfo($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation submitOtcBankEnterpriseSupplementAsyncWithHttpInfo
+     *
+     * Submit Bank Card Supplement Materials (Enterprise)
+     *
+     * @param  string $bank_id (required)
+     * @param  string $uid (optional)
+     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
+     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
+     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function submitOtcBankEnterpriseSupplementAsyncWithHttpInfo($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        $returnType = '\GateApi\Model\OtcActionResponse';
+        $request = $this->submitOtcBankEnterpriseSupplementRequest($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof, $supplement_type, $request_id, $material_schema_version, $binding_reason, $withdrawal_relationship, $agreement_version, $agreement_accepted, $bank_materials);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = (string) $responseBody;
+                    }
+
+                    return [
+                        ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    // A connection failure has no response in Guzzle 7.
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException("[{$exception->getCode()}] {$exception->getMessage()}", $exception->getCode());
+                    }
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'submitOtcBankEnterpriseSupplement'
+     *
+     * @param  string $bank_id (required)
+     * @param  string $uid (optional)
+     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
+     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
+     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
+     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
+     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  string $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically. (optional)
+     * @param  string $request_id Supply an explicit idempotency key of 1–64 characters. If omitted, the server generates an identifier for this action only; retries across requests are not guaranteed to replay. (optional)
+     * @param  int $material_schema_version 2&#x3D;categorized material schema. (optional)
+     * @param  string $binding_reason Binding reason; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.binding_reason. (optional)
+     * @param  string $withdrawal_relationship Withdrawal relationship; always required for corporate non-same-name banks, otherwise subject to material rules. UTF-8 string, at most 500 characters. When required, omitted, empty or whitespace-only input returns 71100100/data.errors.withdrawal_relationship. (optional)
+     * @param  string $agreement_version Send agreement.version only when requires_confirmation&#x3D;true. (optional)
+     * @param  bool $agreement_accepted Send true only when confirmation is required and the user explicitly agrees. Otherwise omit this field. (optional)
+     * @param  string $bank_materials JSON object string for categorized compliance evidence; categories, file references and empty arrays follow OtcBankMaterials. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function submitOtcBankEnterpriseSupplementRequest($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null, $supplement_type = null, $request_id = null, $material_schema_version = null, $binding_reason = null, $withdrawal_relationship = null, $agreement_version = null, $agreement_accepted = null, $bank_materials = null)
+    {
+        // verify the required parameter 'bank_id' is set
+        if ($bank_id === null || (is_array($bank_id) && count($bank_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $bank_id when calling submitOtcBankEnterpriseSupplement'
+            );
+        }
+        if ($request_id !== null && strlen($request_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$request_id" when calling OTCApi.submitOtcBankEnterpriseSupplement, must be smaller than or equal to 64.');
+        }
+        if ($request_id !== null && strlen($request_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$request_id" when calling OTCApi.submitOtcBankEnterpriseSupplement, must be bigger than or equal to 1.');
+        }
+
+        if ($binding_reason !== null && strlen($binding_reason) > 500) {
+            throw new \InvalidArgumentException('invalid length for "$binding_reason" when calling OTCApi.submitOtcBankEnterpriseSupplement, must be smaller than or equal to 500.');
+        }
+
+        if ($withdrawal_relationship !== null && strlen($withdrawal_relationship) > 500) {
+            throw new \InvalidArgumentException('invalid length for "$withdrawal_relationship" when calling OTCApi.submitOtcBankEnterpriseSupplement, must be smaller than or equal to 500.');
+        }
+
+        if ($agreement_version !== null && strlen($agreement_version) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$agreement_version" when calling OTCApi.submitOtcBankEnterpriseSupplement, must be smaller than or equal to 64.');
+        }
+
+
+        $resourcePath = '/otc/bank/enterprise/bank_supplement';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // form params
+        if ($uid !== null) {
+            $formParams['uid'] = ObjectSerializer::toFormValue($uid);
+        }
+
+        // form params
+        if ($bank_id !== null) {
+            $formParams['bank_id'] = ObjectSerializer::toFormValue($bank_id);
+        }
+
+        // form params
+        if ($certificate !== null) {
+            $formParams['certificate'] = ObjectSerializer::toFormValue($certificate);
+        }
+
+        // form params
+        if ($share_holders !== null) {
+            $formParams['share_holders'] = ObjectSerializer::toFormValue($share_holders);
+        }
+
+        // form params
+        if ($passport !== null) {
+            $formParams['passport'] = ObjectSerializer::toFormValue($passport);
+        }
+
+        // form params
+        if ($share_holding_structure !== null) {
+            $formParams['share_holding_structure'] = ObjectSerializer::toFormValue($share_holding_structure);
+        }
+
+        // form params
+        if ($funds_statement !== null) {
+            $formParams['funds_statement'] = ObjectSerializer::toFormValue($funds_statement);
+        }
+
+        // form params
+        if ($additional !== null) {
+            $formParams['additional'] = ObjectSerializer::toFormValue($additional);
+        }
+
+        // form params
+        if ($relationship_proof !== null) {
+            $formParams['relationship_proof'] = ObjectSerializer::toFormValue($relationship_proof);
+        }
+
+        // form params
+        if ($supplement_type !== null) {
+            $formParams['supplement_type'] = ObjectSerializer::toFormValue($supplement_type);
+        }
+
+        // form params
+        if ($request_id !== null) {
+            $formParams['request_id'] = ObjectSerializer::toFormValue($request_id);
+        }
+
+        // form params
+        if ($material_schema_version !== null) {
+            $formParams['material_schema_version'] = ObjectSerializer::toFormValue($material_schema_version);
+        }
+
+        // form params
+        if ($binding_reason !== null) {
+            $formParams['binding_reason'] = ObjectSerializer::toFormValue($binding_reason);
+        }
+
+        // form params
+        if ($withdrawal_relationship !== null) {
+            $formParams['withdrawal_relationship'] = ObjectSerializer::toFormValue($withdrawal_relationship);
+        }
+
+        // form params
+        if ($agreement_version !== null) {
+            $formParams['agreement_version'] = ObjectSerializer::toFormValue($agreement_version);
+        }
+
+        // form params
+        if ($agreement_accepted !== null) {
+            $formParams['agreement_accepted'] = ObjectSerializer::toFormValue($agreement_accepted);
+        }
+
+        // form params
+        if ($bank_materials !== null) {
+            $formParams['bank_materials'] = ObjectSerializer::toFormValue($bank_materials);
+        }
+
+        // body params
+        $_tempBody = null;
+
+        // Preserve content-type preference when multiple encodings are allowed,
+        // but do not rely on a file field to activate string-only multipart.
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['multipart/form-data']
+        );
+        $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = ObjectSerializer::encodeJson(ObjectSerializer::sanitizeForSerialization($_tempBody));
+            } else {
+                $httpBody = $_tempBody;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+                $headers['Content-Type'] = 'multipart/form-data; boundary=' . $httpBody->getBoundary();
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Gate APIv4 authentication
+        $signHeaders = $this->config->buildSignHeaders('POST', $resourcePath, $queryParams, $httpBody);
+        $headers = array_merge($headers, $signHeaders);
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        // Set default X-Gate-Size-Decimal header for futures API
+        $defaultHeaders['X-Gate-Size-Decimal'] = '1';
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        // PSR-7 2 uses the class API; query encoding and ordering stay unchanged.
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'POST',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getOtcBankRequirements
+     *
+     * Query bank compliance requirements and quota
+     *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)
+     * @param  string $bank_account_name Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \GateApi\Model\OtcBankRequirementsResponse
+     */
+    public function getOtcBankRequirements($associative_array)
+    {
+        list($response) = $this->getOtcBankRequirementsWithHttpInfo($associative_array);
+        return $response;
+    }
+
+    /**
+     * Operation getOtcBankRequirementsWithHttpInfo
+     *
+     * Query bank compliance requirements and quota
+     *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)
+     * @param  string $bank_account_name Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \GateApi\Model\OtcBankRequirementsResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getOtcBankRequirementsWithHttpInfo($associative_array)
+    {
+        $request = $this->getOtcBankRequirementsRequest($associative_array);
+
+        $options = $this->createHttpClientOption();
+        try {
+            $response = $this->client->send($request, $options);
+        } catch (ConnectException $e) {
+            // Guzzle 7 separates connection failures from RequestException; preserve SDK errors.
+            throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", $e->getCode());
+        } catch (RequestException $e) {
+            $responseBody = $e->getResponse() ? (string) $e->getResponse()->getBody() : null;
+            if ($responseBody != null) {
+                $gateError = json_decode($responseBody, true);
+                if ($gateError !== null && isset($gateError['label'])) {
+                    throw new GateApiException(
+                        $gateError,
+                        $e->getCode(),
+                        $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                        $responseBody
+                    );
+                }
+            }
+            throw new ApiException(
+                "[{$e->getCode()}] {$e->getMessage()}",
+                $e->getCode(),
+                $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                $responseBody
+            );
+        }
+
+        $returnType = '\GateApi\Model\OtcBankRequirementsResponse';
+        $responseBody = $response->getBody();
+        if ($returnType === '\SplFileObject') {
+            $content = $responseBody; //stream goes to serializer
+        } else {
+            $content = (string) $responseBody;
+        }
+
+        return [
+            ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+            $response->getStatusCode(),
+            $response->getHeaders()
+        ];
+    }
+
+    /**
+     * Operation getOtcBankRequirementsAsync
+     *
+     * Query bank compliance requirements and quota
+     *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)
+     * @param  string $bank_account_name Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getOtcBankRequirementsAsync($associative_array)
+    {
+        return $this->getOtcBankRequirementsAsyncWithHttpInfo($associative_array)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getOtcBankRequirementsAsyncWithHttpInfo
+     *
+     * Query bank compliance requirements and quota
+     *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)
+     * @param  string $bank_account_name Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getOtcBankRequirementsAsyncWithHttpInfo($associative_array)
+    {
+        $returnType = '\GateApi\Model\OtcBankRequirementsResponse';
+        $request = $this->getOtcBankRequirementsRequest($associative_array);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = (string) $responseBody;
+                    }
+
+                    return [
+                        ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    // A connection failure has no response in Guzzle 7.
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException("[{$exception->getCode()}] {$exception->getMessage()}", $exception->getCode());
+                    }
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getOtcBankRequirements'
+     *
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $bank_id Omit this parameter when adding a bank account. To submit additional documents, pass the ID of the original bank account. (optional)
+     * @param  string $bank_account_name Account holder name in plain UTF-8 text. Omit it to check only the quota for new accounts. To change the name when resubmitting a rejected application, pass the new name together with bank_id. (optional)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function getOtcBankRequirementsRequest($associative_array)
+    {
+        // unbox the parameters from the associative array
+        $bank_id = array_key_exists('bank_id', $associative_array) ? $associative_array['bank_id'] : null;
+        $bank_account_name = array_key_exists('bank_account_name', $associative_array) ? $associative_array['bank_account_name'] : null;
+
+        if ($bank_id !== null && !preg_match("/^[1-9][0-9]*$/", $bank_id)) {
+            throw new \InvalidArgumentException("invalid value for \"bank_id\" when calling OTCApi.getOtcBankRequirements, must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+
+        $resourcePath = '/otc/bank/requirements';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // query params
+        if ($bank_id !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($bank_id) && true) {
+                foreach($bank_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['bank_id'] = $bank_id;
+            }
+        }
+
+        // query params
+        if ($bank_account_name !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($bank_account_name) && true) {
+                foreach($bank_account_name as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['bank_account_name'] = $bank_account_name;
+            }
+        }
+
+        // body params
+        $_tempBody = null;
+
+        // Preserve content-type preference when multiple encodings are allowed,
+        // but do not rely on a file field to activate string-only multipart.
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            []
+        );
+        $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = ObjectSerializer::encodeJson(ObjectSerializer::sanitizeForSerialization($_tempBody));
+            } else {
+                $httpBody = $_tempBody;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+                $headers['Content-Type'] = 'multipart/form-data; boundary=' . $httpBody->getBoundary();
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Gate APIv4 authentication
+        $signHeaders = $this->config->buildSignHeaders('GET', $resourcePath, $queryParams, $httpBody);
+        $headers = array_merge($headers, $signHeaders);
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        // Set default X-Gate-Size-Decimal header for futures API
+        $defaultHeaders['X-Gate-Size-Decimal'] = '1';
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        // PSR-7 2 uses the class API; query encoding and ordering stay unchanged.
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation getOtcBankDetail
+     *
+     * Query bank details and categorized materials
+     *
+     * @param  string $bank_id ID of the bank account to retrieve, from the id field in the bank account list. (required)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \GateApi\Model\OtcBankDetailResponse
+     */
+    public function getOtcBankDetail($bank_id)
+    {
+        list($response) = $this->getOtcBankDetailWithHttpInfo($bank_id);
+        return $response;
+    }
+
+    /**
+     * Operation getOtcBankDetailWithHttpInfo
+     *
+     * Query bank details and categorized materials
+     *
+     * @param  string $bank_id ID of the bank account to retrieve, from the id field in the bank account list. (required)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \GateApi\Model\OtcBankDetailResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function getOtcBankDetailWithHttpInfo($bank_id)
+    {
+        $request = $this->getOtcBankDetailRequest($bank_id);
+
+        $options = $this->createHttpClientOption();
+        try {
+            $response = $this->client->send($request, $options);
+        } catch (ConnectException $e) {
+            // Guzzle 7 separates connection failures from RequestException; preserve SDK errors.
+            throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", $e->getCode());
+        } catch (RequestException $e) {
+            $responseBody = $e->getResponse() ? (string) $e->getResponse()->getBody() : null;
+            if ($responseBody != null) {
+                $gateError = json_decode($responseBody, true);
+                if ($gateError !== null && isset($gateError['label'])) {
+                    throw new GateApiException(
+                        $gateError,
+                        $e->getCode(),
+                        $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                        $responseBody
+                    );
+                }
+            }
+            throw new ApiException(
+                "[{$e->getCode()}] {$e->getMessage()}",
+                $e->getCode(),
+                $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                $responseBody
+            );
+        }
+
+        $returnType = '\GateApi\Model\OtcBankDetailResponse';
+        $responseBody = $response->getBody();
+        if ($returnType === '\SplFileObject') {
+            $content = $responseBody; //stream goes to serializer
+        } else {
+            $content = (string) $responseBody;
+        }
+
+        return [
+            ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+            $response->getStatusCode(),
+            $response->getHeaders()
+        ];
+    }
+
+    /**
+     * Operation getOtcBankDetailAsync
+     *
+     * Query bank details and categorized materials
+     *
+     * @param  string $bank_id ID of the bank account to retrieve, from the id field in the bank account list. (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getOtcBankDetailAsync($bank_id)
+    {
+        return $this->getOtcBankDetailAsyncWithHttpInfo($bank_id)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation getOtcBankDetailAsyncWithHttpInfo
+     *
+     * Query bank details and categorized materials
+     *
+     * @param  string $bank_id ID of the bank account to retrieve, from the id field in the bank account list. (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function getOtcBankDetailAsyncWithHttpInfo($bank_id)
+    {
+        $returnType = '\GateApi\Model\OtcBankDetailResponse';
+        $request = $this->getOtcBankDetailRequest($bank_id);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = (string) $responseBody;
+                    }
+
+                    return [
+                        ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    // A connection failure has no response in Guzzle 7.
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException("[{$exception->getCode()}] {$exception->getMessage()}", $exception->getCode());
+                    }
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'getOtcBankDetail'
+     *
+     * @param  string $bank_id ID of the bank account to retrieve, from the id field in the bank account list. (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function getOtcBankDetailRequest($bank_id)
+    {
+        // verify the required parameter 'bank_id' is set
+        if ($bank_id === null || (is_array($bank_id) && count($bank_id) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $bank_id when calling getOtcBankDetail'
+            );
+        }
+        if (!preg_match("/^[1-9][0-9]*$/", $bank_id)) {
+            throw new \InvalidArgumentException("invalid value for \"bank_id\" when calling OTCApi.getOtcBankDetail, must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+
+        $resourcePath = '/otc/bank/detail';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -2230,44 +3799,34 @@ class OTCApi
     }
 
     /**
-     * Operation submitOtcBankPersonalSupplement
+     * Operation getOtcBankSupplementSummary
      *
-     * Submit Bank Card Supplement Materials (Personal)
+     * Query pending bank supplementation
      *
-     * @param  string $bank_id bank_id (required)
-     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \GateApi\Model\OtcActionResponse
+     * @return \GateApi\Model\OtcBankSupplementSummaryResponse
      */
-    public function submitOtcBankPersonalSupplement($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null)
+    public function getOtcBankSupplementSummary()
     {
-        list($response) = $this->submitOtcBankPersonalSupplementWithHttpInfo($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof);
+        list($response) = $this->getOtcBankSupplementSummaryWithHttpInfo();
         return $response;
     }
 
     /**
-     * Operation submitOtcBankPersonalSupplementWithHttpInfo
+     * Operation getOtcBankSupplementSummaryWithHttpInfo
      *
-     * Submit Bank Card Supplement Materials (Personal)
+     * Query pending bank supplementation
      *
-     * @param  string $bank_id (required)
-     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \GateApi\Model\OtcActionResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \GateApi\Model\OtcBankSupplementSummaryResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function submitOtcBankPersonalSupplementWithHttpInfo($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null)
+    public function getOtcBankSupplementSummaryWithHttpInfo()
     {
-        $request = $this->submitOtcBankPersonalSupplementRequest($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof);
+        $request = $this->getOtcBankSupplementSummaryRequest();
 
         $options = $this->createHttpClientOption();
         try {
@@ -2296,7 +3855,7 @@ class OTCApi
             );
         }
 
-        $returnType = '\GateApi\Model\OtcActionResponse';
+        $returnType = '\GateApi\Model\OtcBankSupplementSummaryResponse';
         $responseBody = $response->getBody();
         if ($returnType === '\SplFileObject') {
             $content = $responseBody; //stream goes to serializer
@@ -2312,22 +3871,17 @@ class OTCApi
     }
 
     /**
-     * Operation submitOtcBankPersonalSupplementAsync
+     * Operation getOtcBankSupplementSummaryAsync
      *
-     * Submit Bank Card Supplement Materials (Personal)
+     * Query pending bank supplementation
      *
-     * @param  string $bank_id (required)
-     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function submitOtcBankPersonalSupplementAsync($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null)
+    public function getOtcBankSupplementSummaryAsync()
     {
-        return $this->submitOtcBankPersonalSupplementAsyncWithHttpInfo($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof)
+        return $this->getOtcBankSupplementSummaryAsyncWithHttpInfo()
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2336,23 +3890,18 @@ class OTCApi
     }
 
     /**
-     * Operation submitOtcBankPersonalSupplementAsyncWithHttpInfo
+     * Operation getOtcBankSupplementSummaryAsyncWithHttpInfo
      *
-     * Submit Bank Card Supplement Materials (Personal)
+     * Query pending bank supplementation
      *
-     * @param  string $bank_id (required)
-     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function submitOtcBankPersonalSupplementAsyncWithHttpInfo($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null)
+    public function getOtcBankSupplementSummaryAsyncWithHttpInfo()
     {
-        $returnType = '\GateApi\Model\OtcActionResponse';
-        $request = $this->submitOtcBankPersonalSupplementRequest($bank_id, $id_document_front, $id_document_back, $address_proof, $relationship_proof);
+        $returnType = '\GateApi\Model\OtcBankSupplementSummaryResponse';
+        $request = $this->getOtcBankSupplementSummaryRequest();
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2393,57 +3942,21 @@ class OTCApi
     }
 
     /**
-     * Create request for operation 'submitOtcBankPersonalSupplement'
+     * Create request for operation 'getOtcBankSupplementSummary'
      *
-     * @param  string $bank_id (required)
-     * @param  string $id_document_front ID document front-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $id_document_back ID document back-side file content (multipart file field, binary/Base64) (optional)
-     * @param  string $address_proof Proof-of-address file content (multipart file field, binary/Base64) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function submitOtcBankPersonalSupplementRequest($bank_id, $id_document_front = null, $id_document_back = null, $address_proof = null, $relationship_proof = null)
+    protected function getOtcBankSupplementSummaryRequest()
     {
-        // verify the required parameter 'bank_id' is set
-        if ($bank_id === null || (is_array($bank_id) && count($bank_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $bank_id when calling submitOtcBankPersonalSupplement'
-            );
-        }
 
-        $resourcePath = '/otc/bank/personal/bank_supplement';
+        $resourcePath = '/otc/bank/supplement_summary';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
-
-        // form params
-        if ($bank_id !== null) {
-            $formParams['bank_id'] = ObjectSerializer::toFormValue($bank_id);
-        }
-
-        // form params
-        if ($id_document_front !== null) {
-            $formParams['id_document_front'] = ObjectSerializer::toFormValue($id_document_front);
-        }
-
-        // form params
-        if ($id_document_back !== null) {
-            $formParams['id_document_back'] = ObjectSerializer::toFormValue($id_document_back);
-        }
-
-        // form params
-        if ($address_proof !== null) {
-            $formParams['address_proof'] = ObjectSerializer::toFormValue($address_proof);
-        }
-
-        // form params
-        if ($relationship_proof !== null) {
-            $formParams['relationship_proof'] = ObjectSerializer::toFormValue($relationship_proof);
-        }
 
         // body params
         $_tempBody = null;
@@ -2452,7 +3965,254 @@ class OTCApi
         // but do not rely on a file field to activate string-only multipart.
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
-            ['multipart/form-data']
+            []
+        );
+        $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
+        if ($multipart) {
+            $headers = $this->headerSelector->selectHeadersForMultipart(
+                ['application/json']
+            );
+        }
+
+        // for model (json/xml)
+        if (isset($_tempBody)) {
+            // $_tempBody is the method argument, if present
+            if ($headers['Content-Type'] === 'application/json') {
+                $httpBody = ObjectSerializer::encodeJson(ObjectSerializer::sanitizeForSerialization($_tempBody));
+            } else {
+                $httpBody = $_tempBody;
+            }
+        } elseif (count($formParams) > 0) {
+            if ($multipart) {
+                $multipartContents = [];
+                foreach ($formParams as $formParamName => $formParamValue) {
+                    $multipartContents[] = [
+                        'name' => $formParamName,
+                        'contents' => $formParamValue
+                    ];
+                }
+                // for HTTP post (form)
+                $httpBody = new MultipartStream($multipartContents);
+                $headers['Content-Type'] = 'multipart/form-data; boundary=' . $httpBody->getBoundary();
+
+            } elseif ($headers['Content-Type'] === 'application/json') {
+                $httpBody = \GuzzleHttp\Utils::jsonEncode($formParams);
+
+            } else {
+                // for HTTP post (form)
+                $httpBody = ObjectSerializer::buildQuery($formParams);
+            }
+        }
+
+        // this endpoint requires Gate APIv4 authentication
+        $signHeaders = $this->config->buildSignHeaders('GET', $resourcePath, $queryParams, $httpBody);
+        $headers = array_merge($headers, $signHeaders);
+
+        $defaultHeaders = [];
+        if ($this->config->getUserAgent()) {
+            $defaultHeaders['User-Agent'] = $this->config->getUserAgent();
+        }
+        // Set default X-Gate-Size-Decimal header for futures API
+        $defaultHeaders['X-Gate-Size-Decimal'] = '1';
+
+        $headers = array_merge(
+            $defaultHeaders,
+            $headerParams,
+            $headers
+        );
+
+        // PSR-7 2 uses the class API; query encoding and ordering stay unchanged.
+        $query = ObjectSerializer::buildQuery($queryParams);
+        return new Request(
+            'GET',
+            $this->config->getHost() . $resourcePath . ($query ? "?{$query}" : ''),
+            $headers,
+            $httpBody
+        );
+    }
+
+    /**
+     * Operation submitOtcBankComplianceSupplement
+     *
+     * Submit bank compliance supplementation
+     *
+     * @param  \GateApi\Model\OtcBankSupplementRequest $otc_bank_supplement_request otc_bank_supplement_request (required)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return \GateApi\Model\OtcBankMutationResponse
+     */
+    public function submitOtcBankComplianceSupplement($otc_bank_supplement_request)
+    {
+        list($response) = $this->submitOtcBankComplianceSupplementWithHttpInfo($otc_bank_supplement_request);
+        return $response;
+    }
+
+    /**
+     * Operation submitOtcBankComplianceSupplementWithHttpInfo
+     *
+     * Submit bank compliance supplementation
+     *
+     * @param  \GateApi\Model\OtcBankSupplementRequest $otc_bank_supplement_request (required)
+     *
+     * @throws \GateApi\ApiException on non-2xx response
+     * @throws \InvalidArgumentException
+     * @return array of \GateApi\Model\OtcBankMutationResponse, HTTP status code, HTTP response headers (array of strings)
+     */
+    public function submitOtcBankComplianceSupplementWithHttpInfo($otc_bank_supplement_request)
+    {
+        $request = $this->submitOtcBankComplianceSupplementRequest($otc_bank_supplement_request);
+
+        $options = $this->createHttpClientOption();
+        try {
+            $response = $this->client->send($request, $options);
+        } catch (ConnectException $e) {
+            // Guzzle 7 separates connection failures from RequestException; preserve SDK errors.
+            throw new ApiException("[{$e->getCode()}] {$e->getMessage()}", $e->getCode());
+        } catch (RequestException $e) {
+            $responseBody = $e->getResponse() ? (string) $e->getResponse()->getBody() : null;
+            if ($responseBody != null) {
+                $gateError = json_decode($responseBody, true);
+                if ($gateError !== null && isset($gateError['label'])) {
+                    throw new GateApiException(
+                        $gateError,
+                        $e->getCode(),
+                        $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                        $responseBody
+                    );
+                }
+            }
+            throw new ApiException(
+                "[{$e->getCode()}] {$e->getMessage()}",
+                $e->getCode(),
+                $e->getResponse() ? $e->getResponse()->getHeaders() : null,
+                $responseBody
+            );
+        }
+
+        $returnType = '\GateApi\Model\OtcBankMutationResponse';
+        $responseBody = $response->getBody();
+        if ($returnType === '\SplFileObject') {
+            $content = $responseBody; //stream goes to serializer
+        } else {
+            $content = (string) $responseBody;
+        }
+
+        return [
+            ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+            $response->getStatusCode(),
+            $response->getHeaders()
+        ];
+    }
+
+    /**
+     * Operation submitOtcBankComplianceSupplementAsync
+     *
+     * Submit bank compliance supplementation
+     *
+     * @param  \GateApi\Model\OtcBankSupplementRequest $otc_bank_supplement_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function submitOtcBankComplianceSupplementAsync($otc_bank_supplement_request)
+    {
+        return $this->submitOtcBankComplianceSupplementAsyncWithHttpInfo($otc_bank_supplement_request)
+            ->then(
+                function ($response) {
+                    return $response[0];
+                }
+            );
+    }
+
+    /**
+     * Operation submitOtcBankComplianceSupplementAsyncWithHttpInfo
+     *
+     * Submit bank compliance supplementation
+     *
+     * @param  \GateApi\Model\OtcBankSupplementRequest $otc_bank_supplement_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Promise\PromiseInterface
+     */
+    public function submitOtcBankComplianceSupplementAsyncWithHttpInfo($otc_bank_supplement_request)
+    {
+        $returnType = '\GateApi\Model\OtcBankMutationResponse';
+        $request = $this->submitOtcBankComplianceSupplementRequest($otc_bank_supplement_request);
+
+        return $this->client
+            ->sendAsync($request, $this->createHttpClientOption())
+            ->then(
+                function ($response) use ($returnType) {
+                    $responseBody = $response->getBody();
+                    if ($returnType === '\SplFileObject') {
+                        $content = $responseBody; //stream goes to serializer
+                    } else {
+                        $content = (string) $responseBody;
+                    }
+
+                    return [
+                        ObjectSerializer::deserializeResponse($content, $returnType, $response->getHeaders()),
+                        $response->getStatusCode(),
+                        $response->getHeaders()
+                    ];
+                },
+                function ($exception) {
+                    // A connection failure has no response in Guzzle 7.
+                    if ($exception instanceof ConnectException) {
+                        throw new ApiException("[{$exception->getCode()}] {$exception->getMessage()}", $exception->getCode());
+                    }
+                    $response = $exception->getResponse();
+                    $statusCode = $response->getStatusCode();
+                    throw new ApiException(
+                        sprintf(
+                            '[%d] Error connecting to the API (%s)',
+                            $statusCode,
+                            $exception->getRequest()->getUri()
+                        ),
+                        $statusCode,
+                        $response->getHeaders(),
+                        $response->getBody()
+                    );
+                }
+            );
+    }
+
+    /**
+     * Create request for operation 'submitOtcBankComplianceSupplement'
+     *
+     * @param  \GateApi\Model\OtcBankSupplementRequest $otc_bank_supplement_request (required)
+     *
+     * @throws \InvalidArgumentException
+     * @return \GuzzleHttp\Psr7\Request
+     */
+    protected function submitOtcBankComplianceSupplementRequest($otc_bank_supplement_request)
+    {
+        // verify the required parameter 'otc_bank_supplement_request' is set
+        if ($otc_bank_supplement_request === null || (is_array($otc_bank_supplement_request) && count($otc_bank_supplement_request) === 0)) {
+            throw new \InvalidArgumentException(
+                'Missing the required parameter $otc_bank_supplement_request when calling submitOtcBankComplianceSupplement'
+            );
+        }
+
+        $resourcePath = '/otc/bank/supplement';
+        $formParams = [];
+        $queryParams = [];
+        $headerParams = [];
+        $httpBody = '';
+        $multipart = false;
+
+        // body params
+        $_tempBody = null;
+        if (isset($otc_bank_supplement_request)) {
+            $_tempBody = $otc_bank_supplement_request;
+        }
+
+        // Preserve content-type preference when multiple encodings are allowed,
+        // but do not rely on a file field to activate string-only multipart.
+        $headers = $this->headerSelector->selectHeaders(
+            ['application/json'],
+            ['application/json']
         );
         $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
         if ($multipart) {
@@ -2519,52 +4279,36 @@ class OTCApi
     }
 
     /**
-     * Operation submitOtcBankEnterpriseSupplement
+     * Operation resubmitOtcBank
      *
-     * Submit Bank Card Supplement Materials (Enterprise)
+     * Resubmit a rejected bank application
      *
-     * @param  string $bank_id bank_id (required)
-     * @param  string $uid uid (optional)
-     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
-     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
-     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  \GateApi\Model\OtcBankResubmitRequest $otc_bank_resubmit_request otc_bank_resubmit_request (required)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return \GateApi\Model\OtcActionResponse
+     * @return \GateApi\Model\OtcBankMutationResponse
      */
-    public function submitOtcBankEnterpriseSupplement($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null)
+    public function resubmitOtcBank($otc_bank_resubmit_request)
     {
-        list($response) = $this->submitOtcBankEnterpriseSupplementWithHttpInfo($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof);
+        list($response) = $this->resubmitOtcBankWithHttpInfo($otc_bank_resubmit_request);
         return $response;
     }
 
     /**
-     * Operation submitOtcBankEnterpriseSupplementWithHttpInfo
+     * Operation resubmitOtcBankWithHttpInfo
      *
-     * Submit Bank Card Supplement Materials (Enterprise)
+     * Resubmit a rejected bank application
      *
-     * @param  string $bank_id (required)
-     * @param  string $uid (optional)
-     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
-     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
-     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  \GateApi\Model\OtcBankResubmitRequest $otc_bank_resubmit_request (required)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
-     * @return array of \GateApi\Model\OtcActionResponse, HTTP status code, HTTP response headers (array of strings)
+     * @return array of \GateApi\Model\OtcBankMutationResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function submitOtcBankEnterpriseSupplementWithHttpInfo($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null)
+    public function resubmitOtcBankWithHttpInfo($otc_bank_resubmit_request)
     {
-        $request = $this->submitOtcBankEnterpriseSupplementRequest($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof);
+        $request = $this->resubmitOtcBankRequest($otc_bank_resubmit_request);
 
         $options = $this->createHttpClientOption();
         try {
@@ -2593,7 +4337,7 @@ class OTCApi
             );
         }
 
-        $returnType = '\GateApi\Model\OtcActionResponse';
+        $returnType = '\GateApi\Model\OtcBankMutationResponse';
         $responseBody = $response->getBody();
         if ($returnType === '\SplFileObject') {
             $content = $responseBody; //stream goes to serializer
@@ -2609,26 +4353,18 @@ class OTCApi
     }
 
     /**
-     * Operation submitOtcBankEnterpriseSupplementAsync
+     * Operation resubmitOtcBankAsync
      *
-     * Submit Bank Card Supplement Materials (Enterprise)
+     * Resubmit a rejected bank application
      *
-     * @param  string $bank_id (required)
-     * @param  string $uid (optional)
-     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
-     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
-     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  \GateApi\Model\OtcBankResubmitRequest $otc_bank_resubmit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function submitOtcBankEnterpriseSupplementAsync($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null)
+    public function resubmitOtcBankAsync($otc_bank_resubmit_request)
     {
-        return $this->submitOtcBankEnterpriseSupplementAsyncWithHttpInfo($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof)
+        return $this->resubmitOtcBankAsyncWithHttpInfo($otc_bank_resubmit_request)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -2637,27 +4373,19 @@ class OTCApi
     }
 
     /**
-     * Operation submitOtcBankEnterpriseSupplementAsyncWithHttpInfo
+     * Operation resubmitOtcBankAsyncWithHttpInfo
      *
-     * Submit Bank Card Supplement Materials (Enterprise)
+     * Resubmit a rejected bank application
      *
-     * @param  string $bank_id (required)
-     * @param  string $uid (optional)
-     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
-     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
-     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  \GateApi\Model\OtcBankResubmitRequest $otc_bank_resubmit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function submitOtcBankEnterpriseSupplementAsyncWithHttpInfo($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null)
+    public function resubmitOtcBankAsyncWithHttpInfo($otc_bank_resubmit_request)
     {
-        $returnType = '\GateApi\Model\OtcActionResponse';
-        $request = $this->submitOtcBankEnterpriseSupplementRequest($bank_id, $uid, $certificate, $share_holders, $passport, $share_holding_structure, $funds_statement, $additional, $relationship_proof);
+        $returnType = '\GateApi\Model\OtcBankMutationResponse';
+        $request = $this->resubmitOtcBankRequest($otc_bank_resubmit_request);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -2698,90 +4426,40 @@ class OTCApi
     }
 
     /**
-     * Create request for operation 'submitOtcBankEnterpriseSupplement'
+     * Create request for operation 'resubmitOtcBank'
      *
-     * @param  string $bank_id (required)
-     * @param  string $uid (optional)
-     * @param  string $certificate Business license / registration certificate file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holders Register of shareholders file content (multipart file field, binary/Base64) (optional)
-     * @param  string $passport Legal representative / shareholder passport file content (multipart file field, binary/Base64) (optional)
-     * @param  string $share_holding_structure Ownership structure chart file content (multipart file field, binary/Base64) (optional)
-     * @param  string $funds_statement Proof-of-funds file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $additional Other supplementary material file content (multipart file field, binary/Base64, optional) (optional)
-     * @param  string $relationship_proof Optional. JSON string of relationship_proof. (optional)
+     * @param  \GateApi\Model\OtcBankResubmitRequest $otc_bank_resubmit_request (required)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function submitOtcBankEnterpriseSupplementRequest($bank_id, $uid = null, $certificate = null, $share_holders = null, $passport = null, $share_holding_structure = null, $funds_statement = null, $additional = null, $relationship_proof = null)
+    protected function resubmitOtcBankRequest($otc_bank_resubmit_request)
     {
-        // verify the required parameter 'bank_id' is set
-        if ($bank_id === null || (is_array($bank_id) && count($bank_id) === 0)) {
+        // verify the required parameter 'otc_bank_resubmit_request' is set
+        if ($otc_bank_resubmit_request === null || (is_array($otc_bank_resubmit_request) && count($otc_bank_resubmit_request) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $bank_id when calling submitOtcBankEnterpriseSupplement'
+                'Missing the required parameter $otc_bank_resubmit_request when calling resubmitOtcBank'
             );
         }
 
-        $resourcePath = '/otc/bank/enterprise/bank_supplement';
+        $resourcePath = '/otc/bank/resubmit';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
         $httpBody = '';
         $multipart = false;
 
-        // form params
-        if ($uid !== null) {
-            $formParams['uid'] = ObjectSerializer::toFormValue($uid);
-        }
-
-        // form params
-        if ($bank_id !== null) {
-            $formParams['bank_id'] = ObjectSerializer::toFormValue($bank_id);
-        }
-
-        // form params
-        if ($certificate !== null) {
-            $formParams['certificate'] = ObjectSerializer::toFormValue($certificate);
-        }
-
-        // form params
-        if ($share_holders !== null) {
-            $formParams['share_holders'] = ObjectSerializer::toFormValue($share_holders);
-        }
-
-        // form params
-        if ($passport !== null) {
-            $formParams['passport'] = ObjectSerializer::toFormValue($passport);
-        }
-
-        // form params
-        if ($share_holding_structure !== null) {
-            $formParams['share_holding_structure'] = ObjectSerializer::toFormValue($share_holding_structure);
-        }
-
-        // form params
-        if ($funds_statement !== null) {
-            $formParams['funds_statement'] = ObjectSerializer::toFormValue($funds_statement);
-        }
-
-        // form params
-        if ($additional !== null) {
-            $formParams['additional'] = ObjectSerializer::toFormValue($additional);
-        }
-
-        // form params
-        if ($relationship_proof !== null) {
-            $formParams['relationship_proof'] = ObjectSerializer::toFormValue($relationship_proof);
-        }
-
         // body params
         $_tempBody = null;
+        if (isset($otc_bank_resubmit_request)) {
+            $_tempBody = $otc_bank_resubmit_request;
+        }
 
         // Preserve content-type preference when multiple encodings are allowed,
         // but do not rely on a file field to activate string-only multipart.
         $headers = $this->headerSelector->selectHeaders(
             ['application/json'],
-            ['multipart/form-data']
+            ['application/json']
         );
         $multipart = $multipart || stripos($headers['Content-Type'], 'multipart/form-data') === 0;
         if ($multipart) {
@@ -4374,15 +6052,18 @@ class OTCApi
      *
      * Stablecoin order details
      *
-     * @param  int $order_id Online stablecoin order ID from the order list field data.lists[].id (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  int $order_id Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\OtcStableCoinOrderDetailResponse
      */
-    public function getStableCoinOrderDetail($order_id)
+    public function getStableCoinOrderDetail($associative_array)
     {
-        list($response) = $this->getStableCoinOrderDetailWithHttpInfo($order_id);
+        list($response) = $this->getStableCoinOrderDetailWithHttpInfo($associative_array);
         return $response;
     }
 
@@ -4391,15 +6072,18 @@ class OTCApi
      *
      * Stablecoin order details
      *
-     * @param  int $order_id Online stablecoin order ID from the order list field data.lists[].id (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  int $order_id Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\OtcStableCoinOrderDetailResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getStableCoinOrderDetailWithHttpInfo($order_id)
+    public function getStableCoinOrderDetailWithHttpInfo($associative_array)
     {
-        $request = $this->getStableCoinOrderDetailRequest($order_id);
+        $request = $this->getStableCoinOrderDetailRequest($associative_array);
 
         $options = $this->createHttpClientOption();
         try {
@@ -4448,14 +6132,17 @@ class OTCApi
      *
      * Stablecoin order details
      *
-     * @param  int $order_id Online stablecoin order ID from the order list field data.lists[].id (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  int $order_id Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStableCoinOrderDetailAsync($order_id)
+    public function getStableCoinOrderDetailAsync($associative_array)
     {
-        return $this->getStableCoinOrderDetailAsyncWithHttpInfo($order_id)
+        return $this->getStableCoinOrderDetailAsyncWithHttpInfo($associative_array)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4468,15 +6155,18 @@ class OTCApi
      *
      * Stablecoin order details
      *
-     * @param  int $order_id Online stablecoin order ID from the order list field data.lists[].id (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  int $order_id Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getStableCoinOrderDetailAsyncWithHttpInfo($order_id)
+    public function getStableCoinOrderDetailAsyncWithHttpInfo($associative_array)
     {
         $returnType = '\GateApi\Model\OtcStableCoinOrderDetailResponse';
-        $request = $this->getStableCoinOrderDetailRequest($order_id);
+        $request = $this->getStableCoinOrderDetailRequest($associative_array);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4519,21 +6209,32 @@ class OTCApi
     /**
      * Create request for operation 'getStableCoinOrderDetail'
      *
-     * @param  int $order_id Online stablecoin order ID from the order list field data.lists[].id (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  int $order_id Platform order ID from data.order_id in the creation response or data.lists[].id in the order list. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function getStableCoinOrderDetailRequest($order_id)
+    protected function getStableCoinOrderDetailRequest($associative_array)
     {
-        // verify the required parameter 'order_id' is set
-        if ($order_id === null || (is_array($order_id) && count($order_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $order_id when calling getStableCoinOrderDetail'
-            );
-        }
-        if ($order_id < 1) {
+        // unbox the parameters from the associative array
+        $order_id = array_key_exists('order_id', $associative_array) ? $associative_array['order_id'] : null;
+        $merchant_order_id = array_key_exists('merchant_order_id', $associative_array) ? $associative_array['merchant_order_id'] : null;
+
+        if ($order_id !== null && $order_id < 1) {
             throw new \InvalidArgumentException('invalid value for "$order_id" when calling OTCApi.getStableCoinOrderDetail, must be bigger than or equal to 1.');
+        }
+
+        if ($merchant_order_id !== null && strlen($merchant_order_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$merchant_order_id" when calling OTCApi.getStableCoinOrderDetail, must be smaller than or equal to 64.');
+        }
+        if ($merchant_order_id !== null && strlen($merchant_order_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$merchant_order_id" when calling OTCApi.getStableCoinOrderDetail, must be bigger than or equal to 1.');
+        }
+        if ($merchant_order_id !== null && !preg_match("/^[A-Za-z0-9._-]+$/", $merchant_order_id)) {
+            throw new \InvalidArgumentException("invalid value for \"merchant_order_id\" when calling OTCApi.getStableCoinOrderDetail, must conform to the pattern /^[A-Za-z0-9._-]+$/.");
         }
 
 
@@ -4555,6 +6256,20 @@ class OTCApi
             }
             else {
                 $queryParams['order_id'] = $order_id;
+            }
+        }
+
+        // query params
+        if ($merchant_order_id !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($merchant_order_id) && true) {
+                foreach($merchant_order_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['merchant_order_id'] = $merchant_order_id;
             }
         }
 
@@ -4636,15 +6351,19 @@ class OTCApi
      *
      * Fiat order details
      *
-     * @param  string $order_id Order ID (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $order_id Platform order ID. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
+     * @param  int $order_type Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return \GateApi\Model\OtcOrderDetailResponse
      */
-    public function getOtcOrderDetail($order_id)
+    public function getOtcOrderDetail($associative_array)
     {
-        list($response) = $this->getOtcOrderDetailWithHttpInfo($order_id);
+        list($response) = $this->getOtcOrderDetailWithHttpInfo($associative_array);
         return $response;
     }
 
@@ -4653,15 +6372,19 @@ class OTCApi
      *
      * Fiat order details
      *
-     * @param  string $order_id Order ID (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $order_id Platform order ID. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
+     * @param  int $order_type Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)
      *
      * @throws \GateApi\ApiException on non-2xx response
      * @throws \InvalidArgumentException
      * @return array of \GateApi\Model\OtcOrderDetailResponse, HTTP status code, HTTP response headers (array of strings)
      */
-    public function getOtcOrderDetailWithHttpInfo($order_id)
+    public function getOtcOrderDetailWithHttpInfo($associative_array)
     {
-        $request = $this->getOtcOrderDetailRequest($order_id);
+        $request = $this->getOtcOrderDetailRequest($associative_array);
 
         $options = $this->createHttpClientOption();
         try {
@@ -4710,14 +6433,18 @@ class OTCApi
      *
      * Fiat order details
      *
-     * @param  string $order_id Order ID (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $order_id Platform order ID. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
+     * @param  int $order_type Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getOtcOrderDetailAsync($order_id)
+    public function getOtcOrderDetailAsync($associative_array)
     {
-        return $this->getOtcOrderDetailAsyncWithHttpInfo($order_id)
+        return $this->getOtcOrderDetailAsyncWithHttpInfo($associative_array)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -4730,15 +6457,19 @@ class OTCApi
      *
      * Fiat order details
      *
-     * @param  string $order_id Order ID (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $order_id Platform order ID. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
+     * @param  int $order_type Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function getOtcOrderDetailAsyncWithHttpInfo($order_id)
+    public function getOtcOrderDetailAsyncWithHttpInfo($associative_array)
     {
         $returnType = '\GateApi\Model\OtcOrderDetailResponse';
-        $request = $this->getOtcOrderDetailRequest($order_id);
+        $request = $this->getOtcOrderDetailRequest($associative_array);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -4781,19 +6512,36 @@ class OTCApi
     /**
      * Create request for operation 'getOtcOrderDetail'
      *
-     * @param  string $order_id Order ID (required)
+     * Note: the input parameter is an associative array with the keys listed as the parameter name below
+     *
+     * @param  string $order_id Platform order ID. Specify this or merchant_order_id. (optional)
+     * @param  string $merchant_order_id Merchant order ID supplied at creation. Specify this or order_id. (optional)
+     * @param  int $order_type Order type. 1 for online, 2 for offline. When querying by merchant order ID, omit this parameter or use 1. (optional, default to 1)
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    protected function getOtcOrderDetailRequest($order_id)
+    protected function getOtcOrderDetailRequest($associative_array)
     {
-        // verify the required parameter 'order_id' is set
-        if ($order_id === null || (is_array($order_id) && count($order_id) === 0)) {
-            throw new \InvalidArgumentException(
-                'Missing the required parameter $order_id when calling getOtcOrderDetail'
-            );
+        // unbox the parameters from the associative array
+        $order_id = array_key_exists('order_id', $associative_array) ? $associative_array['order_id'] : null;
+        $merchant_order_id = array_key_exists('merchant_order_id', $associative_array) ? $associative_array['merchant_order_id'] : null;
+        $order_type = array_key_exists('order_type', $associative_array) ? $associative_array['order_type'] : 1;
+
+        if ($order_id !== null && !preg_match("/^[1-9][0-9]*$/", $order_id)) {
+            throw new \InvalidArgumentException("invalid value for \"order_id\" when calling OTCApi.getOtcOrderDetail, must conform to the pattern /^[1-9][0-9]*$/.");
         }
+
+        if ($merchant_order_id !== null && strlen($merchant_order_id) > 64) {
+            throw new \InvalidArgumentException('invalid length for "$merchant_order_id" when calling OTCApi.getOtcOrderDetail, must be smaller than or equal to 64.');
+        }
+        if ($merchant_order_id !== null && strlen($merchant_order_id) < 1) {
+            throw new \InvalidArgumentException('invalid length for "$merchant_order_id" when calling OTCApi.getOtcOrderDetail, must be bigger than or equal to 1.');
+        }
+        if ($merchant_order_id !== null && !preg_match("/^[A-Za-z0-9._-]+$/", $merchant_order_id)) {
+            throw new \InvalidArgumentException("invalid value for \"merchant_order_id\" when calling OTCApi.getOtcOrderDetail, must conform to the pattern /^[A-Za-z0-9._-]+$/.");
+        }
+
 
         $resourcePath = '/otc/order/detail';
         $formParams = [];
@@ -4813,6 +6561,34 @@ class OTCApi
             }
             else {
                 $queryParams['order_id'] = $order_id;
+            }
+        }
+
+        // query params
+        if ($merchant_order_id !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($merchant_order_id) && true) {
+                foreach($merchant_order_id as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['merchant_order_id'] = $merchant_order_id;
+            }
+        }
+
+        // query params
+        if ($order_type !== null) {
+            // Exploded objects retain their property names; list indices must
+            // never replace the declared parameter's name.
+            if('form' === 'form' && is_array($order_type) && true) {
+                foreach($order_type as $key => $value) {
+                    $queryParams[$key] = $value;
+                }
+            }
+            else {
+                $queryParams['order_type'] = $order_type;
             }
         }
 

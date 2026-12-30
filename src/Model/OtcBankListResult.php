@@ -54,7 +54,9 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'lists' => '\GateApi\Model\OtcBankListItem[]'
+        'lists' => '\GateApi\Model\OtcBankListItem[]',
+        'quota' => '\GateApi\Model\OtcBankQuota',
+        'total_count' => 'int'
     ];
 
     /**
@@ -63,7 +65,9 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPIFormats = [
-        'lists' => null
+        'lists' => null,
+        'quota' => null,
+        'total_count' => null
     ];
 
     /**
@@ -114,7 +118,9 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'lists' => 'lists'
+        'lists' => 'lists',
+        'quota' => 'quota',
+        'total_count' => 'total_count'
     ];
 
     /**
@@ -123,7 +129,9 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'lists' => 'setLists'
+        'lists' => 'setLists',
+        'quota' => 'setQuota',
+        'total_count' => 'setTotalCount'
     ];
 
     /**
@@ -132,7 +140,9 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'lists' => 'getLists'
+        'lists' => 'getLists',
+        'quota' => 'getQuota',
+        'total_count' => 'getTotalCount'
     ];
 
     /**
@@ -197,6 +207,10 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
     {
         $this->container['lists'] = isset($data['lists']) ? $data['lists'] : null;
         
+        $this->container['quota'] = isset($data['quota']) ? $data['quota'] : null;
+        
+        $this->container['total_count'] = isset($data['total_count']) ? $data['total_count'] : null;
+        
     }
 
     /**
@@ -211,6 +225,12 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
         if ($this->container['lists'] === null) {
             $invalidProperties[] = "'lists' can't be null";
         }
+        
+        if (!is_null($this->container['total_count']) && ($this->container['total_count'] < 0)) {
+            $invalidProperties[] = "invalid value for 'total_count', must be bigger than or equal to 0.";
+        }
+
+        
         return $invalidProperties;
     }
 
@@ -247,6 +267,61 @@ class OtcBankListResult implements ModelInterface, ArrayAccess
     {
         
         $this->container['lists'] = $lists;
+
+        return $this;
+    }
+
+    /**
+     * Gets quota
+     *
+     * @return \GateApi\Model\OtcBankQuota|null
+     */
+    public function getQuota()
+    {
+        return $this->container['quota'];
+    }
+
+    /**
+     * Sets quota
+     *
+     * @param \GateApi\Model\OtcBankQuota|null $quota quota
+     *
+     * @return $this
+     */
+    public function setQuota($quota)
+    {
+        
+        $this->container['quota'] = $quota;
+
+        return $this;
+    }
+
+    /**
+     * Gets total_count
+     *
+     * @return int|null
+     */
+    public function getTotalCount()
+    {
+        return $this->container['total_count'];
+    }
+
+    /**
+     * Sets total_count
+     *
+     * @param int|null $total_count Number of matching current banks.
+     *
+     * @return $this
+     */
+    public function setTotalCount($total_count)
+    {
+        
+
+        if (!is_null($total_count) && ($total_count < 0)) {
+            throw new \InvalidArgumentException('invalid value for $total_count when calling OtcBankListResult., must be bigger than or equal to 0.');
+        }
+
+        $this->container['total_count'] = $total_count;
 
         return $this;
     }

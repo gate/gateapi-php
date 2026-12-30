@@ -81,7 +81,8 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
         'gate_transfer_remark' => 'string',
         'gate_reference_code' => 'string',
         'status' => 'string',
-        'create_time' => 'string'
+        'create_time' => 'string',
+        'merchant_order_id' => 'string'
     ];
 
     /**
@@ -117,7 +118,8 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
         'gate_transfer_remark' => null,
         'gate_reference_code' => null,
         'status' => null,
-        'create_time' => null
+        'create_time' => null,
+        'merchant_order_id' => null
     ];
 
     /**
@@ -195,7 +197,8 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
         'gate_transfer_remark' => 'gate_transfer_remark',
         'gate_reference_code' => 'gate_reference_code',
         'status' => 'status',
-        'create_time' => 'create_time'
+        'create_time' => 'create_time',
+        'merchant_order_id' => 'merchant_order_id'
     ];
 
     /**
@@ -231,7 +234,8 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
         'gate_transfer_remark' => 'setGateTransferRemark',
         'gate_reference_code' => 'setGateReferenceCode',
         'status' => 'setStatus',
-        'create_time' => 'setCreateTime'
+        'create_time' => 'setCreateTime',
+        'merchant_order_id' => 'setMerchantOrderId'
     ];
 
     /**
@@ -267,7 +271,8 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
         'gate_transfer_remark' => 'getGateTransferRemark',
         'gate_reference_code' => 'getGateReferenceCode',
         'status' => 'getStatus',
-        'create_time' => 'getCreateTime'
+        'create_time' => 'getCreateTime',
+        'merchant_order_id' => 'getMerchantOrderId'
     ];
 
     /**
@@ -385,6 +390,8 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
         $this->container['status'] = isset($data['status']) ? $data['status'] : null;
         
         $this->container['create_time'] = isset($data['create_time']) ? $data['create_time'] : null;
+        
+        $this->container['merchant_order_id'] = isset($data['merchant_order_id']) ? $data['merchant_order_id'] : null;
         
     }
 
@@ -1138,6 +1145,31 @@ class OtcOrderDetail implements ModelInterface, ArrayAccess
     {
         
         $this->container['create_time'] = $create_time;
+
+        return $this;
+    }
+
+    /**
+     * Gets merchant_order_id
+     *
+     * @return string|null
+     */
+    public function getMerchantOrderId()
+    {
+        return $this->container['merchant_order_id'];
+    }
+
+    /**
+     * Sets merchant_order_id
+     *
+     * @param string|null $merchant_order_id Merchant order ID assigned to the online order. Both lookup methods return it when assigned. Otherwise the field is omitted.
+     *
+     * @return $this
+     */
+    public function setMerchantOrderId($merchant_order_id)
+    {
+        
+        $this->container['merchant_order_id'] = $merchant_order_id;
 
         return $this;
     }

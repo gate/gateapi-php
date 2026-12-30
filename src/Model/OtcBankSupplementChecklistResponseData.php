@@ -55,7 +55,25 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
       */
     protected static $openAPITypes = [
         'user_type' => 'string',
-        'items' => '\GateApi\Model\OtcBankSupplementChecklistItem[]'
+        'items' => '\GateApi\Model\OtcBankSupplementChecklistItem[]',
+        'quota' => '\GateApi\Model\OtcBankQuota',
+        'is_same_name_account' => 'int',
+        'material_rule_version' => 'string',
+        'skip_material_page' => 'bool',
+        'material_reuse' => '\GateApi\Model\OtcBankMaterialReuse',
+        'agreement' => '\GateApi\Model\OtcBankAgreement',
+        'readiness' => '\GateApi\Model\OtcBankReadiness',
+        'pending_dependencies' => 'string[]',
+        'kyc_pending_items' => 'string[]',
+        'bank' => '\GateApi\Model\OtcBankComplianceDetail',
+        'error_key' => 'string',
+        'message_key' => 'string',
+        'message_params' => '\GateApi\Model\OtcBankMessageParams',
+        'limit' => 'int',
+        'add_bank_permission' => '\GateApi\Model\OtcBankAddPermission',
+        'errors' => 'map[string,string]',
+        'current_bank_id' => 'string',
+        'supplement_type' => 'string'
     ];
 
     /**
@@ -65,7 +83,25 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
       */
     protected static $openAPIFormats = [
         'user_type' => null,
-        'items' => null
+        'items' => null,
+        'quota' => null,
+        'is_same_name_account' => null,
+        'material_rule_version' => null,
+        'skip_material_page' => null,
+        'material_reuse' => null,
+        'agreement' => null,
+        'readiness' => null,
+        'pending_dependencies' => null,
+        'kyc_pending_items' => null,
+        'bank' => null,
+        'error_key' => null,
+        'message_key' => null,
+        'message_params' => null,
+        'limit' => null,
+        'add_bank_permission' => null,
+        'errors' => null,
+        'current_bank_id' => null,
+        'supplement_type' => null
     ];
 
     /**
@@ -117,7 +153,25 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
      */
     protected static $attributeMap = [
         'user_type' => 'user_type',
-        'items' => 'items'
+        'items' => 'items',
+        'quota' => 'quota',
+        'is_same_name_account' => 'is_same_name_account',
+        'material_rule_version' => 'material_rule_version',
+        'skip_material_page' => 'skip_material_page',
+        'material_reuse' => 'material_reuse',
+        'agreement' => 'agreement',
+        'readiness' => 'readiness',
+        'pending_dependencies' => 'pending_dependencies',
+        'kyc_pending_items' => 'kyc_pending_items',
+        'bank' => 'bank',
+        'error_key' => 'error_key',
+        'message_key' => 'message_key',
+        'message_params' => 'message_params',
+        'limit' => 'limit',
+        'add_bank_permission' => 'add_bank_permission',
+        'errors' => 'errors',
+        'current_bank_id' => 'current_bank_id',
+        'supplement_type' => 'supplement_type'
     ];
 
     /**
@@ -127,7 +181,25 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
      */
     protected static $setters = [
         'user_type' => 'setUserType',
-        'items' => 'setItems'
+        'items' => 'setItems',
+        'quota' => 'setQuota',
+        'is_same_name_account' => 'setIsSameNameAccount',
+        'material_rule_version' => 'setMaterialRuleVersion',
+        'skip_material_page' => 'setSkipMaterialPage',
+        'material_reuse' => 'setMaterialReuse',
+        'agreement' => 'setAgreement',
+        'readiness' => 'setReadiness',
+        'pending_dependencies' => 'setPendingDependencies',
+        'kyc_pending_items' => 'setKycPendingItems',
+        'bank' => 'setBank',
+        'error_key' => 'setErrorKey',
+        'message_key' => 'setMessageKey',
+        'message_params' => 'setMessageParams',
+        'limit' => 'setLimit',
+        'add_bank_permission' => 'setAddBankPermission',
+        'errors' => 'setErrors',
+        'current_bank_id' => 'setCurrentBankId',
+        'supplement_type' => 'setSupplementType'
     ];
 
     /**
@@ -137,7 +209,25 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
      */
     protected static $getters = [
         'user_type' => 'getUserType',
-        'items' => 'getItems'
+        'items' => 'getItems',
+        'quota' => 'getQuota',
+        'is_same_name_account' => 'getIsSameNameAccount',
+        'material_rule_version' => 'getMaterialRuleVersion',
+        'skip_material_page' => 'getSkipMaterialPage',
+        'material_reuse' => 'getMaterialReuse',
+        'agreement' => 'getAgreement',
+        'readiness' => 'getReadiness',
+        'pending_dependencies' => 'getPendingDependencies',
+        'kyc_pending_items' => 'getKycPendingItems',
+        'bank' => 'getBank',
+        'error_key' => 'getErrorKey',
+        'message_key' => 'getMessageKey',
+        'message_params' => 'getMessageParams',
+        'limit' => 'getLimit',
+        'add_bank_permission' => 'getAddBankPermission',
+        'errors' => 'getErrors',
+        'current_bank_id' => 'getCurrentBankId',
+        'supplement_type' => 'getSupplementType'
     ];
 
     /**
@@ -183,6 +273,10 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
 
     const USER_TYPE_PERSONAL = 'personal';
     const USER_TYPE_ENTERPRISE = 'enterprise';
+    const IS_SAME_NAME_ACCOUNT_0 = 0;
+    const IS_SAME_NAME_ACCOUNT_1 = 1;
+    const SUPPLEMENT_TYPE_MATERIAL_SUPPLEMENT = 'material_supplement';
+    const SUPPLEMENT_TYPE_COMPLIANCE_SUPPLEMENT = 'compliance_supplement';
     
 
     
@@ -196,6 +290,32 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
         return [
             self::USER_TYPE_PERSONAL,
             self::USER_TYPE_ENTERPRISE,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getIsSameNameAccountAllowableValues()
+    {
+        return [
+            self::IS_SAME_NAME_ACCOUNT_0,
+            self::IS_SAME_NAME_ACCOUNT_1,
+        ];
+    }
+    
+    /**
+     * Gets allowable values of the enum
+     *
+     * @return string[]
+     */
+    public function getSupplementTypeAllowableValues()
+    {
+        return [
+            self::SUPPLEMENT_TYPE_MATERIAL_SUPPLEMENT,
+            self::SUPPLEMENT_TYPE_COMPLIANCE_SUPPLEMENT,
         ];
     }
     
@@ -218,6 +338,42 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
         $this->container['user_type'] = isset($data['user_type']) ? $data['user_type'] : null;
         
         $this->container['items'] = isset($data['items']) ? $data['items'] : null;
+        
+        $this->container['quota'] = isset($data['quota']) ? $data['quota'] : null;
+        
+        $this->container['is_same_name_account'] = isset($data['is_same_name_account']) ? $data['is_same_name_account'] : null;
+        
+        $this->container['material_rule_version'] = isset($data['material_rule_version']) ? $data['material_rule_version'] : null;
+        
+        $this->container['skip_material_page'] = isset($data['skip_material_page']) ? $data['skip_material_page'] : null;
+        
+        $this->container['material_reuse'] = isset($data['material_reuse']) ? $data['material_reuse'] : null;
+        
+        $this->container['agreement'] = isset($data['agreement']) ? $data['agreement'] : null;
+        
+        $this->container['readiness'] = isset($data['readiness']) ? $data['readiness'] : null;
+        
+        $this->container['pending_dependencies'] = isset($data['pending_dependencies']) ? $data['pending_dependencies'] : null;
+        
+        $this->container['kyc_pending_items'] = isset($data['kyc_pending_items']) ? $data['kyc_pending_items'] : null;
+        
+        $this->container['bank'] = isset($data['bank']) ? $data['bank'] : null;
+        
+        $this->container['error_key'] = isset($data['error_key']) ? $data['error_key'] : null;
+        
+        $this->container['message_key'] = isset($data['message_key']) ? $data['message_key'] : null;
+        
+        $this->container['message_params'] = isset($data['message_params']) ? $data['message_params'] : null;
+        
+        $this->container['limit'] = isset($data['limit']) ? $data['limit'] : null;
+        
+        $this->container['add_bank_permission'] = isset($data['add_bank_permission']) ? $data['add_bank_permission'] : null;
+        
+        $this->container['errors'] = isset($data['errors']) ? $data['errors'] : null;
+        
+        $this->container['current_bank_id'] = isset($data['current_bank_id']) ? $data['current_bank_id'] : null;
+        
+        $this->container['supplement_type'] = isset($data['supplement_type']) ? $data['supplement_type'] : null;
         
     }
 
@@ -244,6 +400,28 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
         if ($this->container['items'] === null) {
             $invalidProperties[] = "'items' can't be null";
         }
+        $allowedValues = $this->getIsSameNameAccountAllowableValues();
+        if ((isset($this->container['is_same_name_account'])) && !in_array($this->container['is_same_name_account'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'is_same_name_account', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
+        
+        if (!is_null($this->container['current_bank_id']) && !preg_match("/^[1-9][0-9]*$/", $this->container['current_bank_id'])) {
+            $invalidProperties[] = "invalid value for 'current_bank_id', must be conform to the pattern /^[1-9][0-9]*$/.";
+        }
+
+        
+        $allowedValues = $this->getSupplementTypeAllowableValues();
+        if ((isset($this->container['supplement_type'])) && !in_array($this->container['supplement_type'], $allowedValues, true)) {
+            $invalidProperties[] = sprintf(
+                "invalid value for 'supplement_type', must be one of '%s'",
+                implode("', '", $allowedValues)
+            );
+        }
+
         return $invalidProperties;
     }
 
@@ -272,7 +450,7 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
     /**
      * Sets user_type
      *
-     * @param string $user_type `personal` or `enterprise`, matching the supplementary document submission type; `items[].description` describes the submission requirements for each item
+     * @param string $user_type personal=individual; enterprise=enterprise.
      *
      * @return $this
      */
@@ -314,6 +492,479 @@ class OtcBankSupplementChecklistResponseData implements ModelInterface, ArrayAcc
     {
         
         $this->container['items'] = $items;
+
+        return $this;
+    }
+
+    /**
+     * Gets quota
+     *
+     * @return \GateApi\Model\OtcBankQuota|null
+     */
+    public function getQuota()
+    {
+        return $this->container['quota'];
+    }
+
+    /**
+     * Sets quota
+     *
+     * @param \GateApi\Model\OtcBankQuota|null $quota quota
+     *
+     * @return $this
+     */
+    public function setQuota($quota)
+    {
+        
+        $this->container['quota'] = $quota;
+
+        return $this;
+    }
+
+    /**
+     * Gets is_same_name_account
+     *
+     * @return int|null
+     */
+    public function getIsSameNameAccount()
+    {
+        return $this->container['is_same_name_account'];
+    }
+
+    /**
+     * Sets is_same_name_account
+     *
+     * @param int|null $is_same_name_account 0=non-same-name; 1=same-name; null=no holder-name context.
+     *
+     * @return $this
+     */
+    public function setIsSameNameAccount($is_same_name_account)
+    {
+        $allowedValues = $this->getIsSameNameAccountAllowableValues();
+        if (!is_null($is_same_name_account) && !in_array($is_same_name_account, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'is_same_name_account', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['is_same_name_account'] = $is_same_name_account;
+
+        return $this;
+    }
+
+    /**
+     * Gets material_rule_version
+     *
+     * @return string|null
+     */
+    public function getMaterialRuleVersion()
+    {
+        return $this->container['material_rule_version'];
+    }
+
+    /**
+     * Sets material_rule_version
+     *
+     * @param string|null $material_rule_version Current material-rule version. A fallback version does not establish submission readiness.
+     *
+     * @return $this
+     */
+    public function setMaterialRuleVersion($material_rule_version)
+    {
+        
+        $this->container['material_rule_version'] = $material_rule_version;
+
+        return $this;
+    }
+
+    /**
+     * Gets skip_material_page
+     *
+     * @return bool|null
+     */
+    public function getSkipMaterialPage()
+    {
+        return $this->container['skip_material_page'];
+    }
+
+    /**
+     * Sets skip_material_page
+     *
+     * @param bool|null $skip_material_page Whether document entry can be skipped. For a company account in another name, both explanations are required even when documents are reused, so this is false.
+     *
+     * @return $this
+     */
+    public function setSkipMaterialPage($skip_material_page)
+    {
+        
+        $this->container['skip_material_page'] = $skip_material_page;
+
+        return $this;
+    }
+
+    /**
+     * Gets material_reuse
+     *
+     * @return \GateApi\Model\OtcBankMaterialReuse|null
+     */
+    public function getMaterialReuse()
+    {
+        return $this->container['material_reuse'];
+    }
+
+    /**
+     * Sets material_reuse
+     *
+     * @param \GateApi\Model\OtcBankMaterialReuse|null $material_reuse material_reuse
+     *
+     * @return $this
+     */
+    public function setMaterialReuse($material_reuse)
+    {
+        
+        $this->container['material_reuse'] = $material_reuse;
+
+        return $this;
+    }
+
+    /**
+     * Gets agreement
+     *
+     * @return \GateApi\Model\OtcBankAgreement|null
+     */
+    public function getAgreement()
+    {
+        return $this->container['agreement'];
+    }
+
+    /**
+     * Sets agreement
+     *
+     * @param \GateApi\Model\OtcBankAgreement|null $agreement agreement
+     *
+     * @return $this
+     */
+    public function setAgreement($agreement)
+    {
+        
+        $this->container['agreement'] = $agreement;
+
+        return $this;
+    }
+
+    /**
+     * Gets readiness
+     *
+     * @return \GateApi\Model\OtcBankReadiness|null
+     */
+    public function getReadiness()
+    {
+        return $this->container['readiness'];
+    }
+
+    /**
+     * Sets readiness
+     *
+     * @param \GateApi\Model\OtcBankReadiness|null $readiness readiness
+     *
+     * @return $this
+     */
+    public function setReadiness($readiness)
+    {
+        
+        $this->container['readiness'] = $readiness;
+
+        return $this;
+    }
+
+    /**
+     * Gets pending_dependencies
+     *
+     * @return string[]|null
+     */
+    public function getPendingDependencies()
+    {
+        return $this->container['pending_dependencies'];
+    }
+
+    /**
+     * Sets pending_dependencies
+     *
+     * @param string[]|null $pending_dependencies Pending dependencies. items=[] does not mean that no materials are required.
+     *
+     * @return $this
+     */
+    public function setPendingDependencies($pending_dependencies)
+    {
+        
+        $this->container['pending_dependencies'] = $pending_dependencies;
+
+        return $this;
+    }
+
+    /**
+     * Gets kyc_pending_items
+     *
+     * @return string[]|null
+     */
+    public function getKycPendingItems()
+    {
+        return $this->container['kyc_pending_items'];
+    }
+
+    /**
+     * Sets kyc_pending_items
+     *
+     * @param string[]|null $kyc_pending_items Markers for new KYC dependencies; they do not change the API exemptions for address proof and liveness.
+     *
+     * @return $this
+     */
+    public function setKycPendingItems($kyc_pending_items)
+    {
+        
+        $this->container['kyc_pending_items'] = $kyc_pending_items;
+
+        return $this;
+    }
+
+    /**
+     * Gets bank
+     *
+     * @return \GateApi\Model\OtcBankComplianceDetail|null
+     */
+    public function getBank()
+    {
+        return $this->container['bank'];
+    }
+
+    /**
+     * Sets bank
+     *
+     * @param \GateApi\Model\OtcBankComplianceDetail|null $bank bank
+     *
+     * @return $this
+     */
+    public function setBank($bank)
+    {
+        
+        $this->container['bank'] = $bank;
+
+        return $this;
+    }
+
+    /**
+     * Gets error_key
+     *
+     * @return string|null
+     */
+    public function getErrorKey()
+    {
+        return $this->container['error_key'];
+    }
+
+    /**
+     * Sets error_key
+     *
+     * @param string|null $error_key Business error identifier.
+     *
+     * @return $this
+     */
+    public function setErrorKey($error_key)
+    {
+        
+        $this->container['error_key'] = $error_key;
+
+        return $this;
+    }
+
+    /**
+     * Gets message_key
+     *
+     * @return string|null
+     */
+    public function getMessageKey()
+    {
+        return $this->container['message_key'];
+    }
+
+    /**
+     * Sets message_key
+     *
+     * @param string|null $message_key Translation key.
+     *
+     * @return $this
+     */
+    public function setMessageKey($message_key)
+    {
+        
+        $this->container['message_key'] = $message_key;
+
+        return $this;
+    }
+
+    /**
+     * Gets message_params
+     *
+     * @return \GateApi\Model\OtcBankMessageParams|null
+     */
+    public function getMessageParams()
+    {
+        return $this->container['message_params'];
+    }
+
+    /**
+     * Sets message_params
+     *
+     * @param \GateApi\Model\OtcBankMessageParams|null $message_params message_params
+     *
+     * @return $this
+     */
+    public function setMessageParams($message_params)
+    {
+        
+        $this->container['message_params'] = $message_params;
+
+        return $this;
+    }
+
+    /**
+     * Gets limit
+     *
+     * @return int|null
+     */
+    public function getLimit()
+    {
+        return $this->container['limit'];
+    }
+
+    /**
+     * Sets limit
+     *
+     * @param int|null $limit Effective limit.
+     *
+     * @return $this
+     */
+    public function setLimit($limit)
+    {
+        
+        $this->container['limit'] = $limit;
+
+        return $this;
+    }
+
+    /**
+     * Gets add_bank_permission
+     *
+     * @return \GateApi\Model\OtcBankAddPermission|null
+     */
+    public function getAddBankPermission()
+    {
+        return $this->container['add_bank_permission'];
+    }
+
+    /**
+     * Sets add_bank_permission
+     *
+     * @param \GateApi\Model\OtcBankAddPermission|null $add_bank_permission add_bank_permission
+     *
+     * @return $this
+     */
+    public function setAddBankPermission($add_bank_permission)
+    {
+        
+        $this->container['add_bank_permission'] = $add_bank_permission;
+
+        return $this;
+    }
+
+    /**
+     * Gets errors
+     *
+     * @return map[string,string]|null
+     */
+    public function getErrors()
+    {
+        return $this->container['errors'];
+    }
+
+    /**
+     * Sets errors
+     *
+     * @param map[string,string]|null $errors Mapping from field paths to errors, such as bank_materials.bank_statement.0.key.
+     *
+     * @return $this
+     */
+    public function setErrors($errors)
+    {
+        
+        $this->container['errors'] = $errors;
+
+        return $this;
+    }
+
+    /**
+     * Gets current_bank_id
+     *
+     * @return string|null
+     */
+    public function getCurrentBankId()
+    {
+        return $this->container['current_bank_id'];
+    }
+
+    /**
+     * Sets current_bank_id
+     *
+     * @param string|null $current_bank_id Bank ID as a decimal string.
+     *
+     * @return $this
+     */
+    public function setCurrentBankId($current_bank_id)
+    {
+        
+
+        if (!is_null($current_bank_id) && (!preg_match("/^[1-9][0-9]*$/", $current_bank_id))) {
+            throw new \InvalidArgumentException("invalid value for $current_bank_id when calling OtcBankSupplementChecklistResponseData., must conform to the pattern /^[1-9][0-9]*$/.");
+        }
+
+        $this->container['current_bank_id'] = $current_bank_id;
+
+        return $this;
+    }
+
+    /**
+     * Gets supplement_type
+     *
+     * @return string|null
+     */
+    public function getSupplementType()
+    {
+        return $this->container['supplement_type'];
+    }
+
+    /**
+     * Sets supplement_type
+     *
+     * @param string|null $supplement_type material_supplement: ordinary material supplement; compliance_supplement: compliance supplement for an existing bank. Omission defaults to ordinary supplementation, but server-side supplement source 1 or 2 selects the compliance flow automatically.
+     *
+     * @return $this
+     */
+    public function setSupplementType($supplement_type)
+    {
+        $allowedValues = $this->getSupplementTypeAllowableValues();
+        if (!is_null($supplement_type) && !in_array($supplement_type, $allowedValues, true)) {
+            throw new \InvalidArgumentException(
+                sprintf(
+                    "Invalid value for 'supplement_type', must be one of '%s'",
+                    implode("', '", $allowedValues)
+                )
+            );
+        }
+        
+        $this->container['supplement_type'] = $supplement_type;
 
         return $this;
     }

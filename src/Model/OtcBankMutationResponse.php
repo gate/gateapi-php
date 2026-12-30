@@ -1,6 +1,6 @@
 <?php
 /**
- * OtcBankCreateResponseData
+ * OtcBankMutationResponse
  *
  * PHP version 7
  *
@@ -30,14 +30,14 @@ use \ArrayAccess;
 use \GateApi\ObjectSerializer;
 
 /**
- * OtcBankCreateResponseData Class Doc Comment
+ * OtcBankMutationResponse Class Doc Comment
  *
  * @category Class
  * @package  GateApi
  * @author   Gate
  * @link     https://www.gate.com
  */
-class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
+class OtcBankMutationResponse implements ModelInterface, ArrayAccess
 {
     const DISCRIMINATOR = null;
 
@@ -46,7 +46,7 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
       *
       * @var string
       */
-    protected static $openAPIModelName = 'OtcBankCreateResponse_data';
+    protected static $openAPIModelName = 'OtcBankMutationResponse';
 
     /**
       * Array of property to type mappings. Used for (de)serialization
@@ -54,8 +54,10 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPITypes = [
-        'bank_id' => 'int',
-        'status' => 'int'
+        'code' => 'int',
+        'message' => 'string',
+        'data' => '\GateApi\Model\OtcBankMutationData',
+        'timestamp' => 'int'
     ];
 
     /**
@@ -64,8 +66,10 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
       * @var string[]
       */
     protected static $openAPIFormats = [
-        'bank_id' => null,
-        'status' => null
+        'code' => null,
+        'message' => null,
+        'data' => null,
+        'timestamp' => null
     ];
 
     /**
@@ -116,8 +120,10 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $attributeMap = [
-        'bank_id' => 'bank_id',
-        'status' => 'status'
+        'code' => 'code',
+        'message' => 'message',
+        'data' => 'data',
+        'timestamp' => 'timestamp'
     ];
 
     /**
@@ -126,8 +132,10 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $setters = [
-        'bank_id' => 'setBankId',
-        'status' => 'setStatus'
+        'code' => 'setCode',
+        'message' => 'setMessage',
+        'data' => 'setData',
+        'timestamp' => 'setTimestamp'
     ];
 
     /**
@@ -136,8 +144,10 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
      * @var string[]
      */
     protected static $getters = [
-        'bank_id' => 'getBankId',
-        'status' => 'getStatus'
+        'code' => 'getCode',
+        'message' => 'getMessage',
+        'data' => 'getData',
+        'timestamp' => 'getTimestamp'
     ];
 
     /**
@@ -200,9 +210,13 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
      */
     public function __construct(array $data = null)
     {
-        $this->container['bank_id'] = isset($data['bank_id']) ? $data['bank_id'] : null;
+        $this->container['code'] = isset($data['code']) ? $data['code'] : null;
         
-        $this->container['status'] = isset($data['status']) ? $data['status'] : null;
+        $this->container['message'] = isset($data['message']) ? $data['message'] : null;
+        
+        $this->container['data'] = isset($data['data']) ? $data['data'] : null;
+        
+        $this->container['timestamp'] = isset($data['timestamp']) ? $data['timestamp'] : null;
         
     }
 
@@ -215,11 +229,14 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
     {
         $invalidProperties = [];
 
-        if ($this->container['bank_id'] === null) {
-            $invalidProperties[] = "'bank_id' can't be null";
+        if ($this->container['code'] === null) {
+            $invalidProperties[] = "'code' can't be null";
         }
-        if ($this->container['status'] === null) {
-            $invalidProperties[] = "'status' can't be null";
+        if ($this->container['message'] === null) {
+            $invalidProperties[] = "'message' can't be null";
+        }
+        if ($this->container['data'] === null) {
+            $invalidProperties[] = "'data' can't be null";
         }
         return $invalidProperties;
     }
@@ -237,51 +254,101 @@ class OtcBankCreateResponseData implements ModelInterface, ArrayAccess
 
 
     /**
-     * Gets bank_id
+     * Gets code
      *
      * @return int
      */
-    public function getBankId()
+    public function getCode()
     {
-        return $this->container['bank_id'];
+        return $this->container['code'];
     }
 
     /**
-     * Sets bank_id
+     * Sets code
      *
-     * @param int $bank_id Bank card primary key in otc_rds.
+     * @param int $code 0=business success; nonzero=business failure. Always inspect code first.
      *
      * @return $this
      */
-    public function setBankId($bank_id)
+    public function setCode($code)
     {
         
-        $this->container['bank_id'] = $bank_id;
+        $this->container['code'] = $code;
 
         return $this;
     }
 
     /**
-     * Gets status
+     * Gets message
      *
-     * @return int
+     * @return string
      */
-    public function getStatus()
+    public function getMessage()
     {
-        return $this->container['status'];
+        return $this->container['message'];
     }
 
     /**
-     * Sets status
+     * Sets message
      *
-     * @param int $status Review status (e.g., pending review).
+     * @param string $message Message in the current language.
      *
      * @return $this
      */
-    public function setStatus($status)
+    public function setMessage($message)
     {
         
-        $this->container['status'] = $status;
+        $this->container['message'] = $message;
+
+        return $this;
+    }
+
+    /**
+     * Gets data
+     *
+     * @return \GateApi\Model\OtcBankMutationData
+     */
+    public function getData()
+    {
+        return $this->container['data'];
+    }
+
+    /**
+     * Sets data
+     *
+     * @param \GateApi\Model\OtcBankMutationData $data data
+     *
+     * @return $this
+     */
+    public function setData($data)
+    {
+        
+        $this->container['data'] = $data;
+
+        return $this;
+    }
+
+    /**
+     * Gets timestamp
+     *
+     * @return int|null
+     */
+    public function getTimestamp()
+    {
+        return $this->container['timestamp'];
+    }
+
+    /**
+     * Sets timestamp
+     *
+     * @param int|null $timestamp Optional timestamp from compatibility endpoints; not guaranteed for new queries.
+     *
+     * @return $this
+     */
+    public function setTimestamp($timestamp)
+    {
+        
+        $this->container['timestamp'] = $timestamp;
 
         return $this;
     }
